@@ -678,6 +678,10 @@ h3 {
   border-top: 1px solid var(--hairline);
 }
 
+.section--compact {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
