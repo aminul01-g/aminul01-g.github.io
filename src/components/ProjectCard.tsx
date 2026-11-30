@@ -11,6 +11,7 @@ export interface ProjectCardProps {
   description: string;
   tags: string[];
   github?: string;
+  demoUrl?: string;
   thumbnail?: string;
   videoUrl?: string;
   caseStudy?: {
@@ -25,6 +26,7 @@ export default function ProjectCard({
   description,
   tags,
   github,
+  demoUrl,
   thumbnail,
   videoUrl,
   caseStudy,
@@ -277,6 +279,37 @@ export default function ProjectCard({
             </LinkButton>
           </div>
 
+          {demoUrl && !demoUrl.startsWith('https://github.com/') && (
+            <div className="flex-1">
+              <Button
+                variant="glass"
+                size="md"
+                className="w-full"
+                icon={
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    />
+                  </svg>
+                }
+                onClick={() => {
+                  window.open(demoUrl, '_blank', 'noopener,noreferrer');
+                  trackEvent('demo_click', 'engagement', title);
+                }}
+              >
+                Live Demo
+              </Button>
+            </div>
+          )}
           {github && (
             <div className="flex-1">
               <Button

@@ -186,6 +186,16 @@ export default function ProjectDetails(): React.ReactElement {
         </div>
 
         <div className="flex gap-4">
+          {project.demoUrl && !project.demoUrl.startsWith('https://github.com/') && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white px-6 py-3 rounded-2xl font-semibold hover:shadow-[0_0_30px_rgba(124,58,237,0.4)] transition-all duration-300"
+            >
+              Live Demo
+            </a>
+          )}
           {project.github && (
             <a
               href={project.github}
