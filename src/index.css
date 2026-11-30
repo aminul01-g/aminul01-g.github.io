@@ -780,6 +780,157 @@ select:focus-visible {
 }
 
 /* ============================================================
+   Art-directed project and repository cards
+   ============================================================ */
+.work-card,
+.repo-card {
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s ease;
+}
+
+.work-card::before,
+.repo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, hsl(var(--card-hue) 85% 65% / 0.14), transparent 45%);
+  pointer-events: none;
+}
+
+.work-card:hover,
+.repo-card:hover {
+  border-color: hsl(var(--card-hue) 80% 65% / 0.55);
+  box-shadow: 0 34px 70px -38px hsl(var(--card-hue) 85% 55% / 0.75);
+}
+
+.work-card__glow {
+  position: absolute;
+  top: -34%;
+  right: -16%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsl(var(--card-hue) 90% 65% / 0.35), transparent 66%);
+  filter: blur(12px);
+  opacity: 0.55;
+  pointer-events: none;
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s ease;
+}
+
+.work-card:hover .work-card__glow {
+  opacity: 1;
+  transform: translate3d(-12px, 12px, 0) scale(1.15);
+}
+
+.work-card__media {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--card-hue) 70% 50% / 0.26),
+    hsl(calc(var(--card-hue) + 45) 75% 55% / 0.12)
+  );
+}
+
+.work-card__art {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 25% 25%, hsl(var(--card-hue) 85% 65% / 0.45), transparent 55%),
+    linear-gradient(135deg, hsl(var(--card-hue) 60% 35% / 0.35), transparent 70%);
+}
+
+.work-card__art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(hsl(var(--card-hue) 60% 80% / 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--card-hue) 60% 80% / 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, #000, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+}
+
+.work-card__glyph {
+  position: relative;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 6.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: hsl(var(--card-hue) 90% 82% / 0.9);
+  text-shadow: 0 10px 40px hsl(var(--card-hue) 90% 60% / 0.55);
+  transform: translateY(-6px);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.work-card:hover .work-card__glyph {
+  transform: translateY(-6px) scale(1.08) rotate(-3deg);
+}
+
+.work-card__ring {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid hsl(var(--card-hue) 90% 82% / 0.25);
+  box-shadow:
+    0 0 0 28px hsl(var(--card-hue) 90% 82% / 0.05),
+    0 0 0 56px hsl(var(--card-hue) 90% 82% / 0.035);
+}
+
+.work-card__index {
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.work-card__kind {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.28);
+  color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+.work-card__updated {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.repo-card__glow {
+  position: absolute;
+  right: -30%;
+  bottom: -45%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsl(var(--card-hue) 90% 62% / 0.28), transparent 68%);
+  pointer-events: none;
+  transition: transform 0.6s ease;
+}
+
+.repo-card:hover .repo-card__glow {
+  transform: translate(-18px, -18px) scale(1.2);
+}
+
+[data-theme='transparent'] .work-card__glyph {
+  color: hsl(var(--card-hue) 70% 38% / 0.88);
+}
+
+[data-theme='transparent'] .work-card__index,
+[data-theme='transparent'] .work-card__updated {
+  color: var(--ink);
+}
+
+[data-theme='transparent'] .work-card__kind {
+  border-color: var(--hairline-strong);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+/* ============================================================
    Accessibility
    ============================================================ */
 .skip-link {

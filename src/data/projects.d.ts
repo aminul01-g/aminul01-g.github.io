@@ -9,6 +9,7 @@ export interface Project {
   demoUrl?: string;
   featured?: boolean;
   date?: string;
+  updatedAt?: string;
   role?: string;
   highlights?: string[];
   challenges?: string[];

@@ -44,13 +44,13 @@ export function sortProjects(projects: Project[], sortBy: SortBy, sortOrder: Sor
           .localeCompare((b.tags || []).join(' ').toLowerCase());
         break;
       case 'date':
-        comparison = (a.date || '').localeCompare(b.date || '');
+        comparison = (a.date || a.updatedAt || '').localeCompare(b.date || b.updatedAt || '');
         break;
       case 'popularity': {
         // Featured first, newest first; a natural order independent of the
         // ascending/descending toggle used by other sort modes.
         if (Boolean(a.featured) !== Boolean(b.featured)) return a.featured ? -1 : 1;
-        return (b.date || '').localeCompare(a.date || '');
+        return (b.date || b.updatedAt || '').localeCompare(a.date || a.updatedAt || '');
       }
       default:
         return 0;

@@ -5,6 +5,7 @@ import Hero from './Hero';
 import Achievements from '../components/Achievements';
 import Contact from './Contact';
 import FeaturedProjectCard from '../components/FeaturedProjectCard';
+import FeaturedRepos from '../components/FeaturedRepos';
 import BlogCardTiltWrapper from '../components/BlogCardTiltWrapper';
 import ImageWithFallback from '../components/ImageWithFallback';
 import LinkButton from '../components/LinkButton';
@@ -293,10 +294,13 @@ export default function Home(): React.ReactElement {
           </div>
         </section>
 
-        {/* 05 — Writing */}
+        {/* 05 — GitHub */}
+        <FeaturedRepos index="05" />
+
+        {/* 06 — Writing */}
         <section data-ambient="writing" className="bento-card">
           <SectionHeading
-            index="05"
+            index="06"
             label="Writing"
             title="Notes from the journey."
             description="Occasional writing about AI, machine learning and the things I learn along the way."

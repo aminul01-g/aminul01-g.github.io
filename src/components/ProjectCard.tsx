@@ -2,8 +2,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ImageWithFallback from './ImageWithFallback';
 import LinkButton from './LinkButton';
 import { useAnalytics } from '../hooks/useAnalytics';
-import Button from './Button';
-import ProjectPlaceholder from './ProjectPlaceholder';
 import React, { useState, useEffect } from 'react';
 
 export interface ProjectCardProps {
@@ -14,6 +12,8 @@ export interface ProjectCardProps {
   demoUrl?: string;
   thumbnail?: string;
   videoUrl?: string;
+  updatedAt?: string;
+  index?: number;
   caseStudy?: {
     problem: string;
     solution: string;
@@ -21,6 +21,20 @@ export interface ProjectCardProps {
   };
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function updatedLabel(date: string): string {
+  const [year, month] = date.split('-');
+  return `${MONTHS[Number(month) - 1] ?? month} ${year}`;
+}
+
+function hueFor(title: string): number {
+  let hash = 0;
+  for (const char of title) hash = (hash * 31 + char.charCodeAt(0)) % 360;
+  return hash;
+}
+
+/** Editorial project card: a strong visual, one clear story, one clear action. */
 export default function ProjectCard({
   title,
   description,
@@ -29,121 +43,78 @@ export default function ProjectCard({
   demoUrl,
   thumbnail,
   videoUrl,
+  updatedAt,
+  index = 0,
   caseStudy,
 }: ProjectCardProps): React.ReactElement {
   const { trackProjectView, trackEvent } = useAnalytics();
   const [showVideo, setShowVideo] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-
-  // Auto-slide logic: When hovered or in view? User said "when a user will look at the card"
-  // Let's interpret this as "when hovered" -> start timer.
-  // OR "when in view" -> start timer.
-  // "Thumbneal will show for some time then it will automatically silde to the video slide"
-  // I'll make it trigger on hover to be less intrusive, or I can use a simpler
-  // "preview on hover" logic.
-  // BUT the user specifically asked for "slide 1... slide 2... automatically slide".
-  // Let's do it on Hover for now, as constant auto-sliding of multiple cards is bad UX.
-  // Actually, let's use a visibility check so it feels "automatic when looked at".
+  const hue = hueFor(title);
+  const ordinal = String(index + 1).padStart(2, '0');
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
     if (isHovered && videoUrl) {
-      timer = setTimeout(() => {
-        setShowVideo(true);
-      }, 300); // 0.3s delay before showing video
+      timer = setTimeout(() => setShowVideo(true), 300);
     } else {
       setShowVideo(false);
     }
     return () => clearTimeout(timer);
   }, [isHovered, videoUrl]);
 
-  const handleViewDetails = () => {
-    trackProjectView(title);
-  };
-
-  const handleGitHubClick = () => {
-    trackEvent('github_click', 'engagement', title);
-  };
-
   return (
     <motion.article
-      className="group flex flex-col glass-card backdrop-blur-enhanced border-gradient shadow-glass hover:shadow-glow transition-all duration-500 card-hover focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-2xl overflow-hidden"
+      className="work-card group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-[var(--hairline)] bg-[var(--surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-2)]"
+      style={{ '--card-hue': hue } as React.CSSProperties}
       aria-label={`Project: ${title}`}
-      role="article"
       initial={false}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55 }}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
-      whileHover={{
-        y: -10,
-        scale: 1.02,
-        transition: { type: 'spring', stiffness: 300, damping: 20 },
-      }}
-      transition={{
-        duration: 0.6,
-        ease: [0.4, 0, 0.2, 1],
-        staggerChildren: 0.1,
-      }}
-      viewport={{ once: true, margin: '-50px' }}
+      whileHover={{ y: -7 }}
     >
-      {/* Enhanced Project Image/Icon */}
-      {/* Enhanced Project Media Slider */}
-      <div className="relative w-full h-36 bg-gradient-to-br from-primary/10 via-secondary/5 to-accent/10 overflow-hidden">
+      <span className="work-card__glow" aria-hidden="true" />
+
+      {/* Visual band: a real screenshot when available, generated artwork otherwise. */}
+      <div className="work-card__media relative h-44 shrink-0 overflow-hidden border-b border-[var(--hairline)]">
         <AnimatePresence mode="wait">
           {!showVideo || !videoUrl ? (
             <motion.div
-              key="thumbnail"
-              className="absolute inset-0 flex items-center justify-center cursor-pointer"
-              initial={{ x: 0, opacity: 1 }}
-              exit={{ x: '-100%', opacity: 0 }}
-              transition={{ duration: 0.5 }}
-              onClick={() => videoUrl && setShowVideo(true)}
+              key="cover"
+              className="absolute inset-0"
+              initial={{ opacity: 1 }}
+              exit={{ opacity: 0, x: -24 }}
+              transition={{ duration: 0.35 }}
             >
               {thumbnail && thumbnail.startsWith('/') ? (
                 <ImageWithFallback
                   src={thumbnail}
                   alt={`${title} thumbnail`}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
               ) : (
-                <ProjectPlaceholder
-                  title={title}
-                  className="w-full h-full transition-transform duration-500 group-hover:scale-110"
-                />
+                <div className="work-card__art absolute inset-0" aria-hidden="true">
+                  <span className="work-card__glyph">{title.charAt(0).toUpperCase()}</span>
+                  <span className="work-card__ring" />
+                </div>
               )}
-              {/* Enhanced gradient overlays for thumbnail */}
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                initial={false}
-                whileHover={{ opacity: 1 }}
-              />
-              {/* Floating particles for thumbnail */}
-              <div className="absolute inset-0 pointer-events-none">
-                <motion.div
-                  className="absolute top-4 right-4 w-2 h-2 bg-primary/50 rounded-full"
-                  animate={{ y: [0, -10, 0], opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                />
-                <motion.div
-                  className="absolute bottom-4 left-4 w-1.5 h-1.5 bg-secondary/50 rounded-full"
-                  animate={{ y: [0, -8, 0], opacity: [0.3, 0.8, 0.3] }}
-                  transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                />
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--theme-bg-primary)]/70 via-transparent to-transparent" />
             </motion.div>
           ) : (
             <motion.div
               key="video"
               className="absolute inset-0 bg-black"
-              initial={false}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.5 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.35 }}
             >
               {videoUrl.includes('drive.google.com') ? (
                 <iframe
                   src={videoUrl.replace('/view', '/preview')}
-                  className="w-full h-full object-cover"
+                  className="h-full w-full"
                   allow="autoplay"
                   title={`${title} video`}
                 />
@@ -152,7 +123,7 @@ export default function ProjectCard({
                   src={videoUrl
                     .replace('watch?v=', 'embed/')
                     .replace('youtu.be/', 'www.youtube.com/embed/')}
-                  className="w-full h-full object-cover"
+                  className="h-full w-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                   title={`${title} video`}
@@ -160,7 +131,7 @@ export default function ProjectCard({
               ) : (
                 <video
                   src={videoUrl}
-                  className="w-full h-full object-cover"
+                  className="h-full w-full object-cover"
                   controls
                   playsInline
                   controlsList="nodownload"
@@ -171,123 +142,90 @@ export default function ProjectCard({
             </motion.div>
           )}
         </AnimatePresence>
+
+        <div className="absolute inset-x-0 top-0 flex items-start justify-between p-4 font-mono text-[0.66rem] uppercase tracking-[0.18em]">
+          <span className="work-card__index">{ordinal}</span>
+          <span className="work-card__kind rounded-full px-2.5 py-1">
+            {caseStudy ? 'Case study' : 'Project'}
+          </span>
+        </div>
+        {updatedAt && (
+          <span className="work-card__updated absolute bottom-3 left-4 font-mono text-[0.62rem] uppercase tracking-[0.16em]">
+            Updated {updatedLabel(updatedAt)}
+          </span>
+        )}
       </div>
 
-      {/* Enhanced Content Section */}
-      <div className="flex-1 p-6 relative z-10 flex flex-col">
-        <motion.h3
-          className="text-xl font-display font-bold text-[var(--theme-text-primary)] mb-3 line-clamp-2 group-hover:text-primary transition-colors duration-300"
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-        >
+      <div className="relative flex flex-1 flex-col p-5 sm:p-6">
+        <span className="font-mono text-[0.64rem] uppercase tracking-[0.2em] text-[var(--accent-2)]">
+          {tags[0] ?? 'Engineering'}
+          <span className="ml-3 inline-block h-px w-8 align-middle bg-[var(--accent-2)]/40" />
+        </span>
+        <h3 className="mt-3 text-[1.55rem] font-semibold leading-[1.15] tracking-[-0.04em] text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--accent-2)]">
           {title}
-        </motion.h3>
-
-        <motion.p
-          className="text-[var(--theme-text-primary)] text-opacity-80 mb-5 line-clamp-3 leading-relaxed"
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
+        </h3>
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[var(--muted)]">
           {description}
-        </motion.p>
+        </p>
 
-        {/* Impact Snippet if Case Study is available */}
-        {caseStudy && (
-          <motion.div
-            className="mb-5 bg-gradient-to-r from-primary/10 to-indigo-500/10 border border-primary/20 rounded-lg p-3"
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25 }}
-          >
-            <div className="flex items-start gap-2">
-              <span className="text-xl">🚀</span>
-              <div>
-                <span className="font-semibold text-primary text-sm block mb-0.5">Key Impact</span>
-                <span className="text-sm text-[var(--theme-text-primary)] line-clamp-2">
-                  {caseStudy.impact}
-                </span>
-              </div>
-            </div>
-          </motion.div>
+        {caseStudy?.impact && (
+          <blockquote className="mt-4 line-clamp-2 border-l-2 border-[hsl(var(--card-hue)_80%_65%)] pl-3 text-xs leading-relaxed text-[var(--muted)]">
+            <span className="font-mono uppercase tracking-[0.14em] text-[var(--accent-2)]">
+              Key impact —{' '}
+            </span>
+            {caseStudy.impact}
+          </blockquote>
         )}
 
-        {/* Enhanced Tags with better animations */}
-        <motion.div
-          className="flex flex-wrap gap-2 mb-6"
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-          {tags.slice(0, 4).map((tag, i) => (
-            <motion.span
-              key={i}
-              className="px-3 py-1.5 text-xs font-medium rounded-full glass-card backdrop-blur-sm text-[var(--theme-text-primary)] border border-white/20 hover:border-primary/40 hover:text-primary transition-all duration-300"
-              initial={false}
-              animate={{ opacity: 1, scale: 1 }}
-              whileHover={{
-                scale: 1.05,
-                y: -2,
-                transition: { duration: 0.2 },
-              }}
-              transition={{ delay: 0.4 + i * 0.1 }}
-            >
-              #{tag}
-            </motion.span>
-          ))}
-          {tags.length > 4 && (
-            <motion.span
-              className="px-3 py-1.5 text-xs font-medium rounded-full glass-card backdrop-blur-sm text-[var(--theme-text-primary)] text-opacity-60 border border-white/10"
-              initial={false}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.8 }}
-            >
-              +{tags.length - 4} more
-            </motion.span>
-          )}
-        </motion.div>
+        <div className="mt-auto pt-5">
+          <div className="flex flex-wrap gap-2">
+            {tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-[var(--hairline)] px-2.5 py-1 font-mono text-[0.65rem] text-[var(--muted)] transition-colors duration-300 hover:border-[hsl(var(--card-hue)_80%_65%)] hover:text-[var(--ink)]"
+              >
+                #{tag}
+              </span>
+            ))}
+            {tags.length > 3 && (
+              <span className="rounded-full border border-[var(--hairline)] px-2.5 py-1 font-mono text-[0.65rem] text-[var(--muted)]">
+                +{tags.length - 3}
+              </span>
+            )}
+          </div>
 
-        {/* Enhanced Action Buttons */}
-        <motion.div
-          className="flex gap-3 mt-auto"
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-        >
-          <div className="flex-1">
+          <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--hairline)] pt-4">
             <LinkButton
               to={`/projects/${encodeURIComponent(title.replace(/\s+/g, '-').toLowerCase())}`}
-              onClick={handleViewDetails}
-              className="w-full"
+              onClick={() => trackProjectView(title)}
+              className="inline-flex items-center gap-2 text-sm font-semibold"
             >
-              View Details
+              View details
               <svg
-                className="w-4 h-4 ml-2"
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </LinkButton>
-          </div>
 
-          {demoUrl && !demoUrl.startsWith('https://github.com/') && (
-            <div className="flex-1">
-              <Button
-                variant="glass"
-                size="md"
-                className="w-full"
-                icon={
+            <div className="flex items-center gap-2">
+              {demoUrl && !demoUrl.startsWith('https://github.com/') && (
+                <a
+                  href={demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Live demo of ${title}`}
+                  title="Live demo"
+                  onClick={() => trackEvent('demo_click', 'engagement', title)}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--hairline)] text-[var(--muted)] transition hover:border-[hsl(var(--card-hue)_80%_65%)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-2)]"
+                >
                   <svg
-                    className="w-4 h-4"
+                    className="h-4 w-4"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -300,55 +238,32 @@ export default function ProjectCard({
                       d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
                     />
                   </svg>
-                }
-                onClick={() => {
-                  window.open(demoUrl, '_blank', 'noopener,noreferrer');
-                  trackEvent('demo_click', 'engagement', title);
-                }}
-              >
-                Live Demo
-              </Button>
-            </div>
-          )}
-          {github && (
-            <div className="flex-1">
-              <Button
-                variant="glass"
-                size="md"
-                className="w-full"
-                icon={
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.004.07 1.532 1.032 1.532 1.032.892 1.53 2.341 1.088 2.91.832.091-.647.35-1.088.636-1.339-2.221-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.295 2.748-1.025 2.748-1.025.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.847-2.337 4.695-4.566 4.944.359.309.678.919.678 1.852 0 1.336-.012 2.417-.012 2.747 0 .267.18.579.688.481C19.138 20.2 22 16.447 22 12.021 22 6.484 17.523 2 12 2z" />
+                </a>
+              )}
+              {github && (
+                <a
+                  href={github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${title} on GitHub`}
+                  title="Source on GitHub"
+                  onClick={() => trackEvent('github_click', 'engagement', title)}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--hairline)] text-[var(--muted)] transition hover:border-[hsl(var(--card-hue)_80%_65%)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-2)]"
+                >
+                  <svg
+                    className="h-4 w-4"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.18 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .26.18.57.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
                   </svg>
-                }
-                onClick={() => {
-                  if (github) window.open(github, '_blank', 'noopener,noreferrer');
-                  handleGitHubClick();
-                }}
-              >
-                GitHub
-              </Button>
+                </a>
+              )}
             </div>
-          )}
-        </motion.div>
+          </div>
+        </div>
       </div>
-
-      {/* Enhanced border glow effect */}
-      <motion.div
-        className="absolute inset-0 rounded-2xl border border-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-        animate={{
-          borderColor: [
-            'rgba(99, 102, 241, 0.2)',
-            'rgba(139, 92, 246, 0.3)',
-            'rgba(99, 102, 241, 0.2)',
-          ],
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-      />
     </motion.article>
   );
 }
