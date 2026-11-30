@@ -2,6 +2,7 @@ import React from 'react';
 import { projects } from '../data/projects';
 import type { Project } from '../data/projects.d';
 import ProjectCard from '../components/ProjectCard';
+import FeaturedRepos from '../components/FeaturedRepos';
 import ProjectFilterBar from '../components/ProjectFilterBar';
 import SectionHeading from '../components/SectionHeading';
 import { Helmet } from 'react-helmet-async';
@@ -69,9 +70,9 @@ export default function Projects(): React.ReactElement {
   const featured = visible.filter((project) => project.featured);
   const rest = visible.filter((project) => !project.featured);
 
-  const card = (project: Project) => (
+  const card = (project: Project, index: number) => (
     <div key={project.slug} className="h-full" data-testid="project-card">
-      <ProjectCard {...project} />
+      <ProjectCard {...project} index={index} />
     </div>
   );
 
@@ -212,6 +213,10 @@ export default function Projects(): React.ReactElement {
                   </div>
                 </div>
               )}
+
+              <div className="mb-16">
+                <FeaturedRepos index="05" />
+              </div>
 
               {rest.length > 0 && (
                 <div>
