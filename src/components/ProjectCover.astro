@@ -40,6 +40,12 @@ const diagramLabel = `${project.title} system flow: ${project.flow.join(', then 
           <span class="diagram__label">System flow</span>
           <span class="diagram__index">{String(index + 1).padStart(2, '0')}</span>
         </div>
+        {project.coverStat && (
+          <p class="diagram__stat">
+            <span class="diagram__stat-value">{project.coverStat.value}</span>
+            <span class="diagram__stat-label">{project.coverStat.label}</span>
+          </p>
+        )}
         <ol class="diagram__nodes">
           {project.flow.map((node, step) => (
             <li>
@@ -71,14 +77,24 @@ const diagramLabel = `${project.title} system flow: ${project.flow.join(', then 
           <span class="diagram__label">System flow</span>
           <span class="diagram__index">{String(index + 1).padStart(2, '0')}</span>
         </div>
-        <ol class="diagram__nodes">
-          {project.flow.map((node, step) => (
-            <li>
-              <span class="diagram__step">{String(step + 1).padStart(2, '0')}</span>
-              <span>{node}</span>
-            </li>
-          ))}
-        </ol>
+        {project.coverStat && (
+          <p class="diagram__stat">
+            <span class="diagram__stat-value">{project.coverStat.value}</span>
+            <span class="diagram__stat-label">{project.coverStat.label}</span>
+          </p>
+        )}
+        {project.coverStat ? (
+          <p class="diagram__flow">{project.flow.join(' → ')}</p>
+        ) : (
+          <ol class="diagram__nodes">
+            {project.flow.map((node, step) => (
+              <li>
+                <span class="diagram__step">{String(step + 1).padStart(2, '0')}</span>
+                <span>{node}</span>
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
     )}
   </div>
