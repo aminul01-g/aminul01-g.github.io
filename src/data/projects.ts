@@ -423,15 +423,6 @@ export const lab: LabItem[] = [
     note: 'Evaluation-focused; the near-perfect scores are a property of a small, unusually clean dataset, not a clinical claim.',
   },
   {
-    title: 'BERT SQuAD Fine-tuning',
-    year: '2025',
-    summary:
-      'Fine-tuned bert-base-uncased on SQuAD v1.1 for extractive question answering with Hugging Face Transformers, including tokenisation, Trainer-based training and sample inference. Evaluation is incomplete: the notebook was trained on a 3,000-example subset and its compute_metrics is a placeholder, so no valid EM/F1 is reported.',
-    stack: ['Python', 'PyTorch', 'Hugging Face', 'Jupyter'],
-    repo: 'https://github.com/aminul01-g/qa-transformers-finetune',
-    note: 'Learning project — evaluation not validated.',
-  },
-  {
     title: 'Next Word Prediction — LSTM',
     year: '2025',
     summary:
