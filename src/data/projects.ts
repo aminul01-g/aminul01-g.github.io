@@ -18,6 +18,7 @@ export type Project = {
   image?: ImageMetadata;
   imageAlt?: string;
   imageCaption?: string;
+  coverStat?: { value: string; label: string };
   problem: string;
   approach: string[];
   flow: string[];
@@ -120,6 +121,7 @@ export const projects: Project[] = [
       'Used a three-tier vision fallback so a low-confidence image does not become a confident wrong answer.',
       'Documented the architecture with a service map and kept the live demo deployable on Hugging Face Spaces.',
     ],
+    coverStat: { value: '104', label: 'test functions across 13 files' },
     flow: [
       'Bengali UI',
       'FastAPI',
@@ -188,6 +190,7 @@ export const projects: Project[] = [
       'Exposed the graph through a FastAPI service and a Streamlit client with an execution trace for each answer.',
       'Packaged the backend and UI with Docker Compose and added health checks.',
     ],
+    coverStat: { value: '55', label: 'labelled evaluation questions' },
     flow: [
       'Question',
       'LangGraph router',
@@ -244,6 +247,7 @@ export const projects: Project[] = [
       'Shipped a Python v0.2.0 implementation with a REST API, a Textual TUI and a React web interface.',
       'Documented the architecture decisions and release gates in the public snapshot.',
     ],
+    coverStat: { value: '3,220', label: 'test functions in the public snapshot' },
     flow: ['Intent', 'Recipe / plan', 'Capability resolution', 'Policy gate', 'Tool execution'],
     decisions: [
       {
@@ -295,6 +299,7 @@ export const projects: Project[] = [
       'Built CV extraction for PDF and DOCX files with a user-confirmation step before anything is saved.',
       'Added tiered skill-gap reports, nine CRUD modules, authentication, rate limiting and an optional Groq assistant that explains but never invents the score.',
     ],
+    coverStat: { value: '1.000', label: 'top-3 hit rate · 26 labelled profiles' },
     flow: [
       'Profile / CV',
       'Skill extraction',
@@ -321,7 +326,7 @@ export const projects: Project[] = [
         value: '1.000',
         label: 'documented top-3 hit rate on 26 labelled profiles (threshold 0.75)',
       },
-      { value: '754', label: 'test functions counted in the repository' },
+      { value: '753', label: 'test functions counted in the repository' },
       {
         value: 'Docs',
         label: 'evaluation report and limitations',
@@ -421,6 +426,15 @@ export const lab: LabItem[] = [
     stack: ['Python', 'scikit-learn', 'Jupyter'],
     repo: 'https://github.com/aminul01-g/liver-cirrhosis-ml-classification',
     note: 'Evaluation-focused; the near-perfect scores are a property of a small, unusually clean dataset, not a clinical claim.',
+  },
+  {
+    title: 'BERT SQuAD Fine-tuning',
+    year: '2025',
+    summary:
+      'Fine-tuned bert-base-uncased on SQuAD v1.1 for extractive question answering with Hugging Face Transformers, including tokenisation, Trainer-based training and sample inference. Evaluation is incomplete: the notebook was trained on a 3,000-example subset and its compute_metrics is a placeholder, so no valid EM/F1 is reported.',
+    stack: ['Python', 'PyTorch', 'Hugging Face', 'Jupyter'],
+    repo: 'https://github.com/aminul01-g/qa-transformers-finetune',
+    note: 'Learning project — evaluation not validated.',
   },
   {
     title: 'Next Word Prediction — LSTM',
