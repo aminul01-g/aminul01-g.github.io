@@ -5,6 +5,8 @@ export const projects: Project[] = [
     title: 'RAG Chatbot',
     description:
       'A high-performance RAG chatbot built with LangGraph, Groq, and Pinecone. Features an intelligent router that proactively switches between document retrieval and Tavily web search, providing comprehensive answers via a modern Streamlit interface. Includes execution tracing and is Docker-ready for easy deployment.',
+    contribution:
+      'LangGraph router choosing between Pinecone document retrieval and Tavily web search; FastAPI backend, Streamlit UI and execution tracing.',
     tags: ['Ai', 'Llm', 'Rag', 'Agentic Workflow'],
     technologies: ['Python', 'LangGraph', 'Pinecone', 'Groq', 'Streamlit', 'Docker'],
     github: 'https://github.com/aminul01-g/groq-langgraph-rag',
@@ -27,6 +29,8 @@ export const projects: Project[] = [
     title: 'Krishi Bondhu',
     description:
       'KrishiBondhu \u2013 AI-Powered Farmer Assistant built during BUBT Tech Fusion Fest 2025 Hackathon, organized by BASIS Student Forum BUBT. Complete project source code included.',
+    contribution:
+      'Bengali CrewAI chat alongside deterministic feature endpoints for crop disease, irrigation, prices and yield; React/Vite PWA and FastAPI backend.',
     tags: ['Web App', 'Agriculture', 'React', 'Ai'],
     technologies: ['React', 'Node.js', 'Express', 'TailwindCSS', 'MongoDB', 'Framer Motion'],
     github: 'https://github.com/aminul01-g/krishi-bondhu',
@@ -55,7 +59,7 @@ export const projects: Project[] = [
     slug: 'university-management-system',
     thumbnail: '\ud83c\udf93',
     demoUrl: undefined,
-    featured: true,
+    featured: false,
     date: '2025-11-08',
     role: 'Backend Developer',
     caseStudy: {
@@ -332,39 +336,46 @@ export const projects: Project[] = [
   {
     title: 'IntelliReview',
     description: 'Code review is slow and inconsistent when it relies only on static rules.',
+    contribution:
+      'AST scanning for CWE patterns, complexity and duplication combined with Groq and Gemini fix agents; FastAPI backend, React SPA, JWT/API-key auth and YAML rules.',
+    results: 'Repository documents a 46-test pytest suite, currently passing.',
     tags: ['Code Review', 'DevTools', 'LLM'],
     technologies: ['Python', 'TypeScript', 'FastAPI', 'React'],
     github: 'https://github.com/aminul01-g/IntelliReview',
     slug: 'intellireview',
     thumbnail: undefined,
     demoUrl: 'https://huggingface.co/spaces/aminul01-hg/IntelliReview',
-    featured: false,
+    featured: true,
     updatedAt: '2026-11-30',
   },
   {
     title: 'SPECTOR Showcase',
     description:
       'Agentic systems need tool composition without unchecked model output reaching execution.',
+    contribution:
+      'Policy-governed capability composition with structural plan validation; Python v0.2.0 with REST API, TUI and web UI.',
     tags: ['Agentic AI', 'Policy', 'Python'],
     technologies: ['Python', 'FastAPI', 'LLM'],
     github: 'https://github.com/aminul01-g/spector-showcase',
     slug: 'spector-showcase',
     thumbnail: undefined,
     demoUrl: undefined,
-    featured: false,
+    featured: true,
     updatedAt: '2026-11-26',
   },
   {
     title: 'Smart Air Guardian',
     description:
       'Air-quality hardware usually reports raw sensor values rather than an interpretable index.',
+    contribution:
+      'EPA AQI from PM2.5, CO, temperature and humidity; three scikit-learn models embedded as C++ edge inference with a Firebase-backed PWA dashboard.',
     tags: ['IoT', 'Edge ML', 'PWA'],
     technologies: ['C++', 'Python', 'Firebase', 'React'],
     github: 'https://github.com/aminul01-g/Smart_Air_Guardian',
     slug: 'smart-air-guardian',
     thumbnail: undefined,
     demoUrl: undefined,
-    featured: false,
+    featured: true,
     updatedAt: '2026-11-26',
   },
   {

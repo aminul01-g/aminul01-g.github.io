@@ -112,6 +112,9 @@ export default function Blog(): React.ReactElement {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.7 }}
       >
+        <h1 className="sr-only">
+          Writing by Aminul Islam Bhuiyan Amin — AI, machine learning and software notes
+        </h1>
         <SectionHeading
           index="00"
           label="Journal"

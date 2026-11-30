@@ -158,6 +158,9 @@ export default function Projects(): React.ReactElement {
         className="relative z-10 w-full px-4 py-10 pb-24 sm:px-6"
       >
         <div className="mx-auto max-w-7xl">
+          <h1 className="sr-only">
+            Projects by Aminul Islam Bhuiyan Amin — AI, ML and software engineering
+          </h1>
           <SectionHeading
             index="04"
             label="Portfolio"
