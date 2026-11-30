@@ -1,6 +1,6 @@
 # aminul01-g.github.io
 
-Personal portfolio of **Aminul Islam Bhuiyan**, applied AI engineer. Live at
+Personal portfolio of **Md Aminul Islam Bhuiyan Amin**, applied AI/ML engineer. Live at
 [aminul01-g.github.io](https://aminul01-g.github.io).
 
 The site is a static Astro build with no client framework, no analytics and no
@@ -130,4 +130,4 @@ Graph tags and JSON-LD are generated at build time.
 ## License
 
 Code is available under the MIT License (see `LICENSE`). Written content, images and
-the CV are © Aminul Islam Bhuiyan and may not be republished without permission.
+the CV are © Md Aminul Islam Bhuiyan Amin and may not be republished without permission.
