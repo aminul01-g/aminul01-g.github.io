@@ -1,0 +1,145 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, lab } from '../../data/projects';
+
+const categories = ['All', ...new Set(projects.map((project) => project.category))];
+const countFor = (category: string) =>
+  category === 'All'
+    ? projects.length
+    : projects.filter((project) => project.category === category).length;
+
+const pageTitle = 'Work — Aminul Islam Bhuiyan';
+const pageDescription =
+  'Six applied AI case studies: retrieval agents, code review, career matching, computer vision and policy-governed tool execution. Architecture, evidence and limits.';
+
+const collection = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Work',
+  description: pageDescription,
+  url: 'https://aminul01-g.github.io/work/',
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Aminul Islam Bhuiyan',
+    url: 'https://aminul01-g.github.io/',
+  },
+};
+---
+
+<Base title={pageTitle} description={pageDescription} jsonLd={collection}>
+  <header class="page-head">
+    <div class="shell">
+      <p class="eyebrow eyebrow--accent">Work · 2024—2026</p>
+      <h1>Six systems, documented with their tradeoffs.</h1>
+      <p>
+        Each case study covers the problem, the architecture, the decisions that shaped it and what
+        the project does not prove. The lab archive at the bottom keeps the smaller experiments
+        visible without pretending they are products.
+      </p>
+    </div>
+  </header>
+
+  <section aria-labelledby="case-studies-title">
+    <div class="shell">
+      <h2 class="sr-only" id="case-studies-title">
+        Case studies
+      </h2>
+
+      <div class="filters" role="group" aria-label="Filter case studies">
+        {categories.map((category) => (
+          <button
+            class="filter"
+            type="button"
+            data-filter={category === 'All' ? 'all' : category}
+            aria-pressed={category === 'All' ? 'true' : 'false'}
+          >
+            {category}{' '}
+            <span class="filter__count">{String(countFor(category)).padStart(2, '0')}</span>
+          </button>
+        ))}
+        <span class="filter-count" id="filter-count" aria-live="polite">
+          {projects.length} case studies
+        </span>
+      </div>
+
+      <div class="work-grid work-grid--index" id="work-grid">
+        {projects.map((project, index) => (
+          <ProjectCard project={project} lead={index === 0} index={index} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lab-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__label">
+          <span class="index">Lab</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="label">Experiments</span>
+        </div>
+        <div>
+          <h2 id="lab-title">The lab archive.</h2>
+          <p>
+            Smaller experiments, paper reproductions and coursework. Useful evidence of range; not
+            presented as production systems.
+          </p>
+        </div>
+      </div>
+
+      <div class="lab-list">
+        {lab.map((item) => (
+          <article class="lab-row">
+            <div class="lab-row__meta">
+              <span class="mono">{item.year}</span>
+              {item.note && <span class="lab-row__note">{item.note}</span>}
+            </div>
+            <div>
+              <h3>
+                <a href={item.repo} target="_blank" rel="noopener">
+                  {item.title} <span aria-hidden="true">↗</span>
+                </a>
+              </h3>
+              <p>{item.summary}</p>
+              <ul class="lab-row__stack" aria-label="Stack">
+                {item.stack.map((tool) => (
+                  <li class="tag">{tool}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const filters = document.querySelectorAll('[data-filter]');
+      const cards = document.querySelectorAll('[data-project]');
+      const count = document.getElementById('filter-count');
+
+      filters.forEach((button) => {
+        button.addEventListener('click', () => {
+          const filter = button.getAttribute('data-filter');
+          let visible = 0;
+
+          filters.forEach((candidate) => {
+            candidate.setAttribute('aria-pressed', String(candidate === button));
+          });
+
+          cards.forEach((card) => {
+            const show = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.hidden = !show;
+            if (show) visible += 1;
+          });
+
+          if (count) {
+            count.textContent = `${visible} case ${visible === 1 ? 'study' : 'studies'}`;
+          }
+        });
+      });
+    })();
+  </script>
+</Base>

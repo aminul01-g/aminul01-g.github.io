@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+
+const title = 'Accessibility — Aminul Islam Bhuiyan';
+const description =
+  'How this portfolio is built for keyboard, screen-reader and reduced-motion users, and how to report an accessibility problem.';
+---
+
+<Base title={title} description={description}>
+  <header class="page-head">
+    <div class="shell">
+      <p class="eyebrow eyebrow--accent">Accessibility</p>
+      <h1>Built to be read by people, not just browsers.</h1>
+      <p>
+        This site is built toward WCAG 2.2 AA. It is a static site with semantic HTML, visible focus
+        states, keyboard support and no motion that cannot be disabled. It has not been formally
+        certified; the statement below describes what was implemented and tested.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="shell shell--narrow">
+      <div class="prose">
+        <h2>What is in place</h2>
+        <ul>
+          <li>Semantic landmarks, a skip link and a logical heading order on every page.</li>
+          <li>
+            Keyboard-operable navigation, theme toggle and project filters with visible focus rings.
+          </li>
+          <li>Text and interface colours checked for contrast in both light and dark themes.</li>
+          <li>Alternative text for meaningful images and hidden decorative graphics.</li>
+          <li>
+            Reduced-motion support: transitions are effectively removed when the operating system
+            asks for it.
+          </li>
+          <li>Form fields with persistent labels, native validation and a live status message.</li>
+          <li>No autoplay, no carousel, no typewriter effect and no analytics scripts.</li>
+        </ul>
+
+        <h2>Known limitations</h2>
+        <ul>
+          <li>
+            External demos and repositories are not controlled by this site and may have their own
+            accessibility gaps.
+          </li>
+          <li>
+            The contact form is delivered by Formspree; its processing page is outside this site.
+          </li>
+          <li>
+            The CV is a PDF. An HTML version of the same information is available on the experience
+            page.
+          </li>
+        </ul>
+
+        <h2>Report a problem</h2>
+        <p>
+          If something is difficult to use with a keyboard, a screen reader or a zoomed viewport,
+          email
+          <a href={`mailto:${profile.email}`}>{profile.email}</a> with the page and a short
+          description. Accessibility issues are treated as bugs.
+        </p>
+
+        <p class="mono">Last reviewed: 30 November 2026</p>
+      </div>
+    </div>
+  </section>
+</Base>

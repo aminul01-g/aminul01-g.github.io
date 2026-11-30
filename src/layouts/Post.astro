@@ -1,0 +1,78 @@
+---
+import Base from './Base.astro';
+import { posts } from '../data/writing';
+
+interface Props {
+  title: string;
+  metaTitle?: string;
+  description: string;
+  date: string;
+  dateLabel: string;
+  readingTime: string;
+  slug: string;
+}
+
+const { title, metaTitle = title, description, date, dateLabel, readingTime, slug } = Astro.props;
+const index = posts.findIndex((post) => post.slug === slug);
+const next = index >= 0 ? posts[(index + 1) % posts.length] : posts[0];
+const url = `https://aminul01-g.github.io/writing/${slug}/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date,
+  dateModified: date,
+  url,
+  mainEntityOfPage: url,
+  author: {
+    '@type': 'Person',
+    name: 'Aminul Islam Bhuiyan',
+    url: 'https://aminul01-g.github.io/',
+  },
+  publisher: {
+    '@type': 'Person',
+    name: 'Aminul Islam Bhuiyan',
+    url: 'https://aminul01-g.github.io/',
+  },
+};
+---
+
+<Base
+  title={`${metaTitle} — Aminul Islam Bhuiyan`}
+  description={description}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="article-head">
+      <div class="shell shell--narrow">
+        <p class="eyebrow">
+          <a href="/writing/">Writing</a> · {dateLabel}
+        </p>
+        <h1>{title}</h1>
+        <div class="article-head__meta">
+          <span>{readingTime} read</span>
+          <span>By Aminul Islam Bhuiyan</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell shell--narrow article-body">
+      <div class="prose">
+        <slot />
+      </div>
+
+      <nav class="post-next" aria-label="Writing navigation">
+        <a href="/writing/">← All writing</a>
+        {next && next.slug !== slug && (
+          <a href={next.href}>
+            Next: {next.title}
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </nav>
+    </div>
+  </article>
+</Base>

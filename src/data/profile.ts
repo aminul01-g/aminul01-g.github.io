@@ -1,33 +1,42 @@
-export interface Profile {
-  name: string;
-  title: string;
-  slogan: string;
-  profilePic: string;
-  resume: string;
-  github: string;
-  bio: string;
-  linkedin?: string;
-  leetcode?: string;
-  behance?: string;
-  telegram?: string;
-  huggingface?: string;
-  email?: string;
-  location?: string;
-}
-
-export const profile: Profile = {
-  name: 'Md Aminul Islam Bhuiyan Amin',
-  title: 'AI Engineer | LLM Systems & Applied Machine Learning',
-  slogan: 'I build RAG agents, vision pipelines and APIs that actually run.',
-  profilePic: 'https://avatars.githubusercontent.com/u/188814014?v=4',
-  resume: '/resume.pdf',
-  github: 'https://github.com/aminul01-g',
-  bio: 'AI engineer building LLM systems, computer vision and production-style APIs; BUBT CSE student with public, documented projects.',
-  linkedin: 'https://linkedin.com/in/aminulai',
-  leetcode: 'https://leetcode.com/u/aminul01-lc/',
-  behance: 'https://behance.net/aminul01g',
-  telegram: 'https://t.me/aminul01g',
-  huggingface: 'https://huggingface.co/aminul01-hg',
+export const profile = {
+  name: 'Aminul Islam Bhuiyan',
+  legalName: 'Md Aminul Islam Bhuiyan Amin',
+  displayName: 'Aminul Islam Bhuiyan',
+  shortName: 'Aminul',
+  role: 'Applied AI Engineer',
+  focus: 'LLM systems · computer vision · backend APIs',
+  location: 'Dhaka, Bangladesh',
+  timezone: 'Asia/Dhaka (UTC+6)',
   email: 'aminulamin0001@gmail.com',
-  location: 'Mirpur, Dhaka, Bangladesh',
-};
+  github: 'https://github.com/aminul01-g',
+  linkedin: 'https://linkedin.com/in/aminulai',
+  huggingface: 'https://huggingface.co/aminul01-hg',
+  leetcode: 'https://leetcode.com/u/aminul01-lc/',
+  resume: '/resume.pdf',
+  resumeName: 'Aminul-Islam-Bhuiyan-CV.pdf',
+  availability: 'Open to AI/ML engineering roles and applied research collaboration.',
+  siteTitle: 'Aminul Islam Bhuiyan — Applied AI Engineer',
+  siteDescription:
+    'Applied AI engineer in Dhaka building LLM agents, computer-vision pipelines, and the FastAPI and React systems that make them usable.',
+  intro:
+    'I build AI systems that survive contact with users: retrieval agents, computer-vision pipelines, and the APIs and interfaces around them.',
+  proof: [
+    '46-test code-review platform',
+    'Live Bengali farmer assistant',
+    'Policy-governed agent tooling',
+  ],
+  principles: [
+    {
+      title: 'Ship the whole system',
+      body: 'A model is not a product. I build the API, the interface, the container and the documentation that make the work usable by someone else.',
+    },
+    {
+      title: 'Measure before claiming',
+      body: 'I would rather publish a small, honest evaluation than a large, impressive number. When a benchmark does not exist, I say so.',
+    },
+    {
+      title: 'Write down the tradeoffs',
+      body: 'Architecture decisions, failure modes and limitations belong next to the code — not in a launch post after the fact.',
+    },
+  ],
+} as const;

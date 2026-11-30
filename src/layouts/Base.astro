@@ -1,0 +1,159 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  bodyClass?: string;
+}
+
+const { title, description, image, imageAlt, type, noindex, jsonLd, bodyClass } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO
+      title={title}
+      description={description}
+      image={image}
+      imageAlt={imageAlt}
+      type={type}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
+    <meta name="author" content="Aminul Islam Bhuiyan" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#f2efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10110f" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link
+      rel="preload"
+      href="/fonts/instrument-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/instrument-serif-italic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const toggle = document.querySelector('[data-theme-toggle]');
+        const menuToggle = document.querySelector('[data-menu-toggle]');
+        const mobileNav = document.getElementById('mobile-nav');
+
+        const applyThemeLabel = () => {
+          if (!toggle) return;
+          const isDark = root.dataset.theme === 'dark';
+          toggle.setAttribute(
+            'aria-label',
+            isDark ? 'Switch to light theme' : 'Switch to dark theme'
+          );
+        };
+
+        applyThemeLabel();
+
+        toggle?.addEventListener('click', () => {
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch {
+            /* storage can be unavailable in private modes */
+          }
+          applyThemeLabel();
+        });
+
+        if (menuToggle && mobileNav) {
+          let lastFocused = null;
+
+          const setMenu = (open, restoreFocus = false) => {
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            mobileNav.dataset.open = String(open);
+            mobileNav.inert = !open;
+            document.body.classList.toggle('menu-open', open);
+
+            if (open) {
+              lastFocused = document.activeElement;
+              mobileNav.querySelector('a')?.focus();
+            } else if (restoreFocus) {
+              (lastFocused instanceof HTMLElement ? lastFocused : menuToggle).focus();
+            }
+          };
+
+          menuToggle.addEventListener('click', () => {
+            const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+            setMenu(!isOpen, isOpen);
+          });
+
+          mobileNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setMenu(false));
+          });
+
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+              setMenu(false, true);
+            }
+          });
+
+          window.addEventListener('resize', () => {
+            if (window.innerWidth > 760 && menuToggle.getAttribute('aria-expanded') === 'true') {
+              setMenu(false);
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

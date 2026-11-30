@@ -1,0 +1,21 @@
+{
+  "name": "Aminul Islam Bhuiyan — Applied AI Engineer",
+  "short_name": "Aminul",
+  "description": "Portfolio of Aminul Islam Bhuiyan: applied AI, LLM systems and computer vision.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2efe6",
+  "theme_color": "#f2efe6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

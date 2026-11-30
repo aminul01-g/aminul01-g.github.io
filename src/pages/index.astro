@@ -1,0 +1,389 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import portrait from '../assets/images/portrait.webp';
+import { profile } from '../data/profile';
+import { featuredProjects } from '../data/projects';
+import { roles, education, skillGroups } from '../data/experience';
+import { posts } from '../data/writing';
+
+const homeProjects = featuredProjects.filter((project) =>
+  ['intellireview', 'krishi-bondhu', 'careerlens', 'groq-langgraph-rag'].includes(project.slug)
+);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: profile.legalName,
+  url: 'https://aminul01-g.github.io/',
+  image: 'https://aminul01-g.github.io/og-card.png',
+  jobTitle: profile.role,
+  description: profile.siteDescription,
+  email: `mailto:${profile.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Dhaka',
+    addressCountry: 'BD',
+  },
+  sameAs: [profile.github, profile.linkedin, profile.huggingface, profile.leetcode],
+  knowsAbout: [
+    'Large language model systems',
+    'Retrieval-augmented generation',
+    'Agent orchestration',
+    'Computer vision',
+    'Applied machine learning',
+    'Backend engineering',
+  ],
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: profile.siteTitle,
+  url: 'https://aminul01-g.github.io/',
+  description: profile.siteDescription,
+  inLanguage: 'en',
+};
+---
+
+<Base title={profile.siteTitle} description={profile.siteDescription} jsonLd={[person, website]}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero-grid">
+      <div>
+        <div class="hero-role">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="eyebrow">Applied AI Engineer · Dhaka, Bangladesh</span>
+        </div>
+
+        <h1 class="hero-name" id="hero-title">
+          Aminul Islam
+          <br />
+          <em>Bhuiyan</em>
+        </h1>
+
+        <p class="hero-lede">{profile.intro}</p>
+
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="/work/">
+            Selected work
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+          <a
+            class="btn btn--ghost"
+            href="/resume.pdf"
+            download="Aminul-Islam-Bhuiyan-CV.pdf"
+            type="application/pdf"
+          >
+            Download CV
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </a>
+          <a class="text-link" href="/contact/">
+            Get in touch
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </div>
+
+        <ul class="hero-proof" aria-label="Recent evidence">
+          {profile.proof.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="hero-portrait">
+        <div class="portrait-frame">
+          <Image
+            src={portrait}
+            alt={`Portrait of ${profile.name}`}
+            widths={[360, 540, 720]}
+            sizes="(max-width: 760px) 300px, (max-width: 980px) 320px, 360px"
+            format="webp"
+            quality={82}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="portrait-caption">
+          <span>Dhaka · UTC+6</span>
+          <span class="availability">Open to AI/ML roles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__label">
+          <span class="index">01</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="label">Selected work</span>
+        </div>
+        <div>
+          <h2 id="work-title">Systems you can inspect.</h2>
+          <p>
+            Four case studies, each with the architecture, the decisions and the limitations. The
+            full index includes six systems plus a shorter lab archive.
+          </p>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        {homeProjects.map((project, index) => (
+          <ProjectCard project={project} lead={index === 0} index={index} />
+        ))}
+      </div>
+
+      <div class="section-foot">
+        <a class="text-link" href="/work/">
+          All six case studies
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="capabilities-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__label">
+          <span class="index">02</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="label">Capabilities</span>
+        </div>
+        <div>
+          <h2 id="capabilities-title">Four things I can be held accountable for.</h2>
+          <p>
+            No percentage bars. Each capability points to work that demonstrates it, and the case
+            studies show where the work stops.
+          </p>
+        </div>
+      </div>
+
+      <div class="capability-list">
+        {skillGroups.map((group, index) => (
+          <div class="capability">
+            <span class="capability__index">0{index + 1}</span>
+            <h3>{group.label}</h3>
+            <p>{group.summary}</p>
+            <div class="capability__proof">
+              Proof
+              <a href={group.href}>{group.proof}</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="experience-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__label">
+          <span class="index">03</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="label">Experience</span>
+        </div>
+        <div>
+          <h2 id="experience-title">A short, verifiable history.</h2>
+          <p>
+            Professional work, independent systems and the degree, kept in separate sections so none
+            of them has to carry the others.
+          </p>
+        </div>
+      </div>
+
+      <div class="split">
+        <div>
+          <p class="lede">
+            I spent a year working with image data and analysis workflows at IIML, then moved into
+            building complete AI systems in public.
+          </p>
+          <p class="split__link">
+            <a class="text-link" href="/experience/">
+              Full experience and education
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M5 12h14m-6-6 6 6-6 6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </a>
+          </p>
+        </div>
+
+        <dl class="snapshot">
+          {roles.map((role) => (
+            <div class="snapshot__row">
+              <dt>{role.period}</dt>
+              <dd>
+                <strong>{role.title}</strong> — {role.organisation}
+                <br />
+                <span class="muted">{role.summary}</span>
+              </dd>
+            </div>
+          ))}
+          <div class="snapshot__row">
+            <dt>{education.period}</dt>
+            <dd>
+              <strong>{education.degree}</strong>
+              <br />
+              <span class="muted">
+                {education.institution} · {education.location}
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="approach-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__label">
+          <span class="index">04</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="label">Approach</span>
+        </div>
+        <div>
+          <h2 id="approach-title">How I work.</h2>
+          <p>
+            Three habits that show up across the projects: build the whole system, measure before
+            claiming, and write down the tradeoffs.
+          </p>
+        </div>
+      </div>
+
+      <div class="principle-grid">
+        {profile.principles.map((principle, index) => (
+          <article class="principle">
+            <span class="mono">0{index + 1}</span>
+            <h3>{principle.title}</h3>
+            <p>{principle.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="section-foot">
+        <a class="text-link" href="/about/">
+          More about how I work
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="writing-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__label">
+          <span class="index">05</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="label">Writing</span>
+        </div>
+        <div>
+          <h2 id="writing-title">Notes from the work.</h2>
+          <p>
+            Two engineering deep-dives: one on retrieval routing, one on evaluation on a small
+            dataset.
+          </p>
+        </div>
+      </div>
+
+      <div class="post-list">
+        {posts.map((post) => (
+          <a class="post-row" href={post.href}>
+            <span class="post-row__date">{post.dateLabel}</span>
+            <div>
+              <h3>{post.title}</h3>
+              <p>{post.summary}</p>
+            </div>
+            <span class="post-row__read">{post.readingTime}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cta-title">
+    <div class="shell cta">
+      <div>
+        <p class="eyebrow eyebrow--accent">06 — Contact</p>
+        <h2 id="cta-title">Have a system that needs to work?</h2>
+        <p>
+          I am open to AI/ML engineering roles and applied research collaboration. Email is the most
+          reliable way to reach me; I am based in Dhaka and work comfortably across time zones.
+        </p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--primary" href={`mailto:${profile.email}`}>
+          Email me
+        </a>
+        <a class="btn btn--ghost" href="/contact/">
+          Contact details
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

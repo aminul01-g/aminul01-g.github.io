@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../data/writing';
+
+const title = 'Writing — Aminul Islam Bhuiyan';
+const description =
+  'Engineering notes on retrieval routing, evaluation on small datasets and the tradeoffs behind applied AI systems.';
+
+const collection = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  url: 'https://aminul01-g.github.io/writing/',
+  description,
+};
+---
+
+<Base title={title} description={description} jsonLd={collection}>
+  <header class="page-head">
+    <div class="shell">
+      <p class="eyebrow eyebrow--accent">Writing</p>
+      <h1>Notes from the work.</h1>
+      <p>
+        Long-form notes about decisions that were hard to make: how a retrieval agent chooses a
+        branch, and how to evaluate a model when the dataset is too small to trust a perfect score.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="posts-title">
+    <div class="shell shell--narrow">
+      <h2 class="sr-only" id="posts-title">
+        Posts
+      </h2>
+      <div class="post-list">
+        {posts.map((post) => (
+          <a class="post-row" href={post.href}>
+            <span class="post-row__date">{post.dateLabel}</span>
+            <div>
+              <h3>{post.title}</h3>
+              <p>{post.summary}</p>
+            </div>
+            <span class="post-row__read">{post.readingTime}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

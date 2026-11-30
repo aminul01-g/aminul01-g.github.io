@@ -1,0 +1,185 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+
+const title = 'Contact — Aminul Islam Bhuiyan';
+const description =
+  'Contact Aminul Islam Bhuiyan for AI/ML engineering roles, applied research collaboration or questions about the work. Based in Dhaka, available remotely.';
+
+const page = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: title,
+  url: 'https://aminul01-g.github.io/contact/',
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    email: `mailto:${profile.email}`,
+    url: 'https://aminul01-g.github.io/',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Dhaka',
+      addressCountry: 'BD',
+    },
+  },
+};
+---
+
+<Base title={title} description={description} jsonLd={page}>
+  <header class="page-head">
+    <div class="shell">
+      <p class="eyebrow eyebrow--accent">Contact</p>
+      <h1>Tell me what needs to work.</h1>
+      <p>
+        For AI/ML engineering roles, applied research collaboration or a question about one of the
+        case studies, email is the most reliable route. I am based in Dhaka (UTC+6) and work
+        comfortably across time zones.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="contact-title">
+    <div class="shell">
+      <h2 class="sr-only" id="contact-title">
+        Contact details and form
+      </h2>
+
+      <div class="contact-grid">
+        <div>
+          <a class="contact-email" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
+
+          <div class="contact-list">
+            <a class="contact-row" href={profile.linkedin} target="_blank" rel="noopener">
+              <span>LinkedIn</span>
+              <span>
+                in/aminulai <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+            <a class="contact-row" href={profile.github} target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <span>
+                aminul01-g <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+            <a class="contact-row" href={profile.huggingface} target="_blank" rel="noopener">
+              <span>Hugging Face</span>
+              <span>
+                aminul01-hg <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+            <a
+              class="contact-row"
+              href="/resume.pdf"
+              download="Aminul-Islam-Bhuiyan-CV.pdf"
+              type="application/pdf"
+            >
+              <span>CV</span>
+              <span>PDF download</span>
+            </a>
+            <div class="contact-row">
+              <span>Location</span>
+              <span>
+                {profile.location} · {profile.timezone}
+              </span>
+            </div>
+          </div>
+
+          <p class="contact-note">
+            No phone number is published. Email is the best first contact. This site has no
+            analytics or advertising trackers.
+          </p>
+        </div>
+
+        <form class="form" action="https://formspree.io/f/mgvzwoao" method="POST" data-contact-form>
+          <input type="hidden" name="_subject" value="Portfolio contact — aminul01-g.github.io" />
+          <div class="honeypot" aria-hidden="true">
+            <label for="company-website">Leave this field empty</label>
+            <input
+              id="company-website"
+              type="text"
+              name="_gotcha"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="7" required></textarea>
+          </div>
+
+          <button class="btn btn--primary" type="submit">
+            Send message
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+
+          <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+          <p class="form__hint">
+            Delivered by Formspree. If the form fails, email
+            <a href={`mailto:${profile.email}`}>{profile.email}</a> directly.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const form = document.querySelector('[data-contact-form]');
+      if (!form) return;
+
+      const status = form.querySelector('[data-form-status]');
+      const button = form.querySelector('button[type="submit"]');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        status.dataset.state = 'sending';
+        status.textContent = 'Sending your message…';
+        button.disabled = true;
+
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+
+          if (!response.ok) throw new Error(`Formspree responded ${response.status}`);
+
+          form.reset();
+          status.dataset.state = 'success';
+          status.textContent = 'Message sent. Thank you — I will reply by email.';
+        } catch {
+          status.dataset.state = 'error';
+          status.textContent =
+            'The form could not be sent. Please email aminulamin0001@gmail.com directly — the message field can stay as it is.';
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
+</Base>

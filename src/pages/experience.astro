@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import { roles, education, awards, certifications, skillGroups } from '../data/experience';
+
+const title = 'Experience — Aminul Islam Bhuiyan';
+const description =
+  'Professional experience, education, awards and certifications for Aminul Islam Bhuiyan: data analysis at IIML, independent AI systems, and a BSc in CSE at BUBT.';
+
+const page = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: title,
+  url: 'https://aminul01-g.github.io/experience/',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Aminul Islam Bhuiyan',
+    jobTitle: 'Applied AI Engineer',
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Bangladesh University of Business and Technology (BUBT)',
+    },
+  },
+};
+---
+
+<Base title={title} description={description} jsonLd={page}>
+  <header class="page-head">
+    <div class="shell">
+      <p class="eyebrow eyebrow--accent">Experience · Education · Evidence</p>
+      <h1>Work, education, evidence.</h1>
+      <p>
+        A factual record: what I was responsible for, what I studied, and the credentials that can
+        be checked. Each claim is drawn from an employer record, a public repository, a verification
+        page or an institutional record.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="roles-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__label">
+          <span class="index">01</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="label">Roles</span>
+        </div>
+        <div>
+          <h2 id="roles-title">Where the work happened.</h2>
+          <p>
+            One professional role and one independent practice. The independent work is
+            self-directed public engineering, not client work.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        {roles.map((role) => (
+          <article class="role">
+            <div class="role__period">
+              {role.period}
+              <br />
+              {role.location}
+            </div>
+            <div>
+              <h3>{role.title}</h3>
+              <p class="role__org">{role.organisation}</p>
+              <p>{role.summary}</p>
+              <ul>
+                {role.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+              <ul class="role__stack" aria-label="Tools">
+                {role.stack.map((tool) => (
+                  <li class="tag">{tool}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="education-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__label">
+          <span class="index">02</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="label">Education</span>
+        </div>
+        <div>
+          <h2 id="education-title">The formal grounding.</h2>
+          <p>Kept in its own section: a degree is context, not the whole identity.</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <p class="mono">{education.period}</p>
+          <h3>{education.degree}</h3>
+          <p>
+            {education.institution} · {education.location}
+          </p>
+          <p class="info-card__note">{education.major} major</p>
+        </div>
+        <div class="info-card">
+          <h3>Relevant coursework</h3>
+          <ul class="course-list">
+            {education.coursework.map((course) => (
+              <li class="tag">{course}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="awards-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__label">
+          <span class="index">03</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="label">Awards</span>
+        </div>
+        <div>
+          <h2 id="awards-title">Competitions.</h2>
+          <p>
+            Programming contests and one hackathon build. The award level is stated exactly as
+            recorded.
+          </p>
+        </div>
+      </div>
+
+      <div class="award-list">
+        {awards.map((award) => (
+          <div class="award">
+            <div>
+              <h3>{award.title}</h3>
+              <p>
+                {award.detail} · {award.note}
+              </p>
+            </div>
+            <span>{award.year}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="certs-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__label">
+          <span class="index">04</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="label">Certifications</span>
+        </div>
+        <div>
+          <h2 id="certs-title">Credentials, with links.</h2>
+          <p>
+            Four credentials have public verification pages. The BUBT-TAFE completion is an
+            institutional record, so it is listed without a verification link.
+          </p>
+        </div>
+      </div>
+
+      <div class="cert-list">
+        {certifications.map((cert) =>
+          cert.external && cert.href ? (
+            <a class="cert" href={cert.href} target="_blank" rel="noopener">
+              <div>
+                <h3>
+                  {cert.title} <span aria-hidden="true">↗</span>
+                </h3>
+                <p>{cert.issuer}</p>
+              </div>
+              <span>{cert.year}</span>
+            </a>
+          ) : (
+            <div class="cert">
+              <div>
+                <h3>{cert.title}</h3>
+                <p>{cert.issuer} · institutional completion</p>
+              </div>
+              <span>{cert.year}</span>
+            </div>
+          )
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-title">
+    <div class="shell">
+      <div class="section-head">
+        <div class="section-head__label">
+          <span class="index">05</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="label">Toolkit</span>
+        </div>
+        <div>
+          <h2 id="skills-title">Tools I have actually used.</h2>
+          <p>
+            Grouped by the work they support. The case studies are the proof, not the list itself.
+          </p>
+        </div>
+      </div>
+
+      <div class="skill-table">
+        {skillGroups.map((group) => (
+          <div class="skill-row">
+            <h3>{group.label}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <p>
+              Proof: <a href={group.href}>{group.proof}</a>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
