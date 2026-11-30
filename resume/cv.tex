@@ -1,0 +1,113 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=12mm,top=10mm,bottom=10mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\definecolor{ink}{HTML}{141512}
+\definecolor{accent}{HTML}{B83B23}
+\definecolor{muted}{HTML}{5C5B53}
+\definecolor{rule}{HTML}{B3AA98}
+
+\hypersetup{
+  pdftitle={Aminul Islam Bhuiyan — Applied AI Engineer},
+  pdfauthor={Aminul Islam Bhuiyan},
+  pdfsubject={Curriculum Vitae},
+  pdfkeywords={Applied AI, LLM systems, RAG, computer vision, FastAPI, Python, machine learning}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\color{ink}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{7pt}%
+  {\normalfont\bfseries\footnotesize\MakeUppercase{#1}}\par
+  \vspace{-4pt}{\color{rule}\rule{\linewidth}{0.4pt}}\par\vspace{4pt}%
+}
+
+\setlist[itemize]{leftmargin=1.15em,label={\color{accent}\textbullet},itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+
+\newcommand{\role}[4]{%
+  \textbf{#1}\hfill{\color{muted}\small #2}\\[1pt]
+  {\color{accent}\textit{#3}}\hfill{\color{muted}\small #4}\par\vspace{2pt}%
+}
+
+\newcommand{\project}[3]{%
+  \textbf{#1}\hfill{\color{muted}\small #2}\\
+  #3\par\vspace{4pt}%
+}
+
+\begin{document}
+\fontsize{9.5}{11.2}\selectfont
+
+\begin{center}
+  {\fontsize{23}{26}\selectfont\bfseries Aminul Islam Bhuiyan}\\[2pt]
+  {\color{accent}\small\bfseries APPLIED AI ENGINEER}\\[3pt]
+  {\small Dhaka, Bangladesh \,\textbullet\, \href{mailto:aminulamin0001@gmail.com}{aminulamin0001@gmail.com} \,\textbullet\, \href{https://aminul01-g.github.io}{aminul01-g.github.io}}\\[1pt]
+  {\small \href{https://github.com/aminul01-g}{github.com/aminul01-g} \,\textbullet\, \href{https://linkedin.com/in/aminulai}{linkedin.com/in/aminulai} \,\textbullet\, \href{https://huggingface.co/aminul01-hg}{huggingface.co/aminul01-hg}}
+\end{center}
+
+\vspace{2pt}
+{\small Applied AI engineer building LLM agents, computer-vision pipelines and the backend and product layer around them. Public work includes a hybrid code-review platform with 46 test functions, a live Bengali farmer assistant, and policy-governed agent tooling. Owns a system from data and evaluation through API, interface, container and documentation.}
+
+\cvsection{Experience}
+
+\role{Independent AI Developer}{2024 -- Present}{Self-directed public projects}{Remote}
+\begin{itemize}
+  \item Designed and shipped six documented AI systems across retrieval and agent routing, hybrid code review, explainable career matching, crop-disease vision and people tracking.
+  \item Built the surrounding product surface: FastAPI services, React and Next.js interfaces, PostgreSQL, Docker Compose, tests, CI, architecture notes and runbooks.
+  \item Documented evaluation results where they exist and limitations everywhere; no benchmark is claimed where one was not run.
+\end{itemize}
+
+\vspace{3pt}
+\role{Computer Data Analyst Operator}{Jun 2024 -- May 2025}{Intelligent Image Management Ltd (IIML)}{Dhaka, Bangladesh}
+\begin{itemize}
+  \item Prepared and validated image datasets used for analysis and model training.
+  \item Performed statistical analysis and data cleaning with Python, NumPy and Pandas.
+  \item Worked with SQL-based data workflows and collaborated with cross-functional teams on research-driven insights.
+\end{itemize}
+
+\cvsection{Selected Projects}
+
+\project{IntelliReview}{2026}{Hybrid code review: deterministic AST analysis for Python, JavaScript, C++ and Java runs before specialist LLM agents suggest fixes. YAML rule compiler, JWT and API-key authentication, scan history and Monaco diff view. FastAPI, React, TypeScript, Groq, Gemini, Docker; 46 test functions and architecture, security and runbook documentation. \href{https://github.com/aminul01-g/IntelliReview}{github.com/aminul01-g/IntelliReview}}
+
+\project{CareerLens AI}{2026}{Team project (SDP400). Explainable role matching combining 60\% weighted skill coverage with 40\% TF-IDF similarity, CV extraction with user confirmation, and tiered skill-gap reports. Evaluation on 26 labelled profiles reports a top-3 hit rate of 1.000 at 0.75. FastAPI, PostgreSQL, Next.js, scikit-learn. \href{https://github.com/aminul01-g/sdp400-CareerLens_AI}{github.com/aminul01-g/sdp400-CareerLens\_AI}}
+
+\project{KrishiBondhu}{2025}{Bengali farmer assistant built at BUBT Tech Fusion Fest 2025. CrewAI specialist agents handle free-text questions while deterministic services cover crop-disease vision, irrigation estimates, price trends and yield prediction. React PWA, FastAPI, OpenCV, Prophet, scikit-learn; live Hugging Face demo. \href{https://github.com/aminul01-g/krishi-bondhu}{github.com/aminul01-g/krishi-bondhu}}
+
+\project{SPECTOR}{2026}{Policy-governed capability composition for agentic systems: a capability registry, recipe planner, structural validation and a policy gate before tool execution. Public sanitised snapshot with a Python v0.2.0 implementation, REST API, TUI, web client and ADRs. FastAPI, PostgreSQL with pgvector, Redis, React. \href{https://github.com/aminul01-g/spector-showcase}{github.com/aminul01-g/spector-showcase}}
+
+\cvsection{Skills}
+
+{\small
+\textbf{LLM and agents:} LangGraph, LangChain, RAG, Pinecone, Groq, Tavily, prompt design, tool routing, agent orchestration, policy gates.\\
+\textbf{ML and vision:} scikit-learn, PyTorch, Hugging Face, pandas, NumPy, OpenCV, YOLOv8, ByteTrack, cross-validation, leakage analysis.\\
+\textbf{Backend and product:} Python, FastAPI, PostgreSQL, Redis, Docker, REST APIs, React, TypeScript, Next.js, Java, SQL.\\
+\textbf{Practice:} pytest, Jest, Playwright, GitHub Actions, Git, technical documentation, evaluation design.
+}
+
+\cvsection{Education}
+
+{\small
+\textbf{BSc Engineering in Computer Science \& Engineering} \hfill{\color{muted}2023 -- 2027 (expected)}\\
+Bangladesh University of Business and Technology (BUBT), Dhaka \hfill{\color{muted}AI major}\\
+}
+
+\cvsection{Awards and Certifications}
+
+{\small
+\textbf{ICPC Asia Dhaka Regional} --- Honorable Mention (2023, 2025) \,\textbullet\, \textbf{BIUCPC} --- Honorable Mention (2025)\\[3pt]
+\href{https://ostad.app/share/certificate/c33905-md-aminul-islam-bhuiyan-amin}{Ostad --- AI Engineering Bootcamp for Programmers} \hfill{\color{muted}2025}\\
+\href{https://www.coursera.org/account/accomplishments/specialization/HCCYS47OIV8Y}{IBM --- Machine Learning Professional (Coursera)} \hfill{\color{muted}2025}\\
+\href{https://www.coursera.org/account/accomplishments/verify/WU5WQ7J3TGBI}{DeepLearning.AI --- Neural Networks and Deep Learning (Coursera)} \hfill{\color{muted}2025}\\
+\href{https://courses.cognitiveclass.ai/certificates/0bfe1618a2f141dbbc2ac87a2f628ef0}{IBM --- SQL and Relational Databases (Cognitive Class)} \hfill{\color{muted}2025}
+}
+
+\end{document}

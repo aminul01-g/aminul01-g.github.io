@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  mode?: 'card' | 'hero';
+  lead?: boolean;
+  index?: number;
+}
+
+const { project, mode = 'card', lead = false, index = 0 } = Astro.props;
+
+const sizes =
+  mode === 'hero'
+    ? '(max-width: 980px) 100vw, 1120px'
+    : lead
+      ? '(max-width: 980px) 100vw, 620px'
+      : '(max-width: 760px) 100vw, 560px';
+
+const diagramLabel = `${project.title} system flow: ${project.flow.join(', then ')}.`;
+---
+
+{mode === 'hero' ? (
+  <figure class="case-hero">
+    {project.image ? (
+      <Image
+        src={project.image}
+        alt={project.imageAlt ?? project.title}
+        widths={[720, 1080, 1440]}
+        sizes={sizes}
+        format="webp"
+        quality={84}
+        loading="eager"
+        decoding="async"
+      />
+    ) : (
+      <div class="diagram diagram--hero" role="img" aria-label={diagramLabel}>
+        <div class="diagram__top">
+          <span class="diagram__label">System flow</span>
+          <span class="diagram__index">{String(index + 1).padStart(2, '0')}</span>
+        </div>
+        <ol class="diagram__nodes">
+          {project.flow.map((node, step) => (
+            <li>
+              <span class="diagram__step">{String(step + 1).padStart(2, '0')}</span>
+              <span>{node}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
+    <figcaption>{project.imageCaption ?? `System flow · ${project.title}`}</figcaption>
+  </figure>
+) : (
+  <div class:list={['work-card__media', !project.image && 'work-card__media--diagram']}>
+    {project.image ? (
+      <Image
+        src={project.image}
+        alt={project.imageAlt ?? project.title}
+        widths={[480, 720, 1080]}
+        sizes={sizes}
+        format="webp"
+        quality={80}
+        loading={lead ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ) : (
+      <div class="diagram" role="img" aria-label={diagramLabel}>
+        <div class="diagram__top">
+          <span class="diagram__label">System flow</span>
+          <span class="diagram__index">{String(index + 1).padStart(2, '0')}</span>
+        </div>
+        <ol class="diagram__nodes">
+          {project.flow.map((node, step) => (
+            <li>
+              <span class="diagram__step">{String(step + 1).padStart(2, '0')}</span>
+              <span>{node}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
+  </div>
+)}

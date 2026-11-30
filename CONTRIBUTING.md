@@ -6,7 +6,7 @@ Thank you for your interest in contributing! Your help is greatly appreciated.
 
 - Fork the repository and create your branch from `main`.
 - Make your changes, following the code style and best practices.
-- Run `npm run lint` and `npm run format` before submitting.
+- Run `npm run check`, `npm test` and `npm run format:check` before submitting.
 - Write clear, descriptive commit messages.
 - Open a pull request with a clear description of your changes.
 
@@ -23,4 +23,4 @@ Thank you for your interest in contributing! Your help is greatly appreciated.
 
 ## Code of Conduct
 
-Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before contributing. 
+Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.

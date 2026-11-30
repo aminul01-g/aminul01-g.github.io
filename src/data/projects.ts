@@ -1,406 +1,463 @@
-import type { Project } from './projects.d';
+import type { ImageMetadata } from 'astro';
+import intellireviewDashboard from '../assets/images/intellireview-dashboard.png';
+import peopleFlowHeatmap from '../assets/images/people-flow-heatmap.webp';
+
+export type Project = {
+  slug: string;
+  title: string;
+  tagline: string;
+  category: 'LLM systems' | 'Agents' | 'Computer vision' | 'Applied ML';
+  year: string;
+  role: string;
+  context?: string;
+  stack: string[];
+  repo: string;
+  demo?: string;
+  demoLabel?: string;
+  demoNote?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  imageCaption?: string;
+  problem: string;
+  approach: string[];
+  flow: string[];
+  decisions: { title: string; body: string }[];
+  evidence: { value: string; label: string; href?: string }[];
+  limitations: string[];
+  featured: boolean;
+};
 
 export const projects: Project[] = [
   {
-    title: 'RAG Chatbot',
-    description:
-      'A high-performance RAG chatbot built with LangGraph, Groq, and Pinecone. Features an intelligent router that proactively switches between document retrieval and Tavily web search, providing comprehensive answers via a modern Streamlit interface. Includes execution tracing and is Docker-ready for easy deployment.',
-    contribution:
-      'LangGraph router choosing between Pinecone document retrieval and Tavily web search; FastAPI backend, Streamlit UI and execution tracing.',
-    tags: ['Ai', 'Llm', 'Rag', 'Agentic Workflow'],
-    technologies: ['Python', 'LangGraph', 'Pinecone', 'Groq', 'Streamlit', 'Docker'],
-    github: 'https://github.com/aminul01-g/groq-langgraph-rag',
-    slug: 'groq-langgraph-rag',
-    thumbnail: '\ud83e\udd16',
-    demoUrl: undefined,
-    featured: true,
-    date: '2025-12-25',
-    role: 'AI Engineer',
-    caseStudy: {
-      problem:
-        'Enterprise users struggle to find specific information within large internal document repositories, and traditional keyword search often fails to capture semantic meaning or context.',
-      solution:
-        'Architected a RAG pipeline using LangGraph for orchestration and Pinecone for vector storage. Implemented a hybrid search router that dynamically delegates between document retrieval and Tavily web search based on query complexity.',
-      impact:
-        'Compared retrieval quality against a keyword-based baseline and added multi-turn conversations with context spread across domains.',
-    },
-  },
-  {
-    title: 'Krishi Bondhu',
-    description:
-      'KrishiBondhu \u2013 AI-Powered Farmer Assistant built during BUBT Tech Fusion Fest 2025 Hackathon, organized by BASIS Student Forum BUBT. Complete project source code included.',
-    contribution:
-      'Bengali CrewAI chat alongside deterministic feature endpoints for crop disease, irrigation, prices and yield; React/Vite PWA and FastAPI backend.',
-    tags: ['Web App', 'Agriculture', 'React', 'Ai'],
-    technologies: ['React', 'Node.js', 'Express', 'TailwindCSS', 'MongoDB', 'Framer Motion'],
-    github: 'https://github.com/aminul01-g/krishi-bondhu',
-    slug: 'krishi-bondhu',
-    thumbnail: '\ud83c\udf3e',
-    demoUrl: 'https://huggingface.co/spaces/aminul01-hg/KrishiBondhu',
-    featured: true,
-    date: '2025-11-17',
-    role: 'Full Stack Developer',
-    caseStudy: {
-      problem:
-        'Farmers lack access to real-time, localized agricultural advice, leading to suboptimal crop yield and poor disease management in crops.',
-      solution:
-        'Developed an AI-powered farmer assistant web app integrating LLMs for contextual advice, disease detection models, and a responsive React frontend.',
-      impact:
-        'Won recognition at BUBT Tech Fusion Fest 2025. Empowered early testers with instant actionable farming advice and high-accuracy disease diagnostics from crop images.',
-    },
-  },
-  {
-    title: 'University Management System',
-    description:
-      'This is a group project  for Advance programming (CSE341) course on University Management System (UMS) \u2014 a console-based Java application that efficiently manages students, teachers, and courses.',
-    tags: ['Software Engineering', 'Java', 'Sql'],
-    technologies: ['Java', 'Swing', 'MySQL', 'JDBC'],
-    github: 'https://github.com/aminul01-g/University-Management-System',
-    slug: 'university-management-system',
-    thumbnail: '\ud83c\udf93',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-11-08',
-    role: 'Backend Developer',
-    caseStudy: {
-      problem:
-        'Manual university administration processes were time-consuming and prone to errors, making it difficult to track students, courses, and grades efficiently.',
-      solution:
-        'Built a robust console-based Java application with a structured MySQL database using JDBC, supporting CRUD operations for students, teachers, and courses.',
-      impact:
-        'Streamlined university record management by removing data duplication and simplifying queries.',
-    },
-  },
-  {
-    title: 'Multi-Tool Medical AI',
-    description:
-      'A multi-tool AI agent built with LangChain and OpenAI that answers data-specific queries from medical datasets (Heart Disease, Cancer, Diabetes) and retrieves general medical knowledge via web search.',
-    tags: ['Ai', 'Agents', 'Langchain'],
-    technologies: ['Python', 'LangChain', 'OpenAI', 'Pandas'],
-    github: undefined,
-    slug: 'multi-tool-medical-ai',
-    thumbnail: '\ud83e\ude7a',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-09-21',
-    role: 'AI Engineer',
-  },
-  {
-    title: 'Stress Level Detection',
-    description:
-      'The Stress Level Detection System is a machine learning-powered web application that helps users monitor and analyze their stress levels.',
-    tags: ['Ml', 'Healthcare', 'Analytics'],
-    technologies: ['Jupyter Notebook'],
-    github: 'https://github.com/aminul01-g/Stress-Level-Detection-System',
-    slug: 'stress-level-detection-system',
-    thumbnail: '/images/projects/stress-detection-home.webp',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-09-10',
-    role: 'Data Scientist',
-  },
-  {
-    title: 'LinkedIn Post Generator',
-    description:
-      'simple, easy-to-understand AI-powered LinkedIn post generator that helps create professional posts from your ideas',
-    tags: ['Ai', 'Nlp', 'Genai'],
-    technologies: ['Python'],
-    github: 'https://github.com/aminul01-g/LinkedinPostGenerator',
-    slug: 'linkedinpostgenerator',
-    thumbnail: '\u270d\ufe0f',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-09-09',
-    role: 'Developer',
-  },
-  {
-    title: 'QA Transformers Finetune',
-    description:
-      'Fine-tuning a pre-trained BERT model on the SQuAD v1.1 dataset for Question Answering tasks using Hugging Face Transformers. Includes dataset preprocessing, model training, evaluation, and testing on custom questions.',
-    tags: ['Nlp', 'Transformers', 'Qa'],
-    technologies: ['Jupyter Notebook'],
-    github: 'https://github.com/aminul01-g/qa-transformers-finetune',
-    slug: 'qa-transformers-finetune',
-    thumbnail: '\ud83d\udd27',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-09-01',
-    role: 'ML Engineer',
-  },
-  {
-    title: 'IMDB Sentiment Analysis',
-    description:
-      'NLP, Sentiment-Analysis, IMDB, Machine-Learning, Deep-Learning, BERT, Word2Vec, TF-IDF, Python',
-    tags: ['Nlp', 'Sentiment', 'Deep Learning'],
-    technologies: ['Jupyter Notebook'],
-    github:
-      'https://github.com/aminul01-g/my-learning-hub/tree/main/07_DeepLearning/IMDB-Sentiment-Analysis',
-    slug: 'imdb-sentiment-analysis',
-    thumbnail: '\ud83c\udfac',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-08-27',
-    role: 'ML Engineer',
-  },
-  {
-    title: 'Next Word Prediction',
-    description:
-      'Implements a word-level LSTM model in PyTorch for next word prediction using NLP techniques. Includes data preprocessing, custom dataset creation, model training, and inference on real-world text.',
-    tags: ['Nlp', 'Lstm', 'Prediction'],
-    technologies: ['Jupyter Notebook'],
-    github:
-      'https://github.com/aminul01-g/my-learning-hub/tree/main/07_DeepLearning/Next_Word_Prediction-LSTM',
-    slug: 'next_word_prediction-lstm',
-    thumbnail: '\ud83d\udcdd',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-08-08',
-    role: 'ML Engineer',
-  },
-  {
-    title: 'People Flow Tracker',
-    description:
-      'An AI-powered people flow tracking system using YOLOv8 and ByteTrack to count entries/exits and visualize motion intensity via real-time heatmaps. Includes full Python/Colab pipeline, annotated video output, and final heatmap generation for video surveillance and smart analytics applications.',
-    tags: ['Computer Vision', 'Yolo', 'Tracking'],
-    technologies: ['Jupyter Notebook'],
-    github: 'https://github.com/aminul01-g/people-flow-tracker-yolov8',
-    slug: 'people-flow-tracker-yolov8',
-    thumbnail: '/images/projects/people-flow-heatmap.webp',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-08-05',
-    role: 'CV Engineer',
-  },
-  {
-    title: 'QA Prediction RNN',
-    description:
-      'This project implements a simple Recurrent Neural Network (RNN) based question answering model using PyTorch. The model is trained on a small dataset of unique question-answer pairs to demonstrate the basic principles of building a sequence-to-sequence model for this task.',
-    tags: ['Nlp', 'Rnn', 'Qa'],
-    technologies: ['Jupyter Notebook'],
-    github:
-      'https://github.com/aminul01-g/my-learning-hub/tree/main/07_DeepLearning/Question_Answer_prediction-RNN',
-    slug: 'question_answer_prediction-rnn',
-    thumbnail: '\u2753',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-08-03',
-    role: 'ML Engineer',
-  },
-  {
-    title: 'Fashion Mnist Nn Vs Cnn',
-    description:
-      'A comparative study of Neural Networks and Convolutional Neural Networks on the Fashion MNIST dataset using PyTorch.',
-    tags: ['Jupyter Notebook'],
-    technologies: ['Jupyter Notebook'],
-    github:
-      'https://github.com/aminul01-g/my-learning-hub/tree/main/07_DeepLearning/fashion-mnist-nn-vs-cnn',
-    slug: 'fashion-mnist-nn-vs-cnn',
-    thumbnail: '\ud83d\udcbb',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-07-26',
-    role: 'Developer',
-  },
-  {
-    title: 'Digit Classifier',
-    description:
-      'This repository contains code for classifying with high accuracy  handwritten digits from the MNIST dataset using a simple feedforward neural network implemented in PyTorch.',
-    tags: ['Computer Vision', 'Classification', 'Neural Networks'],
-    technologies: ['Jupyter Notebook'],
-    github:
-      'https://github.com/aminul01-g/my-learning-hub/tree/main/07_DeepLearning/Digit_Classification-acc-98.43',
-    slug: 'digit_classification-acc-98.43',
-    thumbnail: '\ud83d\udd22',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-07-17',
-    role: 'ML Engineer',
-  },
-  {
-    title: 'Clothing Classifier',
-    description:
-      'A deep learning model (ANN) trained on the Fashion MNIST dataset using PyTorch. This project demonstrates how to train, save, and deploy a neural network to classify clothing items like shirts, sneakers, trousers, and more.',
-    tags: ['Computer Vision', 'Fashion', 'Cnn'],
-    technologies: ['Jupyter Notebook'],
-    github:
-      'https://github.com/aminul01-g/my-learning-hub/tree/main/07_DeepLearning/clothing-classifier',
-    slug: 'clothing-classifier',
-    thumbnail: '\ud83d\udc55',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-07-17',
-    role: 'ML Engineer',
-  },
-  {
-    title: 'Clustering Iris Dataset',
-    description:
-      "Unsupervised Clustering on Iris Dataset using K-Means, Hierarchical, and DBSCAN with EDA & Evaluation This project applies three unsupervised clustering algorithms to the Iris dataset and visualizes the results using PCA, dendrograms, and DBSCAN's density estimation. Evaluation includes confusion matrix and Adjusted Rand Index.",
-    tags: ['Jupyter Notebook'],
-    technologies: ['Jupyter Notebook'],
-    github:
-      'https://github.com/aminul01-g/my-learning-hub/tree/main/06_MachineLearning/Clustering_Iris_Dataset',
-    slug: 'clustering_iris_dataset',
-    thumbnail: '\ud83d\udcbb',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-07-14',
-    role: 'Developer',
-  },
-  {
-    title: 'Personality Detection',
-    description:
-      'I built a predictive model to classify people as Extroverts or Introverts based on behavioral features like energy level, emotional stability, and openness.  \ud83d\udcda Used a psychological dataset and trained models like Logistic Regression, Decision Tree, and Naive Bayes.',
-    tags: ['Ml', 'Nlp', 'Classification'],
-    technologies: ['Jupyter Notebook'],
-    github:
-      'https://github.com/aminul01-g/my-learning-hub/tree/main/06_MachineLearning/Personality_Detection-Extrovert_vs_Introvert',
-    slug: 'personality_detection-extrovert_vs_introvert',
-    thumbnail: '\ud83c\udfad',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-07-10',
-    role: 'ML Researcher',
-  },
-  {
-    title: 'Diabetes Detection AI',
-    description:
-      'This project uses machine learning algorithms to predict whether a person is diabetic based on medical diagnostic measurements. It is built using Python and trained on the Pima Indians Diabetes Dataset from the UCI Machine Learning Repository.',
-    tags: ['Healthcare', 'Ml', 'Python'],
-    technologies: ['Python', 'scikit-learn', 'Flask', 'Docker'],
-    github:
-      'https://github.com/aminul01-g/my-learning-hub/tree/main/06_MachineLearning/Diabetes-Detection-System',
-    slug: 'diabetes-detection-system',
-    thumbnail: '\ud83c\udfe5',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-07-05',
-    role: 'ML Engineer',
-  },
-  {
-    title: 'AI Study Assistant API',
-    description:
-      'A desktop AI Study Assistant built with Python/Tkinter and powered by Google Gemini to help students manage tasks, track study time, and generate quizzes.',
-    tags: ['Ai', 'Education', 'Api'],
-    technologies: ['Python'],
-    github: 'https://github.com/aminul01-g/ai_study_assistent_with-API-',
-    slug: 'ai_study_assistent_with-api-',
-    thumbnail: '\ud83d\udcd6',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-06-14',
-    role: 'Full Stack Developer',
-  },
-  {
-    title: 'Ames Housing Prediction',
-    description:
-      'This project demonstrates a full machine learning pipeline for predicting house prices using a simulated version of the Ames Housing dataset.',
-    tags: ['Data Science', 'Regression', 'Python'],
-    technologies: ['Python', 'pandas', 'numpy', 'scikit-learn', 'Matplotlib'],
-    github:
-      'https://github.com/aminul01-g/my-learning-hub/tree/main/06_MachineLearning/Predictive-Modeling-of-Ames-Housing-Data',
-    slug: 'predictive-modeling-of-ames-housing-data',
-    thumbnail: '\ud83c\udfe0',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-06-14',
-    role: 'Data Scientist',
-  },
-  {
-    title: 'Cpp',
-    description:
-      'A comprehensive collection of my personal C++ and C code. This repository serves as a practical guide and learning resource, covering everything from fundamental algorithms and data structures to advanced programming patterns and competitive problem-solving.',
-    tags: ['C++'],
-    technologies: ['C++'],
-    github: 'https://github.com/aminul01-g/CPP',
-    slug: 'cpp',
-    thumbnail: '\ud83d\udcbb',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-05-17',
-    role: 'Developer',
-  },
-  {
-    title: 'My Learning Hub',
-    description:
-      '\ud83d\udcd8 A curated collection of notes, code, and resources documenting my AI/ML learning journey \u2014 covering Python, data science, machine learning, deep learning, gen-ai, agentic-ai, deployment, and beyond.',
-    tags: ['Python'],
-    technologies: ['Python'],
-    github: 'https://github.com/aminul01-g/my-learning-hub',
-    slug: 'my-learning-hub',
-    thumbnail: '\ud83d\udcbb',
-    demoUrl: undefined,
-    featured: false,
-    date: '2025-05-15',
-    role: 'Developer',
-  },
-  {
-    title: 'IntelliReview',
-    description: 'Code review is slow and inconsistent when it relies only on static rules.',
-    contribution:
-      'AST scanning for CWE patterns, complexity and duplication combined with Groq and Gemini fix agents; FastAPI backend, React SPA, JWT/API-key auth and YAML rules.',
-    results: 'Repository documents a 46-test pytest suite, currently passing.',
-    tags: ['Code Review', 'DevTools', 'LLM'],
-    technologies: ['Python', 'TypeScript', 'FastAPI', 'React'],
-    github: 'https://github.com/aminul01-g/IntelliReview',
     slug: 'intellireview',
-    thumbnail: undefined,
-    demoUrl: 'https://huggingface.co/spaces/aminul01-hg/IntelliReview',
+    title: 'IntelliReview',
+    tagline: 'Hybrid code review: deterministic analysis plus LLM agents.',
+    category: 'LLM systems',
+    year: '2026',
+    role: 'Design and implementation',
+    stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Groq', 'Gemini', 'Docker'],
+    repo: 'https://github.com/aminul01-g/IntelliReview',
+    demo: 'https://huggingface.co/spaces/aminul01-hg/IntelliReview',
+    demoLabel: 'Open live demo',
+    demoNote: 'The hosted demo opens on a sign-in screen. A free account is required.',
+    image: intellireviewDashboard,
+    imageAlt:
+      'IntelliReview command centre showing health score, technical debt and analysis activity.',
+    imageCaption: 'IntelliReview command centre — health score, debt and recent analysis activity.',
+    problem:
+      'Code review is slow and inconsistent when it depends only on static rules. Rules catch known patterns, but they miss context; an LLM can explain context, but its output is not safe to run unchecked.',
+    approach: [
+      'Built a deterministic phase with language-specific AST parsers for Python, JavaScript, C++ and Java, covering CWE-78, CWE-89 and CWE-22 patterns, cyclomatic complexity and near-duplicate blocks.',
+      'Added a parallel LLM phase with specialist Security, Quality and Tech Debt agents, returning contextual findings and drop-in fix patches in a Monaco diff view.',
+      'Implemented a YAML rule compiler so teams can add project-specific rules without editing application code.',
+      'Added JWT and API-key authentication, scan history, a telemetry feedback loop and a FastAPI backend behind a React SPA.',
+      'Packaged the application for deployment and documented the architecture, security model and runbook in the repository.',
+    ],
+    flow: [
+      'Source upload',
+      'AST + rules',
+      'LLM review agents',
+      'Patch suggestions',
+      'Reviewer decides',
+    ],
+    decisions: [
+      {
+        title: 'Deterministic first, generative second',
+        body: 'The AST pass runs before any model call. It gives the reviewer reproducible findings, and it gives the LLM a structured set of facts instead of asking it to guess.',
+      },
+      {
+        title: 'Suggestions, not automatic commits',
+        body: 'Every generated patch is displayed for a human to accept or reject. Model output never writes to a repository on its own.',
+      },
+      {
+        title: 'Rules are data',
+        body: 'Custom rules live in YAML and are compiled at runtime, which keeps the rule surface auditable and separates policy from application logic.',
+      },
+    ],
+    evidence: [
+      {
+        value: '46',
+        label: 'test functions in the repository',
+        href: 'https://github.com/aminul01-g/IntelliReview/tree/main/backend/tests',
+      },
+      {
+        value: '4',
+        label: 'languages parsed by the AST layer',
+        href: 'https://github.com/aminul01-g/IntelliReview/blob/main/docs/architecture.md',
+      },
+      {
+        value: 'Docs',
+        label: 'architecture, security model and runbook',
+        href: 'https://github.com/aminul01-g/IntelliReview/tree/main/docs',
+      },
+    ],
+    limitations: [
+      'The hosted demo requires an account, so a reviewer cannot inspect the dashboard anonymously yet.',
+      'Fix suggestions still need human review; the project does not claim a benchmark for patch correctness.',
+      'The evaluation is a test suite and internal documentation, not a public code-review benchmark.',
+    ],
     featured: true,
-    updatedAt: '2026-11-30',
   },
   {
-    title: 'SPECTOR Showcase',
-    description:
-      'Agentic systems need tool composition without unchecked model output reaching execution.',
-    contribution:
-      'Policy-governed capability composition with structural plan validation; Python v0.2.0 with REST API, TUI and web UI.',
-    tags: ['Agentic AI', 'Policy', 'Python'],
-    technologies: ['Python', 'FastAPI', 'LLM'],
-    github: 'https://github.com/aminul01-g/spector-showcase',
-    slug: 'spector-showcase',
-    thumbnail: undefined,
-    demoUrl: undefined,
+    slug: 'krishi-bondhu',
+    title: 'KrishiBondhu',
+    tagline: 'A Bengali farmer assistant with vision, retrieval and deterministic domain models.',
+    category: 'Computer vision',
+    year: '2025',
+    role: 'AI and full-stack integration',
+    context: 'Built at BUBT Tech Fusion Fest 2025.',
+    stack: ['Python', 'FastAPI', 'React', 'Vite', 'CrewAI', 'OpenCV', 'Prophet', 'Docker'],
+    repo: 'https://github.com/aminul01-g/krishi-bondhu',
+    demo: 'https://huggingface.co/spaces/aminul01-hg/KrishiBondhu',
+    demoLabel: 'Open live demo',
+    demoNote: 'The Hugging Face Space can take a minute to wake from a cold start.',
+    problem:
+      'Farmers in Bangladesh need local, practical advice in Bengali. A generic chatbot is not enough: crop disease, irrigation, market prices and yield each need a different kind of model and a different failure mode.',
+    approach: [
+      'Built a React/Vite PWA with a Bengali interface, offline queueing and a FastAPI backend.',
+      'Added a conversational path led by a Bengali Interpreter agent that delegates to specialist CrewAI agents for agronomy, market and weather questions.',
+      'Added a deterministic feature path for crop-disease vision, Hargreaves–Samani irrigation estimates, Prophet price trends and a Random Forest yield model.',
+      'Used a three-tier vision fallback so a low-confidence image does not become a confident wrong answer.',
+      'Documented the architecture with a service map and kept the live demo deployable on Hugging Face Spaces.',
+    ],
+    flow: [
+      'Bengali UI',
+      'FastAPI',
+      'CrewAI / domain services',
+      'Vision + forecast models',
+      'Grounded reply',
+    ],
+    decisions: [
+      {
+        title: 'Two paths, not one prompt',
+        body: 'Free-text chat goes through agents; structured features call services directly. This keeps deterministic calculations out of the language model.',
+      },
+      {
+        title: 'Bengali first',
+        body: 'The interface, prompts and agent roles were designed around Bengali input rather than translated from an English product at the end.',
+      },
+      {
+        title: 'Fail visibly on low confidence',
+        body: 'The vision path falls back instead of forcing a diagnosis when the image does not support one.',
+      },
+    ],
+    evidence: [
+      {
+        value: 'Live',
+        label: 'public Hugging Face demo',
+        href: 'https://huggingface.co/spaces/aminul01-hg/KrishiBondhu',
+      },
+      {
+        value: 'Docs',
+        label: 'service architecture and setup in the repository',
+        href: 'https://github.com/aminul01-g/krishi-bondhu',
+      },
+      { value: '2025', label: 'built at BUBT Tech Fusion Fest' },
+    ],
+    limitations: [
+      'Field accuracy for crop-disease images has not been independently benchmarked; the demo is a prototype, not agronomic advice.',
+      'The hosted Space has a cold start and is not a production service.',
+      'The project was built during a hackathon, so some features are intentionally scoped for demonstration.',
+    ],
     featured: true,
-    updatedAt: '2026-11-26',
   },
+  {
+    slug: 'groq-langgraph-rag',
+    title: 'LangGraph RAG',
+    tagline: 'A retrieval agent that decides when to search documents, the web, or neither.',
+    category: 'LLM systems',
+    year: '2025',
+    role: 'Design and implementation',
+    stack: [
+      'Python',
+      'LangGraph',
+      'LangChain',
+      'Pinecone',
+      'Groq',
+      'Tavily',
+      'FastAPI',
+      'Streamlit',
+      'Docker',
+    ],
+    repo: 'https://github.com/aminul01-g/groq-langgraph-rag',
+    problem:
+      'A document chatbot is only useful if it knows what it does not know. Retrieval over a private corpus goes stale, while a web search can ignore the documents that make the answer specific.',
+    approach: [
+      'Built a LangGraph router that chooses between Pinecone document retrieval, Tavily web search and a direct answer.',
+      'Documented the indexing pipeline: PDF extraction, 1,000-character chunks with 200-character overlap, 384-dimensional embeddings and Pinecone storage.',
+      'Exposed the graph through a FastAPI service and a Streamlit client with an execution trace for each answer.',
+      'Packaged the backend and UI with Docker Compose and added health checks.',
+    ],
+    flow: [
+      'Question',
+      'LangGraph router',
+      'Pinecone / Tavily / direct',
+      'Grounded answer',
+      'Trace',
+    ],
+    decisions: [
+      {
+        title: 'Routing is part of the product',
+        body: 'The route decision is visible in the trace. That makes a wrong answer debuggable instead of looking like a model failure.',
+      },
+      {
+        title: 'Trace before polish',
+        body: 'The UI exposes which branch ran and what context was retrieved, because an untraceable RAG system is difficult to improve.',
+      },
+      {
+        title: 'Ship a reproducible stack',
+        body: 'Docker Compose and documented environment variables keep the project runnable without reconstructing the author’s machine.',
+      },
+    ],
+    evidence: [
+      { value: '3', label: 'routing branches: retrieval, web search, direct' },
+      { value: 'Trace', label: 'per-query execution viewer in the Streamlit UI' },
+      {
+        value: 'Docker',
+        label: 'Compose deployment and health checks',
+        href: 'https://github.com/aminul01-g/groq-langgraph-rag',
+      },
+    ],
+    limitations: [
+      'No retrieval or answer-quality benchmark has been published yet. The repository says this explicitly.',
+      'Requires Groq, Pinecone and Tavily credentials, so the hosted demo is intentionally not public.',
+      'The chunking and embedding choices are documented, but they have not been ablated.',
+    ],
+    featured: true,
+  },
+  {
+    slug: 'spector',
+    title: 'SPECTOR',
+    tagline: 'Policy-governed capability composition for agentic systems.',
+    category: 'Agents',
+    year: '2026',
+    role: 'Design and implementation',
+    context: 'Public sanitised snapshot; active development repository is private.',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis', 'React', 'Textual'],
+    repo: 'https://github.com/aminul01-g/spector-showcase',
+    problem:
+      'Agent systems need to compose tools from different providers without letting unchecked model output reach a shell, an HTTP client or a file write.',
+    approach: [
+      'Built a capability registry that resolves tools from independently managed provider boundaries.',
+      'Composed capabilities into recipes and validated every plan structurally before execution.',
+      'Added a policy evaluation gate between plan resolution and tool execution, so model output cannot bypass the contract.',
+      'Shipped a Python v0.2.0 implementation with a REST API, a Textual TUI and a React web interface.',
+      'Documented the architecture decisions and release gates in the public snapshot.',
+    ],
+    flow: ['Intent', 'Recipe / plan', 'Capability resolution', 'Policy gate', 'Tool execution'],
+    decisions: [
+      {
+        title: 'Separate what from how',
+        body: 'SPECTOR decides what should happen and whether it is allowed; provider agents decide how; tools execute and report. The boundary is explicit.',
+      },
+      {
+        title: 'No unchecked execution',
+        body: 'A plan must pass structural validation, capability resolution and policy evaluation before any tool is called.',
+      },
+      {
+        title: 'Publish the reasoning',
+        body: 'ADRs and the implementation plan are part of the public snapshot, not internal-only documentation.',
+      },
+    ],
+    evidence: [
+      { value: 'v0.2.0', label: 'Python implementation in the public snapshot' },
+      {
+        value: 'ADRs',
+        label: 'architecture decisions and acceptance gates',
+        href: 'https://github.com/aminul01-g/spector-showcase/tree/main/docs',
+      },
+      { value: '3', label: 'clients: REST API, TUI and web UI' },
+    ],
+    limitations: [
+      'The active development repository is private; the public repository is a sanitised snapshot.',
+      'No public benchmark for agent task success or policy coverage is published.',
+      'The full stack requires PostgreSQL with pgvector and Redis, so it is not a one-click demo.',
+    ],
+    featured: true,
+  },
+  {
+    slug: 'careerlens',
+    title: 'CareerLens AI',
+    tagline: 'Explainable career matching with a visible skill-gap report.',
+    category: 'Applied ML',
+    year: '2026',
+    role: 'Team project (SDP400)',
+    context:
+      'Built as a team project for SDP400. The repository documents the full system and evaluation.',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'React', 'scikit-learn', 'Groq'],
+    repo: 'https://github.com/aminul01-g/sdp400-CareerLens_AI',
+    problem:
+      'Career advice is often generic. A useful system has to explain why a role fits, which skills are missing, and how confident the match actually is.',
+    approach: [
+      'Built a knowledge base of 250 skills, 100 job roles and 1,234 weighted requirements across 21 role families.',
+      'Implemented an explainable score: 60% weighted skill coverage and 40% TF-IDF cosine similarity, with both components stored and displayed.',
+      'Added context signals for experience, level, recency and depth so two profiles with the same skills do not receive the same ranking.',
+      'Built CV extraction for PDF and DOCX files with a user-confirmation step before anything is saved.',
+      'Added tiered skill-gap reports, nine CRUD modules, authentication, rate limiting and an optional Groq assistant that explains but never invents the score.',
+    ],
+    flow: [
+      'Profile / CV',
+      'Skill extraction',
+      'Weighted coverage + TF-IDF',
+      'Ranked roles',
+      'Skill-gap report',
+    ],
+    decisions: [
+      {
+        title: 'Explain every number',
+        body: 'The engine stores both score components and displays the arithmetic. The language model explains the result; it does not produce the ranking.',
+      },
+      {
+        title: 'The user confirms CV data',
+        body: 'Extracted skills and history are proposed section by section and only saved after confirmation, which avoids silent errors from parsing.',
+      },
+      {
+        title: 'No trained model by design',
+        body: 'The scoring is a formula so every result can be checked by hand. The limitations of that choice are documented rather than hidden.',
+      },
+    ],
+    evidence: [
+      {
+        value: '1.000',
+        label: 'documented top-3 hit rate on 26 labelled profiles (threshold 0.75)',
+      },
+      { value: '754', label: 'test functions counted in the repository' },
+      {
+        value: 'Docs',
+        label: 'evaluation report and limitations',
+        href: 'https://github.com/aminul01-g/sdp400-CareerLens_AI/tree/main/docs',
+      },
+    ],
+    limitations: [
+      'The evaluation set has 26 labelled profiles, which is enough for a course project but not a labour-market study.',
+      'The project is a team effort; this page describes the system, not sole authorship of every module.',
+      'There is no trained model, and the optional assistant requires a Groq API key.',
+    ],
+    featured: true,
+  },
+  {
+    slug: 'people-flow',
+    title: 'People Flow Tracker',
+    tagline: 'Counting people and visualising movement with YOLOv8 and ByteTrack.',
+    category: 'Computer vision',
+    year: '2025',
+    role: 'Implementation',
+    stack: ['Python', 'YOLOv8', 'ByteTrack', 'OpenCV', 'Jupyter'],
+    repo: 'https://github.com/aminul01-g/people-flow-tracker-yolov8',
+    image: peopleFlowHeatmap,
+    imageAlt: 'Decaying movement-intensity heatmap produced by the People Flow Tracker.',
+    imageCaption: 'Decaying movement-intensity heatmap generated from the annotated clip.',
+    problem:
+      'Understanding how people move through a space usually means watching video and counting manually. A useful pipeline should produce entry/exit counts and a spatial summary without custom work for every clip.',
+    approach: [
+      'Used YOLOv8 for person detection and ByteTrack for identity-aware tracking across frames.',
+      'Defined a line-crossing rule to count IN and OUT events.',
+      'Built a decaying movement-intensity heatmap so the output shows where activity accumulated, not just a total.',
+      'Committed an annotated video and the final heatmap as reproducible artefacts.',
+    ],
+    flow: [
+      'Video input',
+      'YOLOv8 detection',
+      'ByteTrack IDs',
+      'Line crossing + heatmap',
+      'Annotated output',
+    ],
+    decisions: [
+      {
+        title: 'Count events, not detections',
+        body: 'Tracking IDs are what make an entry/exit count meaningful; raw detections would double-count the same person.',
+      },
+      {
+        title: 'Show the spatial story',
+        body: 'The heatmap adds information that a single count cannot: where movement concentrates and how it decays over time.',
+      },
+      {
+        title: 'Publish the output',
+        body: 'The annotated video and heatmap are in the repository so the result can be inspected without rerunning the notebook.',
+      },
+    ],
+    evidence: [
+      {
+        value: 'Heatmap',
+        label: 'committed output image',
+        href: 'https://github.com/aminul01-g/people-flow-tracker-yolov8',
+      },
+      { value: '2', label: 'tracked signals: line crossings and movement intensity' },
+      { value: 'Notebook', label: 'reproducible Python/Colab pipeline' },
+    ],
+    limitations: [
+      'This is a notebook pipeline, not a deployed service.',
+      'Accuracy depends on camera angle, occlusion and lighting; no benchmark across datasets is published.',
+      'The heatmap is a visual summary, not a calibrated density estimate.',
+    ],
+    featured: true,
+  },
+];
+
+export type LabItem = {
+  title: string;
+  year: string;
+  summary: string;
+  stack: string[];
+  repo: string;
+  note?: string;
+};
+
+export const lab: LabItem[] = [
   {
     title: 'Smart Air Guardian',
-    description:
-      'Air-quality hardware usually reports raw sensor values rather than an interpretable index.',
-    contribution:
-      'EPA AQI from PM2.5, CO, temperature and humidity; three scikit-learn models embedded as C++ edge inference with a Firebase-backed PWA dashboard.',
-    tags: ['IoT', 'Edge ML', 'PWA'],
-    technologies: ['C++', 'Python', 'Firebase', 'React'],
-    github: 'https://github.com/aminul01-g/Smart_Air_Guardian',
-    slug: 'smart-air-guardian',
-    thumbnail: undefined,
-    demoUrl: undefined,
-    featured: true,
-    updatedAt: '2026-11-26',
-  },
-  {
-    title: 'Voice-Controlled Robot',
-    description:
-      'Hands-free control of a physical robot needs speech recognition and a safe command bridge.',
-    tags: ['Robotics', 'IoT', 'Speech'],
-    technologies: ['Python', 'Arduino', 'Flask', 'Groq'],
-    github: 'https://github.com/aminul01-g/IOT_Robot',
-    slug: 'voice-controlled-robot',
-    thumbnail: undefined,
-    demoUrl: undefined,
-    featured: false,
-    updatedAt: '2026-11-26',
+    year: '2026',
+    summary:
+      'ESP32 air-quality monitor that computes US EPA AQI, runs three scikit-learn models as embedded C++ inference and streams telemetry to a Firebase-backed PWA.',
+    stack: ['C++', 'Python', 'scikit-learn', 'ESP32', 'Firebase'],
+    repo: 'https://github.com/aminul01-g/Smart_Air_Guardian',
+    note: 'Hardware and edge-ML project.',
   },
   {
     title: 'Liver Cirrhosis Classification',
-    description: 'Small medical datasets invite optimistic results when leakage is not checked.',
-    tags: ['Machine Learning', 'Healthcare', 'Evaluation'],
-    technologies: ['Python', 'scikit-learn', 'Jupyter'],
-    github: 'https://github.com/aminul01-g/liver-cirrhosis-ml-classification',
-    slug: 'liver-cirrhosis-ml-classification',
-    thumbnail: undefined,
-    demoUrl: undefined,
-    featured: false,
-    updatedAt: '2026-11-26',
+    year: '2026',
+    summary:
+      'Benchmarked 13 scikit-learn pipelines on a 100-patient dataset with repeated cross-validation, a held-out test set and a leakage sensitivity analysis.',
+    stack: ['Python', 'scikit-learn', 'Jupyter'],
+    repo: 'https://github.com/aminul01-g/liver-cirrhosis-ml-classification',
+    note: 'Evaluation-focused; the near-perfect scores are a property of a small, unusually clean dataset, not a clinical claim.',
+  },
+  {
+    title: 'BERT SQuAD Fine-tuning',
+    year: '2025',
+    summary:
+      'Fine-tuned bert-base-uncased on SQuAD v1.1 for extractive question answering with Hugging Face Transformers, including tokenisation, Trainer-based training and sample inference.',
+    stack: ['Python', 'PyTorch', 'Hugging Face', 'Jupyter'],
+    repo: 'https://github.com/aminul01-g/qa-transformers-finetune',
+    note: 'Paper reproduction / learning project.',
+  },
+  {
+    title: 'Next Word Prediction — LSTM',
+    year: '2025',
+    summary:
+      'Word-level LSTM in PyTorch covering dataset construction, training and inference on real text.',
+    stack: ['Python', 'PyTorch', 'NLP'],
+    repo: 'https://github.com/aminul01-g/my-learning-hub/tree/main/07_DeepLearning/Next_Word_Prediction-LSTM',
+    note: 'Learning project.',
+  },
+  {
+    title: 'Question Answering — RNN',
+    year: '2025',
+    summary:
+      'A small sequence-to-sequence RNN in PyTorch trained on question-answer pairs to demonstrate the mechanics of QA models.',
+    stack: ['Python', 'PyTorch', 'NLP'],
+    repo: 'https://github.com/aminul01-g/my-learning-hub/tree/main/07_DeepLearning/Question_Answer_prediction-RNN',
+    note: 'Learning project.',
+  },
+  {
+    title: 'University Management System',
+    year: '2025',
+    summary:
+      'Console Java application for students, teachers, courses and enrolments across five departments, with SQLite persistence and a CSV fallback.',
+    stack: ['Java', 'SQLite', 'JDBC'],
+    repo: 'https://github.com/aminul01-g/University-Management-System',
+    note: 'CSE341 group project.',
   },
 ];
+
+export const featuredProjects = projects.filter((project) => project.featured);

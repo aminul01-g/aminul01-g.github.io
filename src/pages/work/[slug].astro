@@ -1,0 +1,241 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
+import { projects } from '../../data/projects';
+import type { Project } from '../../data/projects';
+
+type Props = {
+  project: Project;
+  index: number;
+};
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, index },
+  }));
+}
+
+const { project, index } = Astro.props as Props;
+const next = projects[(index + 1) % projects.length];
+const url = `https://aminul01-g.github.io/work/${project.slug}/`;
+
+const title = `${project.title} — ${project.category} case study`;
+const description = project.tagline;
+
+const person = {
+  '@type': 'Person',
+  name: 'Aminul Islam Bhuiyan',
+  url: 'https://aminul01-g.github.io/',
+};
+
+const software = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: project.title,
+  description: project.tagline,
+  url,
+  codeRepository: project.repo,
+  keywords: project.stack.join(', '),
+  ...(project.role.startsWith('Team project') ? { contributor: person } : { author: person }),
+};
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aminul01-g.github.io/' },
+    { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://aminul01-g.github.io/work/' },
+    { '@type': 'ListItem', position: 3, name: project.title, item: url },
+  ],
+};
+---
+
+<Base
+  title={`${title} · Aminul Islam Bhuiyan`}
+  description={description}
+  type="article"
+  jsonLd={[software, breadcrumb]}
+>
+  <article>
+    <header class="case-head">
+      <div class="shell">
+        <div class="case-head__top">
+          <span>
+            <a href="/work/">Work</a> / {project.title}
+          </span>
+          <span>
+            Case study {String(index + 1).padStart(2, '0')} /{' '}
+            {String(projects.length).padStart(2, '0')}
+          </span>
+        </div>
+
+        <h1>{project.title}</h1>
+        <p class="tagline">{project.tagline}</p>
+
+        <dl class="case-meta">
+          <div>
+            <dt>Role</dt>
+            <dd>{project.role}</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>{project.year}</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd>{project.context ?? 'Independent project'}</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>{project.stack.slice(0, 4).join(' · ')}</dd>
+          </div>
+        </dl>
+
+        <div class="case-links">
+          <a class="btn btn--primary" href={project.repo} target="_blank" rel="noopener">
+            Source code
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+          {project.demo && (
+            <a class="btn btn--ghost" href={project.demo} target="_blank" rel="noopener">
+              {project.demoLabel ?? 'Live demo'}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          )}
+        </div>
+
+        {project.demoNote && <p class="case-note">{project.demoNote}</p>}
+      </div>
+    </header>
+
+    <div class="shell">
+      <ProjectCover project={project} mode="hero" index={index} />
+    </div>
+
+    <div class="shell case-body">
+      <section class="case-section" aria-labelledby="problem-title">
+        <span class="case-section__label">01 — Problem</span>
+        <div>
+          <h2 id="problem-title">The problem</h2>
+          <p>{project.problem}</p>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="built-title">
+        <span class="case-section__label">02 — Build</span>
+        <div>
+          <h2 id="built-title">What I built</h2>
+          <ul>
+            {project.approach.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="flow-title">
+        <span class="case-section__label">03 — Flow</span>
+        <div>
+          <h2 id="flow-title">How it moves</h2>
+          <div class="flow" role="img" aria-label={`Flow: ${project.flow.join(', then ')}`}>
+            {project.flow.map((node, step) => (
+              <>
+                {step > 0 && (
+                  <span class="flow__arrow" aria-hidden="true">
+                    →
+                  </span>
+                )}
+                <span class="flow__node">{node}</span>
+              </>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="decisions-title">
+        <span class="case-section__label">04 — Decisions</span>
+        <div>
+          <h2 id="decisions-title">Decisions and tradeoffs</h2>
+          <div class="decision-list">
+            {project.decisions.map((decision) => (
+              <div class="decision">
+                <h3>{decision.title}</h3>
+                <p>{decision.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="evidence-title">
+        <span class="case-section__label">05 — Evidence</span>
+        <div>
+          <h2 id="evidence-title">What can be checked</h2>
+          <div class="evidence-grid">
+            {project.evidence.map((item) => (
+              <div class="evidence-card">
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+                {item.href && (
+                  <a href={item.href} target="_blank" rel="noopener">
+                    Inspect <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="limits-title">
+        <span class="case-section__label">06 — Limits</span>
+        <div>
+          <h2 id="limits-title">What this does not prove</h2>
+          <ul class="limitations">
+            {project.limitations.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="shell">
+      <nav class="case-next" aria-label="Next case study">
+        <span class="eyebrow">Next case study</span>
+        <a href={`/work/${next.slug}/`}>
+          {next.title}
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </article>
+</Base>

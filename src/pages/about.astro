@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import portrait from '../assets/images/portrait.webp';
+import { profile } from '../data/profile';
+
+const title = 'About — Aminul Islam Bhuiyan';
+const description =
+  'How Aminul Islam Bhuiyan approaches applied AI: build the whole system, make failure visible, and report what the evidence actually supports.';
+
+const page = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: title,
+  url: 'https://aminul01-g.github.io/about/',
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.role,
+    description: profile.siteDescription,
+    url: 'https://aminul01-g.github.io/',
+  },
+};
+---
+
+<Base title={title} description={description} jsonLd={page}>
+  <header class="page-head">
+    <div class="shell">
+      <p class="eyebrow eyebrow--accent">About</p>
+      <h1>I care about whether the system works.</h1>
+      <p>
+        A model is one component. The interesting engineering is everything around it: the
+        retrieval, the checks, the interface, the deployment, and the evaluation that tells you the
+        truth.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="about-body-title">
+    <div class="shell">
+      <h2 class="sr-only" id="about-body-title">
+        Background and approach
+      </h2>
+
+      <div class="about-grid">
+        <div class="about-portrait">
+          <figure>
+            <Image
+              src={portrait}
+              alt={`Portrait of ${profile.name}`}
+              widths={[360, 540, 720]}
+              sizes="(max-width: 980px) 320px, 380px"
+              format="webp"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              {profile.location} · {profile.timezone}
+            </figcaption>
+          </figure>
+
+          <dl class="about-facts">
+            <div>
+              <dt>Focus</dt>
+              <dd>LLM systems, computer vision, backend APIs</dd>
+            </div>
+            <div>
+              <dt>Currently</dt>
+              <dd>Independent AI engineering and a BSc in CSE at BUBT (expected 2027)</dd>
+            </div>
+            <div>
+              <dt>Open to</dt>
+              <dd>AI/ML engineering roles and applied research collaboration</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="prose">
+          <p>
+            I am an applied AI engineer based in Dhaka. I build systems where a model has to earn
+            its place: retrieval that can be traced, deterministic checks that run before
+            generation, and interfaces that show a reviewer what happened.
+          </p>
+
+          <p>
+            My work tends to start with a failure mode rather than a model. In code review, the
+            failure is an LLM confidently suggesting a fix that nobody can verify, so IntelliReview
+            runs AST-based analysis first and shows every generated patch for human approval. In
+            retrieval, the failure is a confident answer from a stale document set, so the LangGraph
+            router makes the choice between private documents, the open web and a direct answer
+            visible in the trace. In a farmer assistant, the failure is a wrong crop diagnosis, so
+            the vision path falls back instead of forcing a label.
+          </p>
+
+          <h2>Build the whole system</h2>
+          <p>
+            I am most useful when the work includes the API, the interface, the container, the tests
+            and the documentation — not only the notebook. IntelliReview ships a FastAPI backend, a
+            React front end, a YAML rule compiler and a runbook. KrishiBondhu ships a Bengali PWA
+            and a live Hugging Face demo. SPECTOR ships a REST API, a TUI and a web client.
+          </p>
+
+          <h2>Make failure visible</h2>
+          <p>
+            A system that hides its uncertainty is harder to trust and harder to improve. I prefer a
+            visible routing decision, a low-confidence fallback, a policy gate or a plain
+            limitations section over a polished claim that cannot be checked. That is also why every
+            case study on this site ends with what the project does <em>not</em> prove.
+          </p>
+
+          <h2>Measure before claiming</h2>
+          <p>
+            On a small dataset, a perfect score is usually a property of the dataset. The
+            liver-cirrhosis study reports repeated cross-validation, a held-out test set and a
+            leakage sensitivity analysis, and still says plainly that the near-perfect results are
+            not a clinical claim. The RAG project has no published retrieval benchmark yet, so the
+            case study says that too.
+          </p>
+
+          <blockquote>
+            I would rather show a small, honest result that someone can reproduce than a large
+            number that falls apart under a follow-up question.
+          </blockquote>
+
+          <h2>What I am looking for</h2>
+          <p>
+            AI/ML engineering roles where the work includes evaluation and product constraints, and
+            applied research collaboration where a working system is part of the output. I am based
+            in Dhaka and comfortable working remotely across time zones.
+          </p>
+
+          <p>
+            The best way to judge the fit is the work itself: start with
+            <a href="/work/">the case studies</a>, then check
+            <a href="/experience/">the experience record</a>. If you want the short version,
+            <a href="/resume.pdf" download="Aminul-Islam-Bhuiyan-CV.pdf" type="application/pdf">
+              the CV is here
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

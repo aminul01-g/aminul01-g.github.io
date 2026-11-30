@@ -1,150 +1,134 @@
-# Aminul Islam Bhuiyan Amin – Portfolio & Blog
+# aminul01-g.github.io
 
-Welcome to the source code for [Aminul Islam Bhuiyan Amin’s](https://aminul01-g.github.io) personal portfolio and blog!  
-This project is a modern, accessible, and highly customizable React-based site to showcase my work, skills, and thoughts in AI, ML, and software engineering.
+Personal portfolio of **Aminul Islam Bhuiyan**, applied AI engineer. Live at
+[aminul01-g.github.io](https://aminul01-g.github.io).
 
----
-
-## 🚀 Features
-
-- **Modern UI**: Restrained glass surfaces, typographic hierarchy and a quiet grid
-- **Two Themes**: Dark (default) and light, with no flash of the wrong theme on load
-- **Accessibility**: Skip link, keyboard navigation, visible focus states, reduced-motion support
-- **Responsive Design**: Verified at desktop and 390px mobile with no horizontal overflow
-- **Dynamic Content**: Projects, blog posts, skills and achievements
-- **SEO Optimized**: Meta tags, Open Graph and structured data aligned with hash routes
-- **Performance**: Code splitting, hashed routes and a ~5 MB published artifact
-
-> **Note:** the earlier testimonials, vanity counters and sample demo videos were removed because
-> they were unverified/placeholder content. Add them back only with real, attributable material.
+The site is a static Astro build with no client framework, no analytics and no
+runtime third-party scripts. It exists to make a small body of work easy to inspect:
+six case studies, an experience record, two engineering notes and a CV.
 
 ---
 
-## 🖥️ Tech Stack
+## Stack
 
-- **Frontend**: React, TypeScript, Tailwind CSS
-- **Animation**: Framer Motion
-- **Routing**: React Router
-- **Icons**: React Icons
-- **SEO**: React Helmet Async
-- **Other**: Custom hooks, lazy loading, and more
+- **Astro 7** static output, directory format, clean trailing-slash URLs.
+- **Plain CSS** with design tokens; no UI framework.
+- **Self-hosted fonts** (Instrument Serif, Inter, JetBrains Mono), preloaded.
+- **Astro Assets** for responsive image output.
+- **Playwright + axe-core** for end-to-end and accessibility checks.
+- **GitHub Pages** for deployment via GitHub Actions.
 
 ---
 
-## 📦 Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v16+ recommended)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
-
-### Installation
+## Commands
 
 ```bash
-git clone https://github.com/aminul01-g/aminul01-g.github.io.git
-cd aminul01-g.github.io
 npm install
-# or
-yarn install
+npm run dev          # http://localhost:4321
+npm run check        # Astro + TypeScript diagnostics
+npm run build        # static output in dist/
+npm run preview      # preview the production build
+npm run test:links   # internal links, ids and metadata in dist/
+npm run test:e2e     # Playwright on desktop and mobile viewports
+npm test             # check + build + link checks
 ```
 
-### Running Locally
+The CV is generated from LaTeX source rather than edited as a PDF:
 
 ```bash
-npm start
-# or
-yarn start
-```
-The app will run at [http://localhost:3000](http://localhost:3000).
-
-### Building for Production
-
-```bash
-npm run build
-# or
-yarn build
+cd resume
+pdflatex -interaction=nonstopmode -halt-on-error cv.tex
+cp cv.pdf ../public/resume.pdf
 ```
 
 ---
 
-## 🛠️ Customization
+## Structure
 
-- **Themes**: Easily switch between Light, Dark, Amoled, Nord, Solarized, and High Contrast modes.
-- **Content**: Update your profile, projects, blog posts, and skills in the `/src/data/` directory.
-- **Images**: Place your optimized images in `/public/images/optimized/`.
-
----
-
-## 📁 Project Structure
-
-```
+```text
 src/
-  components/      # Reusable UI components
-  data/            # Profile, projects, blog, etc.
-  hooks/           # Custom React hooks
-  pages/           # Main pages (Home, About, etc.)
-  styles/          # Global and theme CSS
-  App.tsx          # App entry point
-  index.css        # Main CSS (themes, accessibility)
-  ...
+  assets/images/       # source images processed by Astro
+  components/          # SEO, header, footer, project card, schematic cover
+  data/                # profile, projects, experience, writing metadata
+  layouts/             # Base shell and article layout
+  pages/
+    index.astro
+    work/index.astro
+    work/[slug].astro
+    experience.astro
+    about.astro
+    writing/index.astro
+    writing/*.astro
+    contact.astro
+    accessibility.astro
+    404.astro
+  styles/global.css
 public/
-  images/optimized/  # Profile and project images
+  fonts/               # self-hosted WOFF2 subsets
+  images/              # static images not processed by Astro
+  favicon.svg
+  og-card.png
+  resume.pdf
+resume/cv.tex
+scripts/check-links.mjs
+tests/e2e/site.spec.ts
 ```
 
----
-
-## ♿ Accessibility
-
-- **High Contrast Mode**: For users with visual impairments
-- **Keyboard Navigation**: All interactive elements are focusable
-- **Screen Reader Support**: Proper ARIA labels and roles
-- **Color Contrast**: Carefully tuned for all themes
+Case-study content lives in `src/data/projects.ts`; the page template in
+`src/pages/work/[slug].astro` renders it. There is no CMS and no hidden database.
 
 ---
 
-## ✅ Quality checks
+## Content integrity
 
-```bash
-npm run type-check
-CI=true npm test
-npm run lint        # pre-existing prettier warnings remain in src/data/blog.ts
-npm run build
-```
+This site follows one rule: a claim must be traceable to a repository, a test, a
+verification page or an employer record.
 
-All 13 Jest tests pass. Build output is ~5 MB (source maps disabled via `.env`).
+- Project metrics are included only when the corresponding repository contains the
+  measurement. The CareerLens hit rate comes from the project's own evaluation on 26
+  labelled profiles; the RAG case study states that no retrieval benchmark has been
+  published.
+- Hackathon participation is described as a build, not a win.
+- The five credentials are separated into four with public verification links and one
+  institutional completion.
+- The CV is rebuilt from this same evidence. Unsupported metrics from an earlier
+  version were removed rather than reworded.
+- No phone number is published. The contact form posts to Formspree; there are no
+  analytics or advertising scripts.
 
----
-
-## 🌐 Deployment (GitHub Pages)
-
-The site is published from the `main` branch by `.github/workflows/deploy.yml`
-(GitHub Pages source: **GitHub Actions**). No manual upload is needed.
-
-1. Merge changes into `main` (or push to `main`).
-2. The workflow runs `npm ci && npm run build` and uploads `build/` as a Pages artifact.
-3. Verify with `gh run list --repo aminul01-g/aminul01-g.github.io` and open
-   https://aminul01-g.github.io/.
-
-Routing uses `HashRouter`, so deep links look like `https://aminul01-g.github.io/#/projects`.
-Plain paths such as `/about` are not served by GitHub Pages and will 404 — always share hash URLs.
+If a claim needs to change, change the data or the repository evidence first, then the
+page.
 
 ---
 
-## 🙋‍♂️ Author
+## Testing and accessibility
 
-**Md Aminul Islam Bhuiyan Amin**  
-- [Portfolio & Blog](https://aminul01-g.github.io)
-- [GitHub](https://github.com/aminul01-g)
-- [LinkedIn](https://linkedin.com/in/aminulai)
+- `astro check` covers TypeScript and Astro diagnostics.
+- `scripts/check-links.mjs` verifies every internal `href`, `src` and `srcset`, checks
+  for duplicate ids and requires a title, description and canonical URL on each page.
+- Playwright runs on desktop Chromium and a Pixel 7 viewport: navigation, filtering,
+  theme persistence, the mobile menu, the mocked contact form, the PDF response and
+  overflow at 320/390/768/1440px.
+- axe-core scans the home, work index, a case study and the contact page against WCAG
+  2.0/2.1/2.2 A and AA rules, in both light and dark themes.
+- Motion is limited to short hover and theme transitions and is disabled under
+  `prefers-reduced-motion`.
 
 ---
 
-## 📄 License
+## Deployment
 
-This project is open source and available under the [MIT License](LICENSE).
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds `dist/` and
+publishes it with GitHub Pages. Pull requests run `.github/workflows/ci.yml`. The site
+uses no base path because it is served from the repository root at
+`https://aminul01-g.github.io`.
+
+`public/robots.txt` points at the generated sitemap index. Per-page metadata, Open
+Graph tags and JSON-LD are generated at build time.
 
 ---
 
-## ⭐️ Show your support
+## License
 
-If you like this project, please consider starring the repo or sharing it!
+Code is available under the MIT License (see `LICENSE`). Written content, images and
+the CV are © Aminul Islam Bhuiyan and may not be republished without permission.

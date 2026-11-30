@@ -1,4 +1,4 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Allow: /
-Sitemap: https://aminul01-g.github.io/sitemap.xml
+
+Sitemap: https://aminul01-g.github.io/sitemap-index.xml
