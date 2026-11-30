@@ -7,7 +7,10 @@ const socials = [
   { href: profile.github, label: 'GitHub' },
   { href: profile.linkedin, label: 'LinkedIn' },
   { href: profile.huggingface, label: 'Hugging Face' },
-  { href: profile.leetcode, label: 'LeetCode' },
+  // LeetCode intentionally omitted from the footer: the linked profile
+  // (rank ~1.5M, no solved problems shown) weakens, rather than supports,
+  // the professional presentation. It remains in profile data / JSON-LD
+  // only if re-added deliberately.
 ];
 ---
 

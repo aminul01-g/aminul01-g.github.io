@@ -8,9 +8,9 @@ import { featuredProjects } from '../data/projects';
 import { roles, education, skillGroups } from '../data/experience';
 import { posts } from '../data/writing';
 
-const homeProjects = featuredProjects.filter((project) =>
-  ['intellireview', 'krishi-bondhu', 'careerlens', 'groq-langgraph-rag'].includes(project.slug)
-);
+// All six case studies on the home page: hiding SPECTOR and People Flow
+// behind "All six" cost the two projects most of their visibility.
+const homeProjects = featuredProjects;
 
 const person = {
   '@context': 'https://schema.org',
@@ -27,7 +27,7 @@ const person = {
     addressLocality: 'Dhaka',
     addressCountry: 'BD',
   },
-  sameAs: [profile.github, profile.linkedin, profile.huggingface, profile.leetcode],
+  sameAs: [profile.github, profile.linkedin, profile.huggingface],
   knowsAbout: [
     'Large language model systems',
     'Retrieval-augmented generation',
@@ -121,6 +121,18 @@ const website = {
             <li>{item}</li>
           ))}
         </ul>
+
+        <p class="hero-socials">
+          <a href={profile.github} target="_blank" rel="noopener">
+            GitHub ↗
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener">
+            LinkedIn ↗
+          </a>
+          <a href={profile.huggingface} target="_blank" rel="noopener">
+            Hugging Face ↗
+          </a>
+        </p>
       </div>
 
       <div class="hero-portrait">
@@ -156,8 +168,8 @@ const website = {
         <div>
           <h2 id="work-title">Systems you can inspect.</h2>
           <p>
-            Four case studies, each with the architecture, the decisions and the limitations. The
-            full index includes six systems plus a shorter lab archive.
+            Six case studies, each with the architecture, the decisions and the limitations — plus
+            a shorter lab archive for the smaller experiments.
           </p>
         </div>
       </div>
@@ -210,8 +222,8 @@ const website = {
             <h3>{group.label}</h3>
             <p>{group.summary}</p>
             <div class="capability__proof">
-              Proof
-              <a href={group.href}>{group.proof}</a>
+              Proof: {group.proof}
+              <a href="/work/">See the work →</a>
             </div>
           </div>
         ))}
