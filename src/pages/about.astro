@@ -86,7 +86,7 @@ const page = {
           <p>
             My work tends to start with a failure mode rather than a model. In code review, the
             failure is an LLM confidently suggesting a fix that nobody can verify, so IntelliReview
-            runs AST-based analysis first and shows every generated patch for human approval. In
+            runs deterministic analysis first and shows every generated patch for human approval. In
             retrieval, the failure is a confident answer from a stale document set, so the LangGraph
             router makes the choice between private documents, the open web and a direct answer
             visible in the trace. In a farmer assistant, the failure is a wrong crop diagnosis, so
@@ -122,6 +122,30 @@ const page = {
             I would rather show a small, honest result that someone can reproduce than a large
             number that falls apart under a follow-up question.
           </blockquote>
+
+          <h2>Research interests</h2>
+          <p>
+            I am interested in the questions my projects keep raising, not in claiming a research
+            record I do not have. No publications are claimed here.
+          </p>
+          <ul>
+            <li>
+              <strong>Evaluating retrieval systems:</strong> route accuracy, recall at k and answer
+              faithfulness for RAG, on labelled question sets rather than demonstrations.
+            </li>
+            <li>
+              <strong>Constraining agents:</strong> policy gates, capability registries and
+              structural validation so model output cannot reach a tool unchecked.
+            </li>
+            <li>
+              <strong>Honest evaluation on small data:</strong> repeated cross-validation, leakage
+              analysis and error analysis when a dataset is too small for a single headline number.
+            </li>
+            <li>
+              <strong>Applied computer vision:</strong> detection and tracking that produce a
+              checkable count or overlay, including in low-resource settings such as agriculture.
+            </li>
+          </ul>
 
           <h2>What I am looking for</h2>
           <p>

@@ -281,9 +281,9 @@ h3 {
   top: 0;
   z-index: 100;
   border-bottom: 1px solid var(--hairline);
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* Solid background: the previous 90% translucent header let scrolled
+     content show through and made headings illegible behind the nav. */
+  background: var(--paper);
 }
 
 .nav-inner {
@@ -591,6 +591,27 @@ h3 {
   height: 4px;
   background: var(--accent);
   border-radius: 50%;
+}
+
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+}
+
+.hero-socials a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.hero-socials a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .hero-portrait {

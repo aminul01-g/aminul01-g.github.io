@@ -47,7 +47,7 @@ export const projects: Project[] = [
     problem:
       'Code review is slow and inconsistent when it depends only on static rules. Rules catch known patterns, but they miss context; an LLM can explain context, but its output is not safe to run unchecked.',
     approach: [
-      'Built a deterministic phase with language-specific AST parsers for Python, JavaScript, C++ and Java, covering CWE-78, CWE-89 and CWE-22 patterns, cyclomatic complexity and near-duplicate blocks.',
+      'Built a deterministic phase with AST parsing for Python and JavaScript and pattern-based checks for C++ and Java, covering CWE-78 and CWE-89 patterns, cyclomatic complexity and near-duplicate blocks.',
       'Added a parallel LLM phase with specialist Security, Quality and Tech Debt agents, returning contextual findings and drop-in fix patches in a Monaco diff view.',
       'Implemented a YAML rule compiler so teams can add project-specific rules without editing application code.',
       'Added JWT and API-key authentication, scan history, a telemetry feedback loop and a FastAPI backend behind a React SPA.',
@@ -82,7 +82,7 @@ export const projects: Project[] = [
       },
       {
         value: '4',
-        label: 'languages parsed by the AST layer',
+        label: 'languages covered by deterministic analysis',
         href: 'https://github.com/aminul01-g/IntelliReview/blob/main/docs/architecture.md',
       },
       {
@@ -426,10 +426,10 @@ export const lab: LabItem[] = [
     title: 'BERT SQuAD Fine-tuning',
     year: '2025',
     summary:
-      'Fine-tuned bert-base-uncased on SQuAD v1.1 for extractive question answering with Hugging Face Transformers, including tokenisation, Trainer-based training and sample inference.',
+      'Fine-tuned bert-base-uncased on SQuAD v1.1 for extractive question answering with Hugging Face Transformers, including tokenisation, Trainer-based training and sample inference. Evaluation is incomplete: the notebook was trained on a 3,000-example subset and its compute_metrics is a placeholder, so no valid EM/F1 is reported.',
     stack: ['Python', 'PyTorch', 'Hugging Face', 'Jupyter'],
     repo: 'https://github.com/aminul01-g/qa-transformers-finetune',
-    note: 'Paper reproduction / learning project.',
+    note: 'Learning project — evaluation not validated.',
   },
   {
     title: 'Next Word Prediction — LSTM',

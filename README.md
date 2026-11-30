@@ -65,7 +65,6 @@ src/
   styles/global.css
 public/
   fonts/               # self-hosted WOFF2 subsets
-  images/              # static images not processed by Astro
   favicon.svg
   og-card.png
   resume.pdf

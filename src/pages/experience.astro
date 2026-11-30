@@ -103,7 +103,7 @@ const page = {
           <p>
             {education.institution} · {education.location}
           </p>
-          <p class="info-card__note">{education.major} major</p>
+          <p class="info-card__note">{education.major}</p>
         </div>
         <div class="info-card">
           <h3>Relevant coursework</h3>
@@ -219,7 +219,7 @@ const page = {
               ))}
             </ul>
             <p>
-              Proof: <a href={group.href}>{group.proof}</a>
+              Proof: {group.proof} — <a href="/work/">see the case studies</a>
             </p>
           </div>
         ))}
