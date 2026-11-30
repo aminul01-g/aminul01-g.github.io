@@ -1,125 +1,96 @@
 import { TimelineItem } from '../components/InteractiveTimeline';
 import React from 'react';
 
+const glyph = (path: string): React.ReactNode =>
+  React.createElement(
+    'svg',
+    {
+      className: 'h-6 w-6',
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: '2',
+      viewBox: '0 0 24 24',
+      'aria-hidden': true,
+    },
+    React.createElement('path', { strokeLinecap: 'round', strokeLinejoin: 'round', d: path })
+  );
+
+const code = glyph(
+  'M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'
+);
+const briefcase = glyph('M3 7h18v13H3zM8 7V5a2 2 0 012-2h4a2 2 0 012 2v2');
+const book = glyph('M12 4L2 8l10 4 10-4-10-4zM4 11v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5');
+const award = glyph('M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.1l5.8-.8L12 3z');
+const trophy = glyph(
+  'M8 21h8m-4-4v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v2a4 4 0 004 4m9-6h3v2a4 4 0 01-4 4'
+);
+
+/** Factual roles, education and recognition. No unverified performance claims. */
 export const timelineData: TimelineItem[] = [
   {
     id: '1',
-    title: 'AI Engineering Student',
-    subtitle: 'Bangladesh University of Business and Technology',
+    title: 'Independent AI Developer & Researcher',
+    subtitle: 'Remote · 01/2024 – Present',
     description:
-      'Currently pursuing my degree in AI Engineering, focusing on machine learning, deep learning, and artificial intelligence applications. Learning cutting-edge technologies and methodologies.',
-    date: '2023 - Present',
-    type: 'education',
-    icon: React.createElement(
-      'svg',
-      { className: 'w-6 h-6', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      React.createElement('path', {
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-        strokeWidth: '2',
-        d: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
-      })
-    ),
-    tags: ['AI', 'Machine Learning', 'Deep Learning', 'Python'],
+      'Built and published RAG, computer-vision and NLP systems with FastAPI and Streamlit interfaces, Docker setup and public documentation.',
+    date: '2024 – Present',
+    type: 'experience',
+    icon: code,
+    tags: ['LangGraph', 'Pinecone', 'YOLOv8', 'FastAPI', 'Docker'],
   },
   {
     id: '2',
-    title: 'Machine Learning Projects',
-    subtitle: 'Personal & Academic Projects',
+    title: 'Computer Data Analyst Operator',
+    subtitle: 'Intelligent Image Management Ltd (IIML) · Dhaka · 06/2024 – 05/2025',
     description:
-      'Developed multiple machine learning projects including predictive modeling, computer vision applications, and natural language processing systems. Implemented various algorithms and frameworks.',
-    date: '2023 - Present',
+      'Prepared image datasets and performed statistical analysis for an image-management product; worked with Python and SQL-based data workflows.',
+    date: '2024 – 2025',
     type: 'experience',
-    icon: React.createElement(
-      'svg',
-      { className: 'w-6 h-6', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      React.createElement('path', {
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-        strokeWidth: '2',
-        d: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
-      })
-    ),
-    tags: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'OpenCV'],
+    icon: briefcase,
+    tags: ['Python', 'Pandas', 'SQL', 'Data cleaning'],
   },
   {
     id: '3',
-    title: 'Certification',
-    subtitle: 'Coursera & DeepLearning.ai',
+    title: 'BSc Engineering in Computer Science (AI major)',
+    subtitle: 'Bangladesh University of Business and Technology · Dhaka',
     description:
-      'Completed comprehensive machine learning and deep learning certifications, covering statistical analysis, data visualization, and predictive modeling techniques.',
-    date: '2023',
-    type: 'achievement',
-    icon: React.createElement(
-      'svg',
-      { className: 'w-6 h-6', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      React.createElement('path', {
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-        strokeWidth: '2',
-        d: 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z',
-      })
-    ),
-    tags: ['Data Science', 'Statistics', 'Visualization', 'R'],
+      'Coursework in machine learning, deep learning, computer vision, NLP, data structures and database systems; expected completion 2027.',
+    date: '2023 – 2027',
+    type: 'education',
+    icon: book,
+    tags: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'NLP'],
   },
   {
     id: '4',
-    title: 'Web Development Skills',
-    subtitle: 'Full-Stack Development',
+    title: 'Verified certifications',
+    subtitle: 'Ostad · IBM · DeepLearning.AI · BUBT',
     description:
-      'Built modern web applications using React, TypeScript, and Node.js. Created responsive designs with Tailwind CSS and implemented RESTful APIs.',
-    date: '2022 - Present',
-    type: 'experience',
-    icon: React.createElement(
-      'svg',
-      { className: 'w-6 h-6', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      React.createElement('path', {
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-        strokeWidth: '2',
-        d: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
-      })
-    ),
-    tags: ['React', 'TypeScript', 'Node.js', 'Tailwind CSS'],
+      'Five public credentials in AI engineering, machine learning, deep learning, SQL and data analytics. Verification links are on the About page.',
+    date: '2025',
+    type: 'achievement',
+    icon: award,
+    tags: ['AI Bootcamp', 'Machine Learning', 'Deep Learning', 'SQL'],
   },
   {
     id: '5',
-    title: 'Competitive Programming',
-    subtitle: 'LeetCode & CodeForces',
+    title: 'ICPC honorable mention',
+    subtitle: 'Asia Dhaka Regional 2023 & 2025 · BIUCPC 2025',
     description:
-      'Active participant in competitive programming contests, solving algorithmic problems and improving problem-solving skills. Achieved high rankings in various competitions.',
-    date: '2022 - Present',
+      'Honorable mention in the ICPC Asia Dhaka Regional in 2023 and 2025, and in the BUBT inter-university programming contest in 2025.',
+    date: '2023 – 2025',
     type: 'achievement',
-    icon: React.createElement(
-      'svg',
-      { className: 'w-6 h-6', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      React.createElement('path', {
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-        strokeWidth: '2',
-        d: 'M13 10V3L4 14h7v7l9-11h-7z',
-      })
-    ),
-    tags: ['Algorithms', 'Data Structures', 'C++', 'Python'],
+    icon: trophy,
+    tags: ['Algorithms', 'Competitive Programming', 'Teamwork'],
   },
   {
     id: '6',
-    title: 'Open Source Contributions',
-    subtitle: 'GitHub Projects',
+    title: 'Hackathon build — KrishiBondhu',
+    subtitle: 'BUBT Tech Fusion Fest 2025',
     description:
-      'Contributed to various open-source projects and created personal projects that demonstrate technical skills and problem-solving abilities. Active in the developer community.',
-    date: '2022 - Present',
-    type: 'experience',
-    icon: React.createElement(
-      'svg',
-      { className: 'w-6 h-6', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      React.createElement('path', {
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-        strokeWidth: '2',
-        d: 'M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
-      })
-    ),
-    tags: ['GitHub', 'Open Source', 'Collaboration', 'Version Control'],
+      'Built a Bengali farmer-assistant PWA with a FastAPI backend; the source and a running demo are public.',
+    date: '2025',
+    type: 'achievement',
+    icon: award,
+    tags: ['React', 'FastAPI', 'CrewAI', 'Computer Vision'],
   },
 ];

@@ -1,78 +1,72 @@
 import React from 'react';
-import { FiExternalLink } from 'react-icons/fi';
 import ImageWithFallback from './ImageWithFallback';
 
-const achievements = [
+interface Achievement {
+  title: string;
+  description: string;
+  image?: string;
+  link?: string;
+  linkText?: string;
+}
+
+/** Only claims with a public artifact or verification link are listed here. */
+const achievements: Achievement[] = [
   {
-    title: 'LeetCode Problem Solver',
-    description: 'Ranked among globally in LeetCode contests.',
-    icon: '🏆',
-    link: 'https://leetcode.com/u/aminul01-lc/',
-    linkText: 'View LeetCode Profile',
-    image: '/images/certificates/leetcode.png',
-  },
-  {
-    title: 'AI Research Publication',
-    description:
-      'Preparing a paper on A Comparative Study of Machine Learning and Deep Learning Models for Sentiment Analysis of Bengali Text',
-    icon: '📄',
-  },
-  {
-    title: 'ICPC Regionalist',
-    description:
-      'Demonstrated advanced algorithmic problem-solving and teamwork skills by successfully competing in the prestigious International Collegiate Programming Contest (ICPC). Recognized for intense analytical thinking and competitive programming proficiency under pressure.',
-    icon: '💻',
+    title: 'ICPC Asia Dhaka Regional',
+    description: 'Honorable mention in 2023 and 2025. Competition artifact is available.',
     image: '/images/certificates/2023-icpc.png',
   },
   {
-    title: 'Hackathon Excellence',
-    description:
-      'Successfully participated in the "Hacktasyne" 10-Hour Hackathon at Tech Fusion Fest 2025, organized by the BASIS Students\' Forum of BUBT Chapter Club. Recognized for enthusiasm, teamwork, and innovative problem-solving.',
-    icon: '🥇',
-    link: 'https://github.com/aminul01-g/krishi-bondhu.git',
-    linkText: 'View Krishi-bondhu Project Repo',
+    title: 'BIUCPC 2025',
+    description: 'Honorable mention, BUBT inter-university collaborative programming contest.',
+  },
+  {
+    title: 'Hackathon build — KrishiBondhu',
+    description: 'Built at BUBT Tech Fusion Fest 2025; public repository and live demo.',
     image: '/images/certificates/hackathon.jpeg',
+    link: 'https://github.com/aminul01-g/krishi-bondhu',
+    linkText: 'View the repository',
+  },
+  {
+    title: 'Five verified certifications',
+    description: 'AI bootcamp, IBM machine learning, deep learning, SQL and data analytics.',
+    link: '/#/about',
+    linkText: 'See verification links',
   },
 ];
 
 export default function Achievements(): React.ReactElement {
   return (
-    <div id="achievements" className="max-w-5xl mx-auto">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-        {achievements.map((a, i) => (
-          <div
-            key={i}
-            className="glass-card rounded-2xl p-6 flex flex-col items-start gap-4 shadow-lg border border-primary/10 dark:border-gray-700 backdrop-blur-md"
+    <div id="achievements" className="mx-auto max-w-6xl">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {achievements.map((item) => (
+          <article
+            key={item.title}
+            className="flex flex-col overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] p-5"
           >
-            <div className="flex items-start gap-4 w-full">
-              <span className="text-4xl">{a.icon}</span>
-              <div className="flex-1">
-                <h3 className="text-xl font-semibold mb-1 text-primary dark:text-indigo-300">
-                  {a.title}
-                </h3>
-                <p className="text-[var(--theme-text-primary)] mb-3">{a.description}</p>
-                {a.link && (
-                  <a
-                    href={a.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary dark:text-indigo-400 hover:text-indigo-500 mb-2 hover:underline text-sm font-medium flex items-center gap-1 w-fit"
-                  >
-                    {a.linkText || 'View Details'} <FiExternalLink className="w-4 h-4" />
-                  </a>
-                )}
-              </div>
-            </div>
-            {a.image && (
-              <div className="mt-2 w-full rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
-                <ImageWithFallback
-                  src={a.image}
-                  alt={`${a.title} Certificate`}
-                  className="aspect-[16/10] w-full overflow-hidden hover:scale-105 transition-transform duration-500"
-                />
-              </div>
+            {item.image && (
+              <ImageWithFallback
+                src={item.image}
+                alt={`${item.title} artifact`}
+                className="mb-4 aspect-[16/9] w-full rounded-xl border border-[var(--hairline)] object-cover"
+                loading="lazy"
+              />
             )}
-          </div>
+            <h3 className="text-base font-semibold leading-snug text-[var(--ink)]">{item.title}</h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--muted)]">
+              {item.description}
+            </p>
+            {item.link && (
+              <a
+                href={item.link}
+                target={item.link.startsWith('http') ? '_blank' : undefined}
+                rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className="mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[var(--link)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-2)]"
+              >
+                {item.linkText} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </article>
         ))}
       </div>
     </div>

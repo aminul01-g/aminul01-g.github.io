@@ -53,6 +53,23 @@ export default function FeaturedProjectCard({
         <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-[var(--muted)]">
           {project.description}
         </p>
+        {project.contribution && (
+          <p className="mt-4 line-clamp-3 border-t border-[var(--hairline)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
+            <span className="font-mono uppercase tracking-[0.14em] text-[var(--accent-2)]">
+              Contribution —{' '}
+            </span>
+            {project.contribution}
+          </p>
+        )}
+
+        {project.results && (
+          <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
+            <span className="font-mono uppercase tracking-[0.14em] text-[var(--accent-2)]">
+              Evidence —{' '}
+            </span>
+            {project.results}
+          </p>
+        )}
 
         {project.caseStudy?.impact && (
           <p className="mt-5 line-clamp-2 border-l-2 border-[hsl(var(--card-hue)_80%_65%)] pl-3 text-xs leading-relaxed text-[var(--muted)]">

@@ -50,7 +50,7 @@ export default function Hero(): React.ReactElement {
           <motion.div>
             <motion.p className="eyebrow mb-7">
               <span className="status-dot" aria-hidden="true" />
-              AI engineer &amp; computer science student
+              AI engineer · LLM systems &amp; applied machine learning
             </motion.p>
 
             <motion.h1
@@ -67,7 +67,7 @@ export default function Hero(): React.ReactElement {
 
             <div className="mt-3 min-h-[6rem] sm:min-h-[3rem]">
               <Typewriter
-                words={[profile.slogan, 'Turning research into working software.']}
+                words={[profile.slogan, 'RAG agents, vision pipelines, production APIs.']}
                 className="text-xl font-medium text-[var(--theme-text-primary)] sm:text-2xl"
                 speed={55}
                 pause={2200}
@@ -75,20 +75,20 @@ export default function Hero(): React.ReactElement {
             </div>
 
             <motion.p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--theme-text-primary)] opacity-75 sm:text-lg">
-              I build intelligent systems with Python, PyTorch and TensorFlow — and care about
-              making them clear, useful and genuinely deployable.
+              I turn ML research into working software: retrieval-augmented agents, video analytics
+              and FastAPI services — with tests, documentation and code you can run.
             </motion.p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--muted)]">
-              <span>BSc CSE · BUBT</span>
-              <span>Data Analyst · IIMI</span>
-              <span>5 certifications</span>
+              <span>BSc CSE · AI major · BUBT</span>
+              <span>Data analyst · IIML 2024–25</span>
+              <span>5 verified certificates</span>
             </div>
 
             <motion.div className="mt-9 flex flex-wrap items-center gap-3">
               <Link to="/projects" className="focus:outline-none">
                 <Button variant="primary" size="lg" glow>
-                  View projects
+                  View my projects
                 </Button>
               </Link>
               {profile.resume && (
@@ -97,9 +97,14 @@ export default function Hero(): React.ReactElement {
                   size="lg"
                   onClick={() => window.open(profile.resume, '_blank', 'noopener,noreferrer')}
                 >
-                  Résumé
+                  Download résumé
                 </Button>
               )}
+              <Link to="/contact" className="focus:outline-none">
+                <Button variant="glass" size="lg">
+                  Contact me
+                </Button>
+              </Link>
             </motion.div>
 
             <motion.div className="mt-10 flex flex-wrap items-center gap-2">

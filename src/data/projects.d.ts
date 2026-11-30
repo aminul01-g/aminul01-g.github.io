@@ -1,6 +1,8 @@
 export interface Project {
   title: string;
   description: string;
+  contribution?: string;
+  results?: string;
   tags: string[];
   technologies: string[];
   github?: string;

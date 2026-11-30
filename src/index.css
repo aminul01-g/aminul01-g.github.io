@@ -930,6 +930,13 @@ select:focus-visible {
   color: var(--muted);
 }
 
+/* The AI-chat hint must never cover a short first screen. */
+@media (max-height: 700px) {
+  .ai-chat-hint {
+    display: none !important;
+  }
+}
+
 /* ============================================================
    Accessibility
    ============================================================ */

@@ -110,6 +110,31 @@ export default function ProjectDetails(): React.ReactElement {
           {project.description}
         </p>
 
+        {(project.contribution || project.results) && (
+          <dl className="mb-8 grid gap-4 rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] p-5 sm:grid-cols-2">
+            {project.contribution && (
+              <div>
+                <dt className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--accent-2)]">
+                  Contribution
+                </dt>
+                <dd className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                  {project.contribution}
+                </dd>
+              </div>
+            )}
+            {project.results && (
+              <div>
+                <dt className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--accent-2)]">
+                  Evidence
+                </dt>
+                <dd className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                  {project.results}
+                </dd>
+              </div>
+            )}
+          </dl>
+        )}
+
         <SocialShare
           url={`https://aminul01-g.github.io/#/projects/${slug}`}
           title={project.title}

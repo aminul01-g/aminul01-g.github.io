@@ -6,70 +6,21 @@ import Achievements from '../components/Achievements';
 import Contact from './Contact';
 import FeaturedProjectCard from '../components/FeaturedProjectCard';
 import FeaturedRepos from '../components/FeaturedRepos';
+import CapabilityEvidence from '../components/CapabilityEvidence';
+import { profile } from '../data/profile';
 import BlogCardTiltWrapper from '../components/BlogCardTiltWrapper';
 import ImageWithFallback from '../components/ImageWithFallback';
 import LinkButton from '../components/LinkButton';
 import SectionHeading from '../components/SectionHeading';
-import TechMarquee from '../components/TechMarquee';
 import InteractiveTimeline from '../components/InteractiveTimeline';
 import { projects } from '../data/projects';
 import { blogPosts } from '../data/blog';
 import { timelineData } from '../data/timeline';
 import { calculateReadingTime } from '../utils/readingTime';
 import { usePageTracking } from '../hooks/useAnalytics';
-import { FaRobot, FaCode, FaChartBar, FaTools } from 'react-icons/fa';
 
 const aboutSummary =
-  "I'm an AI-driven Computer Science student at BUBT, passionate about building intelligent systems. My focus is Deep Learning, NLP and LLMs — with hands-on experience in PyTorch, TensorFlow and Hugging Face. Lately I've been exploring prompt engineering, multimodal AI and LangChain-based applications.";
-
-const skillsData = [
-  {
-    title: 'AI / ML',
-    icon: <FaRobot className="h-5 w-5" />,
-    skills: [
-      'TensorFlow',
-      'PyTorch',
-      'Scikit-learn',
-      'LangChain',
-      'LangGraph',
-      'CrewAI',
-      'LLMs',
-      'Computer Vision',
-    ],
-  },
-  {
-    title: 'Programming',
-    icon: <FaCode className="h-5 w-5" />,
-    skills: ['Python', 'TypeScript', 'C', 'C++', 'Java'],
-  },
-  {
-    title: 'Data Science',
-    icon: <FaChartBar className="h-5 w-5" />,
-    skills: ['Pandas', 'NumPy', 'Data Analysis', 'Data Visualization'],
-  },
-  {
-    title: 'Tools',
-    icon: <FaTools className="h-5 w-5" />,
-    skills: ['Docker', 'Git', 'AWS', 'Linux', 'MLOps'],
-  },
-];
-
-const marqueeItems = [
-  'Python',
-  'PyTorch',
-  'TensorFlow',
-  'LangChain',
-  'LangGraph',
-  'RAG',
-  'LLMs',
-  'Computer Vision',
-  'NLP',
-  'Pandas',
-  'NumPy',
-  'Docker',
-  'TypeScript',
-  'React',
-];
+  'I am an AI engineer and BUBT computer science student. I build retrieval agents, computer-vision pipelines and APIs — and I care about evaluation, clean data and code that someone else can run.';
 
 export default function Home(): React.ReactElement {
   usePageTracking('/', 'Home');
@@ -95,7 +46,7 @@ export default function Home(): React.ReactElement {
     timer = window.setTimeout(scrollToContact, 600);
     return () => window.clearTimeout(timer);
   }, []);
-  const featured = projects.filter((p) => p.featured).slice(0, 3);
+  const featured = projects.filter((p) => p.featured).slice(0, 5);
 
   return (
     <>
@@ -119,9 +70,9 @@ export default function Home(): React.ReactElement {
             '@context': 'https://schema.org',
             '@type': 'Person',
             name: 'Md Aminul Islam Bhuiyan Amin',
-            jobTitle: 'AI Engineer & Computer Science Student',
+            jobTitle: 'AI Engineer — LLM Systems & Applied Machine Learning',
             description:
-              'AI-driven Computer Science student at BUBT, building intelligent systems.',
+              'AI engineer and BUBT computer science student building RAG systems, computer-vision pipelines and FastAPI services.',
             url: 'https://aminul01-g.github.io',
             image: 'https://aminul01-g.github.io/logo512.png',
             sameAs: ['https://github.com/aminul01-g', 'https://linkedin.com/in/aminulai'],
@@ -130,9 +81,11 @@ export default function Home(): React.ReactElement {
               'Machine Learning',
               'Deep Learning',
               'Natural Language Processing',
+              'Retrieval-Augmented Generation',
+              'LangGraph',
+              'FastAPI',
               'Python',
               'PyTorch',
-              'TensorFlow',
               'Computer Vision',
             ],
             alumniOf: {
@@ -182,15 +135,13 @@ export default function Home(): React.ReactElement {
 
       <div className="relative z-10 w-full min-h-screen pb-24">
         <Hero />
-        <TechMarquee items={marqueeItems} />
-
         {/* 01 — About */}
         <section id="about" data-ambient="about" className="bento-card scroll-mt-24">
           <SectionHeading
             index="01"
             label="About"
-            title="Turning research into software that works."
-            description="A look at who I am, what I work with, and how I think about building intelligent systems."
+            title="The work behind the skills."
+            description="What I can build, shown through shipped projects rather than a list of technology names."
           />
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <motion.div>
@@ -224,31 +175,7 @@ export default function Home(): React.ReactElement {
               <motion.p className="text-xl font-medium leading-relaxed text-[var(--ink)] md:text-2xl">
                 {aboutSummary}
               </motion.p>
-              <motion.div className="mt-10 grid gap-4 sm:grid-cols-2">
-                {skillsData.map((group) => (
-                  <motion.div
-                    key={group.title}
-                    className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] p-5"
-                  >
-                    <div className="mb-4 flex items-center gap-3 text-[var(--accent-2)]">
-                      {group.icon}
-                      <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--ink)]">
-                        {group.title}
-                      </h3>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {group.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="rounded-full border border-[var(--hairline)] px-3 py-1 text-xs text-[var(--muted)]"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </motion.div>
-                ))}
-              </motion.div>
+              <CapabilityEvidence />
             </div>
           </div>
         </section>
@@ -258,8 +185,8 @@ export default function Home(): React.ReactElement {
           <SectionHeading
             index="02"
             label="Recognition"
-            title="Milestones worth noting."
-            description="Competitions, certifications and problem-solving work backed by artifacts."
+            title="Verified signals."
+            description="Competitions and credentials with artifacts or public verification links."
           />
           <Achievements />
         </section>
@@ -291,6 +218,40 @@ export default function Home(): React.ReactElement {
           </motion.div>
           <div className="mt-10">
             <LinkButton to="/projects">All projects</LinkButton>
+          </div>
+        </section>
+
+        {/* 05 — Opportunities */}
+        <section data-ambient="contact" className="bento-card">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[var(--accent-2)]">
+                Open to opportunities
+              </p>
+              <h2 className="mt-4 max-w-2xl text-[clamp(1.8rem,4vw,3rem)] font-bold leading-tight tracking-[-0.04em] text-[var(--ink)]">
+                Looking for an AI/ML or software engineering role?
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--muted)]">
+                My work is public. Review the projects, download the résumé, or get in touch
+                directly.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={profile.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-[var(--hairline-strong)] px-5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--accent-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-2)]"
+              >
+                Download résumé
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                className="rounded-full border border-[var(--hairline-strong)] px-5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--accent-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-2)]"
+              >
+                Email me
+              </a>
+            </div>
           </div>
         </section>
 

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import ContactForm from '../components/ContactForm';
+import { profile } from '../data/profile';
 import SectionHeading from '../components/SectionHeading';
 
 const contactInfo = [
@@ -43,6 +44,23 @@ const contactInfo = [
     button: true,
   },
   {
+    label: 'Résumé',
+    value: 'Download PDF',
+    icon: (
+      <svg
+        className="w-5 h-5 text-blue-500 mr-2"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={2}
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v12m0 0 4-4m-4 4-4-4M5 20h14" />
+      </svg>
+    ),
+    href: profile.resume,
+    button: true,
+  },
+  {
     label: 'Phone',
     value: '+880 1771671345',
     icon: (
@@ -74,7 +92,7 @@ export default function Contact(): React.ReactElement {
     >
       <div className="max-w-5xl mx-auto px-4 relative z-10">
         <SectionHeading
-          index="06"
+          index="07"
           label="Contact"
           title="Let's connect."
           description="Have a project, a question, or just want to say hello? I'd like to hear from you."
@@ -93,8 +111,8 @@ export default function Contact(): React.ReactElement {
             {contactInfo.map((info, idx) => (
               <motion.a
                 href={info.href}
-                target={info.label === 'Location' ? '_blank' : undefined}
-                rel={info.label === 'Location' ? 'noopener noreferrer' : undefined}
+                target={info.href.startsWith('http') ? '_blank' : undefined}
+                rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 key={info.label}
                 className="group flex items-center GlassCard p-6 min-h-[90px] h-full transition-all duration-300 hover:scale-[1.02] cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500/40"
                 style={{ textDecoration: 'none' }}
