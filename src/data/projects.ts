@@ -190,7 +190,10 @@ export const projects: Project[] = [
       'Exposed the graph through a FastAPI service and a Streamlit client with an execution trace for each answer.',
       'Packaged the backend and UI with Docker Compose and added health checks.',
     ],
-    coverStat: { value: '55', label: 'labelled evaluation questions · 40 answerable, 15 unanswerable' },
+    coverStat: {
+      value: '55',
+      label: 'labelled evaluation questions · 40 answerable, 15 unanswerable',
+    },
     flow: [
       'Question',
       'LangGraph router',
@@ -331,7 +334,10 @@ export const projects: Project[] = [
         label:
           'top-3 hit rate (26/26) on n=26 labelled profiles at 0.75 threshold — small sample, wide uncertainty; top-1 0.692, MRR 0.840 on the same set',
       },
-      { value: '764', label: 'test functions across 50 files (865 collected with parametrisation)' },
+      {
+        value: '780',
+        label: 'test functions across 51 files (882 collected with parametrisation)',
+      },
       {
         value: 'Docs',
         label: 'evaluation report and limitations',
