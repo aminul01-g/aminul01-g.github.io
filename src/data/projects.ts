@@ -190,7 +190,7 @@ export const projects: Project[] = [
       'Exposed the graph through a FastAPI service and a Streamlit client with an execution trace for each answer.',
       'Packaged the backend and UI with Docker Compose and added health checks.',
     ],
-    coverStat: { value: '55', label: 'labelled evaluation questions' },
+    coverStat: { value: '55', label: 'labelled evaluation questions · 40 answerable, 15 unanswerable' },
     flow: [
       'Question',
       'LangGraph router',
@@ -222,7 +222,7 @@ export const projects: Project[] = [
       },
     ],
     limitations: [
-      'No retrieval or answer-quality benchmark has been published yet. The repository says this explicitly.',
+      'No retrieval or answer-quality benchmark has been published yet. The repository says this explicitly. The 55-question dataset (40 answerable, 15 unanswerable) is a smoke test over one short document, not a benchmark, and the mock self-test scores must not be read as system performance.',
       'Requires Groq, Pinecone and Tavily credentials, so the hosted demo is intentionally not public.',
       'The chunking and embedding choices are documented, but they have not been ablated.',
     ],
@@ -293,7 +293,7 @@ export const projects: Project[] = [
     demo: 'https://careerlens.vercel.app',
     demoLabel: 'Open live demo',
     demoNote:
-      'The API runs on the Render free tier, so the first load can take a minute while it wakes up.',
+      'The demo requires a free Puter account to sign in until guest mode is deployed, and the API runs on the Render free tier, so the first load can take a minute while it wakes up.',
     problem:
       'Career advice is often generic. A useful system has to explain why a role fits, which skills are missing, and how confident the match actually is.',
     approach: [
@@ -303,7 +303,7 @@ export const projects: Project[] = [
       'Built CV extraction for PDF and DOCX files with a user-confirmation step before anything is saved.',
       'Added tiered skill-gap reports, nine CRUD modules, authentication, rate limiting and an optional Groq assistant that explains but never invents the score.',
     ],
-    coverStat: { value: '1.000', label: 'top-3 hit rate · 26 labelled profiles' },
+    coverStat: { value: '1.000', label: 'top-3 hit rate · n=26 labelled profiles — small sample' },
     flow: [
       'Profile / CV',
       'Skill extraction',
@@ -328,9 +328,10 @@ export const projects: Project[] = [
     evidence: [
       {
         value: '1.000',
-        label: 'documented top-3 hit rate on 26 labelled profiles (threshold 0.75)',
+        label:
+          'top-3 hit rate (26/26) on n=26 labelled profiles at 0.75 threshold — small sample, wide uncertainty; top-1 0.692, MRR 0.840 on the same set',
       },
-      { value: '753', label: 'test functions counted in the repository' },
+      { value: '764', label: 'test functions across 50 files (865 collected with parametrisation)' },
       {
         value: 'Docs',
         label: 'evaluation report and limitations',
@@ -338,7 +339,7 @@ export const projects: Project[] = [
       },
     ],
     limitations: [
-      'The evaluation set has 26 labelled profiles, which is enough for a course project but not a labour-market study.',
+      'The evaluation set has 26 labelled profiles, which is enough for a course project but not a labour-market study. The labels were assigned from the same knowledge base the engine scores against, so a top-3 hit rate of 1.000 shows internal consistency, not career-advice quality — and one profile is worth 0.038 on top-1, so small differences are below the resolution of the set.',
       'The project is a team effort; this page describes the system, not sole authorship of every module.',
       'There is no trained model, and the optional assistant requires a Groq API key.',
     ],
