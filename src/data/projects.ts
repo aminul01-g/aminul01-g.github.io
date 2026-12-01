@@ -293,7 +293,7 @@ export const projects: Project[] = [
     demo: 'https://careerlens.vercel.app',
     demoLabel: 'Open live demo',
     demoNote:
-      'The API runs on the Render free tier, so the first load can take a minute while it wakes up.',
+      'The demo requires a free Puter account to sign in, and the API runs on the Render free tier, so the first load can take a minute while it wakes up.',
     problem:
       'Career advice is often generic. A useful system has to explain why a role fits, which skills are missing, and how confident the match actually is.',
     approach: [
