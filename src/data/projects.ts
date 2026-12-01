@@ -290,6 +290,10 @@ export const projects: Project[] = [
       'Built as a team project for SDP400. The repository documents the full system and evaluation.',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'React', 'scikit-learn', 'Groq'],
     repo: 'https://github.com/aminul01-g/sdp400-CareerLens_AI',
+    demo: 'https://careerlens.vercel.app',
+    demoLabel: 'Open live demo',
+    demoNote:
+      'The API runs on the Render free tier, so the first load can take a minute while it wakes up.',
     problem:
       'Career advice is often generic. A useful system has to explain why a role fits, which skills are missing, and how confident the match actually is.',
     approach: [
