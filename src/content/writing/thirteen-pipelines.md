@@ -1,7 +1,7 @@
 ---
 title: "Thirteen pipelines, one hundred patients, and the discipline not to trust a perfect score"
 description: "What repeated cross-validation and a leakage sensitivity analysis can tell you on a 100-row medical dataset — and what they cannot."
-date: "2026-11-30"
+date: "2026-10-04"
 readingTime: "5 min"
 ---
 

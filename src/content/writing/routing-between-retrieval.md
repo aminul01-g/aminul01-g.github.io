@@ -2,7 +2,7 @@
 title: "Routing between retrieval, the web, and a direct answer"
 metaTitle: "Routing between retrieval and the web"
 description: "Why a RAG system needs a visible routing decision, how the LangGraph graph is structured, and which retrieval measurements are still missing."
-date: "2026-11-30"
+date: "2026-11-04"
 readingTime: "4 min"
 ---
 
