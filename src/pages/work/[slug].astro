@@ -20,12 +20,13 @@ const { project, index } = Astro.props as Props;
 const next = projects[(index + 1) % projects.length];
 const url = `https://aminul01-g.github.io/work/${project.slug}/`;
 
-const title = `${project.title} — ${project.category} case study`;
-const description = project.tagline;
+const title = `${project.title} case study`;
+const topStack = project.stack.slice(0, 4).join(', ');
+const description = `${project.tagline} Problem, design decisions and limitations. Stack: ${topStack}.`;
 
 const person = {
   '@type': 'Person',
-  name: 'Md Aminul Islam Bhuiyan Amin',
+  name: 'Aminul Islam Bhuiyan',
   url: 'https://aminul01-g.github.io/',
 };
 
@@ -52,12 +53,23 @@ const breadcrumb = {
 ---
 
 <Base
-  title={`${title} · Md Aminul Islam Bhuiyan Amin`}
+  title={`${title} | Aminul Islam Bhuiyan`}
   description={description}
   type="article"
+  bodyClass="case-page"
   jsonLd={[software, breadcrumb]}
 >
   <article>
+    <nav class="case-rail" aria-label="Case study sections">
+      <span>Sections</span>
+      <a href="#problem-title">01 Problem</a>
+      <a href="#built-title">02 Build</a>
+      <a href="#flow-title">03 Flow</a>
+      <a href="#decisions-title">04 Decisions</a>
+      <a href="#evidence-title">05 Evidence</a>
+      <a href="#limits-title">06 Limits</a>
+    </nav>
+
     <header class="case-head">
       <div class="shell">
         <div class="case-head__top">

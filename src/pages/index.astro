@@ -8,14 +8,15 @@ import { featuredProjects } from '../data/projects';
 import { roles, education, skillGroups } from '../data/experience';
 import { posts } from '../data/writing';
 
-// All six case studies on the home page: hiding SPECTOR and People Flow
-// behind "All six" cost the two projects most of their visibility.
-const homeProjects = featuredProjects;
+const homeProjects = featuredProjects.filter((project) =>
+  ['intellireview', 'krishi-bondhu', 'careerlens', 'groq-langgraph-rag'].includes(project.slug)
+);
 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
+  alternateName: profile.legalName,
   url: 'https://aminul01-g.github.io/',
   image: 'https://aminul01-g.github.io/og-card.png',
   jobTitle: profile.role,
@@ -26,7 +27,7 @@ const person = {
     addressLocality: 'Dhaka',
     addressCountry: 'BD',
   },
-  sameAs: [profile.github, profile.linkedin, profile.huggingface],
+  sameAs: [profile.github, profile.linkedin, profile.huggingface, profile.leetcode],
   knowsAbout: [
     'Large language model systems',
     'Retrieval-augmented generation',
@@ -53,15 +54,13 @@ const website = {
       <div>
         <div class="hero-role">
           <span class="status-dot" aria-hidden="true"></span>
-          <span class="eyebrow">
-            Applied AI/ML Engineer · <span class="nowrap">Dhaka, Bangladesh</span>
-          </span>
+          <span class="eyebrow">Applied AI Engineer · Dhaka, Bangladesh</span>
         </div>
 
         <h1 class="hero-name" id="hero-title">
-          Md Aminul Islam
+          Aminul Islam
           <br />
-          <em>Bhuiyan Amin</em>
+          <em>Bhuiyan</em>
         </h1>
 
         <p class="hero-lede">{profile.intro}</p>
@@ -83,7 +82,7 @@ const website = {
           <a
             class="btn btn--ghost"
             href="/resume.pdf"
-            download="Md-Aminul-Islam-Bhuiyan-Amin-CV.pdf"
+            download="Aminul-Islam-Bhuiyan-CV.pdf"
             type="application/pdf"
           >
             Download CV
@@ -123,17 +122,18 @@ const website = {
           ))}
         </ul>
 
-        <p class="hero-socials">
-          <a href={profile.github} target="_blank" rel="noopener">
-            GitHub ↗
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noopener">
-            LinkedIn ↗
-          </a>
-          <a href={profile.huggingface} target="_blank" rel="noopener">
-            Hugging Face ↗
-          </a>
-        </p>
+        <div class="hero-signal">
+          <span class="hero-signal__pulse">Now building</span>
+          <span>
+            <b>SPECTOR</b> v0.2.0
+          </span>
+          <span>
+            CareerLens top-3 <b>1.000</b>
+          </span>
+          <span>
+            <b>46</b>-test code-review platform
+          </span>
+        </div>
       </div>
 
       <div class="hero-portrait">
@@ -169,8 +169,8 @@ const website = {
         <div>
           <h2 id="work-title">Systems you can inspect.</h2>
           <p>
-            Six case studies, each with the architecture, the decisions and the limitations — plus a
-            shorter lab archive for the smaller experiments.
+            Four case studies, each with the architecture, the decisions and the limitations. The
+            full index includes six systems plus a shorter lab archive.
           </p>
         </div>
       </div>
@@ -223,8 +223,8 @@ const website = {
             <h3>{group.label}</h3>
             <p>{group.summary}</p>
             <div class="capability__proof">
-              Proof: {group.proof}
-              <a href="/work/">See the work →</a>
+              Proof
+              <a href={group.href}>{group.proof}</a>
             </div>
           </div>
         ))}

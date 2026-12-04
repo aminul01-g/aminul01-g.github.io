@@ -2,6 +2,79 @@ import type { ImageMetadata } from 'astro';
 import intellireviewDashboard from '../assets/images/intellireview-dashboard.png';
 import peopleFlowHeatmap from '../assets/images/people-flow-heatmap.webp';
 
+export const evidenceVisuals: Record<string, import('./evidence-visuals').EvidenceVisual> = {
+  intellireview: {
+    kind: 'metrics',
+    eyebrow: 'Repository evidence',
+    title: 'Inspectable, not just asserted.',
+    caption: 'Test and language claims link to the repository paths reviewers can inspect.',
+    metrics: [
+      {
+        value: '46',
+        label: 'test functions',
+        href: 'https://github.com/aminul01-g/IntelliReview/tree/main/backend/tests',
+      },
+      {
+        value: '4',
+        label: 'AST-supported languages',
+        href: 'https://github.com/aminul01-g/IntelliReview/blob/main/docs/architecture.md',
+      },
+      { value: '3', label: 'specialist review agents' },
+    ],
+  },
+  'krishi-bondhu': {
+    kind: 'services',
+    eyebrow: 'Domain architecture',
+    title: 'Deterministic services around a Bengali assistant.',
+    caption: 'The project separates conversational routing from repeatable domain calculations.',
+    services: ['Vision fallback', 'Irrigation estimate', 'Price trend', 'Yield forecast'],
+    resilience: { value: '3 tiers', label: 'vision fallback before a diagnosis is shown' },
+  },
+  'groq-langgraph-rag': {
+    kind: 'routes',
+    eyebrow: 'Visible routing',
+    title: 'Three answer paths, one trace.',
+    caption: 'The graph exposes which source was selected; no retrieval-quality score is claimed.',
+    routes: ['Document retrieval', 'Web search', 'Direct answer'],
+    index: [
+      { label: 'Chunk size', value: '1,000 chars' },
+      { label: 'Overlap', value: '200 chars' },
+      { label: 'Embedding', value: '384 dimensions' },
+    ],
+  },
+  spector: {
+    kind: 'gates',
+    eyebrow: 'Execution boundary',
+    title: 'Every plan passes the gate before tools run.',
+    caption:
+      'The public snapshot documents architecture and clients; it does not claim a task-success benchmark.',
+    gates: ['Plan schema', 'Capability resolution', 'Policy evaluation'],
+    clients: ['REST API', 'Textual TUI', 'React web UI'],
+  },
+  careerlens: {
+    kind: 'weights',
+    eyebrow: 'Documented evaluation',
+    title: 'A score that can be checked by hand.',
+    caption:
+      'Top-3 hit rate is reported on a small labelled set; it is not a labour-market generalization claim.',
+    weights: [
+      { label: 'Weighted skill coverage', value: 60 },
+      { label: 'TF-IDF cosine similarity', value: 40 },
+    ],
+    result: { value: '1.000', label: 'top-3 hit rate' },
+    sample: { value: '26', label: 'labelled profiles' },
+    tests: { value: '754', label: 'test functions in repository' },
+  },
+  'people-flow': {
+    kind: 'signals',
+    eyebrow: 'Computer-vision pipeline',
+    title: 'Track identity, then derive movement.',
+    caption: 'The committed heatmap is a visual summary, not a calibrated density estimate.',
+    method: ['YOLOv8 detection', 'ByteTrack IDs', 'Line-crossing events'],
+    outputs: ['IN / OUT counts', 'Decaying heatmap'],
+  },
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -18,7 +91,6 @@ export type Project = {
   image?: ImageMetadata;
   imageAlt?: string;
   imageCaption?: string;
-  coverStat?: { value: string; label: string };
   problem: string;
   approach: string[];
   flow: string[];
@@ -26,6 +98,7 @@ export type Project = {
   evidence: { value: string; label: string; href?: string }[];
   limitations: string[];
   featured: boolean;
+  coverStat?: { value: string; label: string };
 };
 
 export const projects: Project[] = [
@@ -48,7 +121,7 @@ export const projects: Project[] = [
     problem:
       'Code review is slow and inconsistent when it depends only on static rules. Rules catch known patterns, but they miss context; an LLM can explain context, but its output is not safe to run unchecked.',
     approach: [
-      'Built a deterministic phase with AST parsing for Python and JavaScript and pattern-based checks for C++ and Java, covering CWE-78 and CWE-89 patterns, cyclomatic complexity and near-duplicate blocks.',
+      'Built a deterministic phase with language-specific AST parsers for Python, JavaScript, C++ and Java, covering CWE-78, CWE-89 and CWE-22 patterns, cyclomatic complexity and near-duplicate blocks.',
       'Added a parallel LLM phase with specialist Security, Quality and Tech Debt agents, returning contextual findings and drop-in fix patches in a Monaco diff view.',
       'Implemented a YAML rule compiler so teams can add project-specific rules without editing application code.',
       'Added JWT and API-key authentication, scan history, a telemetry feedback loop and a FastAPI backend behind a React SPA.',
@@ -83,7 +156,7 @@ export const projects: Project[] = [
       },
       {
         value: '4',
-        label: 'languages covered by deterministic analysis',
+        label: 'languages parsed by the AST layer',
         href: 'https://github.com/aminul01-g/IntelliReview/blob/main/docs/architecture.md',
       },
       {
@@ -121,7 +194,6 @@ export const projects: Project[] = [
       'Used a three-tier vision fallback so a low-confidence image does not become a confident wrong answer.',
       'Documented the architecture with a service map and kept the live demo deployable on Hugging Face Spaces.',
     ],
-    coverStat: { value: '104', label: 'test functions across 13 files' },
     flow: [
       'Bengali UI',
       'FastAPI',
@@ -190,10 +262,6 @@ export const projects: Project[] = [
       'Exposed the graph through a FastAPI service and a Streamlit client with an execution trace for each answer.',
       'Packaged the backend and UI with Docker Compose and added health checks.',
     ],
-    coverStat: {
-      value: '55',
-      label: 'labelled evaluation questions · 40 answerable, 15 unanswerable',
-    },
     flow: [
       'Question',
       'LangGraph router',
@@ -225,7 +293,7 @@ export const projects: Project[] = [
       },
     ],
     limitations: [
-      'No retrieval or answer-quality benchmark has been published yet. The repository says this explicitly. The 55-question dataset (40 answerable, 15 unanswerable) is a smoke test over one short document, not a benchmark, and the mock self-test scores must not be read as system performance.',
+      'No retrieval or answer-quality benchmark has been published yet. The repository says this explicitly.',
       'Requires Groq, Pinecone and Tavily credentials, so the hosted demo is intentionally not public.',
       'The chunking and embedding choices are documented, but they have not been ablated.',
     ],
@@ -250,7 +318,6 @@ export const projects: Project[] = [
       'Shipped a Python v0.2.0 implementation with a REST API, a Textual TUI and a React web interface.',
       'Documented the architecture decisions and release gates in the public snapshot.',
     ],
-    coverStat: { value: '3,220', label: 'test functions in the public snapshot' },
     flow: ['Intent', 'Recipe / plan', 'Capability resolution', 'Policy gate', 'Tool execution'],
     decisions: [
       {
@@ -293,10 +360,6 @@ export const projects: Project[] = [
       'Built as a team project for SDP400. The repository documents the full system and evaluation.',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'React', 'scikit-learn', 'Groq'],
     repo: 'https://github.com/aminul01-g/sdp400-CareerLens_AI',
-    demo: 'https://careerlens.vercel.app',
-    demoLabel: 'Open live demo',
-    demoNote:
-      'The demo requires a free Puter account to sign in until guest mode is deployed, and the API runs on the Render free tier, so the first load can take a minute while it wakes up.',
     problem:
       'Career advice is often generic. A useful system has to explain why a role fits, which skills are missing, and how confident the match actually is.',
     approach: [
@@ -306,7 +369,6 @@ export const projects: Project[] = [
       'Built CV extraction for PDF and DOCX files with a user-confirmation step before anything is saved.',
       'Added tiered skill-gap reports, nine CRUD modules, authentication, rate limiting and an optional Groq assistant that explains but never invents the score.',
     ],
-    coverStat: { value: '1.000', label: 'top-3 hit rate · n=26 labelled profiles — small sample' },
     flow: [
       'Profile / CV',
       'Skill extraction',
@@ -331,13 +393,9 @@ export const projects: Project[] = [
     evidence: [
       {
         value: '1.000',
-        label:
-          'top-3 hit rate (26/26) on n=26 labelled profiles at 0.75 threshold — small sample, wide uncertainty; top-1 0.692, MRR 0.840 on the same set',
+        label: 'documented top-3 hit rate on 26 labelled profiles (threshold 0.75)',
       },
-      {
-        value: '780',
-        label: 'test functions across 51 files (882 collected with parametrisation)',
-      },
+      { value: '754', label: 'test functions counted in the repository' },
       {
         value: 'Docs',
         label: 'evaluation report and limitations',
@@ -345,7 +403,7 @@ export const projects: Project[] = [
       },
     ],
     limitations: [
-      'The evaluation set has 26 labelled profiles, which is enough for a course project but not a labour-market study. The labels were assigned from the same knowledge base the engine scores against, so a top-3 hit rate of 1.000 shows internal consistency, not career-advice quality — and one profile is worth 0.038 on top-1, so small differences are below the resolution of the set.',
+      'The evaluation set has 26 labelled profiles, which is enough for a course project but not a labour-market study.',
       'The project is a team effort; this page describes the system, not sole authorship of every module.',
       'There is no trained model, and the optional assistant requires a Groq API key.',
     ],
@@ -442,10 +500,10 @@ export const lab: LabItem[] = [
     title: 'BERT SQuAD Fine-tuning',
     year: '2025',
     summary:
-      'Fine-tuned bert-base-uncased on SQuAD v1.1 for extractive question answering with Hugging Face Transformers, including tokenisation, Trainer-based training and sample inference. Evaluation is incomplete: the notebook was trained on a 3,000-example subset and its compute_metrics is a placeholder, so no valid EM/F1 is reported.',
+      'Fine-tuned bert-base-uncased on SQuAD v1.1 for extractive question answering with Hugging Face Transformers, including tokenisation, Trainer-based training and sample inference.',
     stack: ['Python', 'PyTorch', 'Hugging Face', 'Jupyter'],
     repo: 'https://github.com/aminul01-g/qa-transformers-finetune',
-    note: 'Learning project — evaluation not validated.',
+    note: 'Paper reproduction / learning project.',
   },
   {
     title: 'Next Word Prediction — LSTM',

@@ -13,7 +13,7 @@ const {
   title,
   description,
   image = '/og-card.png',
-  imageAlt = 'Md Aminul Islam Bhuiyan Amin — Applied AI/ML Engineer',
+  imageAlt = 'Aminul Islam Bhuiyan — Applied AI Engineer',
   type = 'website',
   noindex = false,
   jsonLd,
@@ -30,7 +30,7 @@ const json = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content="Md Aminul Islam Bhuiyan Amin" />
+<meta property="og:site_name" content="Aminul Islam Bhuiyan" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />

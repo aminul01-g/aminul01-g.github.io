@@ -1,9 +1,9 @@
 export const profile = {
-  name: 'Md Aminul Islam Bhuiyan Amin',
+  name: 'Aminul Islam Bhuiyan',
   legalName: 'Md Aminul Islam Bhuiyan Amin',
-  displayName: 'Md Aminul Islam Bhuiyan Amin',
+  displayName: 'Aminul Islam Bhuiyan',
   shortName: 'Aminul',
-  role: 'Applied AI/ML Engineer',
+  role: 'Applied AI Engineer',
   focus: 'LLM systems · computer vision · backend APIs',
   location: 'Dhaka, Bangladesh',
   timezone: 'Asia/Dhaka (UTC+6)',
@@ -13,11 +13,11 @@ export const profile = {
   huggingface: 'https://huggingface.co/aminul01-hg',
   leetcode: 'https://leetcode.com/u/aminul01-lc/',
   resume: '/resume.pdf',
-  resumeName: 'Md-Aminul-Islam-Bhuiyan-Amin-CV.pdf',
+  resumeName: 'Aminul-Islam-Bhuiyan-CV.pdf',
   availability: 'Open to AI/ML engineering roles and applied research collaboration.',
-  siteTitle: 'Md Aminul Islam Bhuiyan Amin — Applied AI/ML Engineer',
+  siteTitle: 'Aminul Islam Bhuiyan — Applied AI Engineer',
   siteDescription:
-    'Applied AI/ML engineer in Dhaka building LLM agents, computer-vision pipelines, and the FastAPI and React systems that make them usable.',
+    'Applied AI engineer in Dhaka building LLM agents, computer-vision pipelines, and the FastAPI and React systems that make them usable.',
   intro:
     'I build AI systems that survive contact with users: retrieval agents, computer-vision pipelines, and the APIs and interfaces around them.',
   proof: [
