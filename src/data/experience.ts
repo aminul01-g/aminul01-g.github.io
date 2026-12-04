@@ -151,7 +151,7 @@ export const skillGroups = [
       'Evaluation',
       'Error analysis',
     ],
-    proof: 'CareerLens · liver cirrhosis evaluation',
+    proof: 'CareerLens · liver cirrhosis evaluation · BERT SQuAD',
     href: '/work/careerlens/',
   },
   {

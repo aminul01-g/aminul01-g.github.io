@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { roles, education, awards, certifications, skillGroups } from '../data/experience';
 
-const title = 'Experience — Md Aminul Islam Bhuiyan Amin';
+const title = 'Experience — Aminul Islam Bhuiyan';
 const description =
-  'Professional experience, education, awards and certifications for Md Aminul Islam Bhuiyan Amin: data analysis at IIML, independent AI systems, and a BSc in CSE at BUBT.';
+  'Professional experience, education, awards and certifications for Aminul Islam Bhuiyan: data analysis at IIML, independent AI systems, and a BSc in CSE at BUBT.';
 
 const page = {
   '@context': 'https://schema.org',
@@ -13,8 +13,8 @@ const page = {
   url: 'https://aminul01-g.github.io/experience/',
   mainEntity: {
     '@type': 'Person',
-    name: 'Md Aminul Islam Bhuiyan Amin',
-    jobTitle: 'Applied AI/ML Engineer',
+    name: 'Aminul Islam Bhuiyan',
+    jobTitle: 'Applied AI Engineer',
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'Bangladesh University of Business and Technology (BUBT)',
@@ -103,7 +103,7 @@ const page = {
           <p>
             {education.institution} · {education.location}
           </p>
-          <p class="info-card__note">{education.major}</p>
+          <p class="info-card__note">{education.major} major</p>
         </div>
         <div class="info-card">
           <h3>Relevant coursework</h3>
@@ -219,7 +219,7 @@ const page = {
               ))}
             </ul>
             <p>
-              Proof: {group.proof} — <a href="/work/">see the case studies</a>
+              Proof: <a href={group.href}>{group.proof}</a>
             </p>
           </div>
         ))}
