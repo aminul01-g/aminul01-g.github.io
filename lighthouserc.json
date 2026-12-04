@@ -2,7 +2,14 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["/", "/work/", "/work/intellireview/", "/writing/", "/writing/thirteen-pipelines/"],
+      "url": [
+        "/",
+        "/work/",
+        "/work/intellireview/",
+        "/writing/",
+        "/writing/thirteen-pipelines/",
+        "/writing/social-cards-at-build-time/"
+      ],
       "numberOfRuns": 1,
       "settings": {
         "preset": "desktop",

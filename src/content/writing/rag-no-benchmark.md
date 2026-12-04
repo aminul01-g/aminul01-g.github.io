@@ -2,7 +2,7 @@
 title: "Your RAG system has no benchmark until you run it on the real system"
 metaTitle: "Your RAG system has no benchmark"
 description: "A LangGraph retrieval agent, a 55-question evaluation harness, and the honest part: the numbers so far are mock, not system performance."
-date: "2026-12-04"
+date: "2026-09-04"
 readingTime: "3 min"
 ---
 

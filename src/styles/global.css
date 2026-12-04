@@ -2001,6 +2001,12 @@ h3 {
   border: 1px solid var(--hairline);
 }
 
+/* Shiki renders fenced blocks on a dark ground in both themes. */
+.prose pre.astro-code {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e6edf3;
+}
+
 .prose pre code {
   background: none;
   padding: 0;
