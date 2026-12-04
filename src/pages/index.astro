@@ -6,11 +6,13 @@ import portrait from '../assets/images/portrait.webp';
 import { profile } from '../data/profile';
 import { featuredProjects } from '../data/projects';
 import { roles, education, skillGroups } from '../data/experience';
-import { posts } from '../data/writing';
+import { getPosts } from '../lib/writing';
 
 const homeProjects = featuredProjects.filter((project) =>
   ['intellireview', 'krishi-bondhu', 'careerlens', 'groq-langgraph-rag'].includes(project.slug)
 );
+
+const posts = await getPosts();
 
 const person = {
   '@context': 'https://schema.org',

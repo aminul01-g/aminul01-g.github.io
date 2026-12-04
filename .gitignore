@@ -26,3 +26,7 @@ resume/*.pdf
 # editor / OS
 .DS_Store
 *.log
+
+# lighthouse
+lighthouse-report/
+.lighthouseci/

@@ -1,6 +1,5 @@
 ---
 import Base from './Base.astro';
-import { posts } from '../data/writing';
 
 interface Props {
   title: string;
@@ -10,11 +9,19 @@ interface Props {
   dateLabel: string;
   readingTime: string;
   slug: string;
+  next?: { title: string; href: string } | null;
 }
 
-const { title, metaTitle = title, description, date, dateLabel, readingTime, slug } = Astro.props;
-const index = posts.findIndex((post) => post.slug === slug);
-const next = index >= 0 ? posts[(index + 1) % posts.length] : posts[0];
+const {
+  title,
+  metaTitle = title,
+  description,
+  date,
+  dateLabel,
+  readingTime,
+  slug,
+  next = null,
+} = Astro.props;
 const url = `https://aminul01-g.github.io/writing/${slug}/`;
 
 const jsonLd = {
@@ -68,7 +75,7 @@ const jsonLd = {
 
       <nav class="post-next" aria-label="Writing navigation">
         <a href="/writing/">← All writing</a>
-        {next && next.slug !== slug && (
+        {next && next.href !== `/writing/${slug}/` && (
           <a href={next.href}>
             Next: {next.title}
             <span aria-hidden="true">→</span>
