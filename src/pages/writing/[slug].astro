@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Post from '../../layouts/Post.astro';
+import { getPosts } from '../../lib/writing';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('writing', ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.id.replace(/\.md$/, '') },
+    props: { entry },
+  }));
+}
+
+type Props = { entry: CollectionEntry<'writing'> };
+
+const { entry } = Astro.props as Props;
+const { Content } = await render(entry);
+const slug = entry.id.replace(/\.md$/, '');
+const posts = await getPosts();
+const current = posts.findIndex((post) => post.slug === slug);
+const next = current >= 0 ? posts[(current + 1) % posts.length] : posts[0];
+---
+
+<Post
+  title={entry.data.title}
+  metaTitle={entry.data.metaTitle}
+  description={entry.data.description}
+  date={entry.data.date.toISOString().slice(0, 10)}
+  dateLabel={posts[current]?.dateLabel ?? ''}
+  readingTime={entry.data.readingTime}
+  slug={slug}
+  next={next}
+>
+  <Content />
+</Post>

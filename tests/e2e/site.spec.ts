@@ -9,6 +9,7 @@ const pages = [
   { path: '/about/', heading: /whether the system works/ },
   { path: '/writing/', heading: /Notes from the work/ },
   { path: '/writing/routing-between-retrieval/', heading: /Routing between retrieval/ },
+  { path: '/writing/thirteen-pipelines/', heading: /Thirteen pipelines/ },
   { path: '/contact/', heading: /Tell me what needs to work/ },
   { path: '/accessibility/', heading: /Built to be read/ },
 ];
@@ -160,6 +161,26 @@ test('unknown routes return the 404 page', async ({ page }) => {
   const response = await page.goto('/this-page-does-not-exist/');
   expect(response?.status()).toBe(404);
   await expect(page.locator('h1')).toHaveText(/not in the index/);
+});
+
+test('RSS feed lists both posts', async ({ request }) => {
+  const response = await request.get('/rss.xml');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('xml');
+
+  const body = await response.text();
+  expect(body.match(/<item>/g)?.length).toBe(2);
+  expect(body).toContain('https://aminul01-g.github.io/writing/routing-between-retrieval/');
+  expect(body).toContain('https://aminul01-g.github.io/writing/thirteen-pipelines/');
+});
+
+test('writing pages advertise the RSS feed', async ({ page }) => {
+  await page.goto('/writing/');
+  await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute(
+    'href',
+    '/rss.xml'
+  );
+  await expect(page.getByRole('link', { name: 'Subscribe via RSS' })).toBeVisible();
 });
 
 test('static pages contain no client framework bundle', async ({ page }) => {

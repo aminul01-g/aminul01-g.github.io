@@ -1,68 +1,70 @@
 import type { APIRoute } from 'astro';
 import { projects } from '../../data/projects';
-import { posts } from '../../data/writing';
+import { getPosts } from '../../lib/writing';
 import { renderOgCard, type OgCardProps } from '../../lib/og-card';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
-const staticCards: { slug: string; card: OgCardProps }[] = [
-  {
-    slug: 'home',
-    card: {
-      eyebrow: 'Applied AI · Dhaka',
-      title: 'AI systems that survive contact with users.',
-      stat: { value: '6', label: 'documented systems' },
-      footerLeft: 'Portfolio',
-      index: '00',
-    },
-  },
-  {
-    slug: 'work',
-    card: {
-      eyebrow: 'Selected work',
-      title: 'Six systems, documented with their tradeoffs.',
-      stat: { value: '6', label: 'case studies' },
-      footerLeft: 'Work',
-      index: '00',
-    },
-  },
-  {
-    slug: 'writing',
-    card: {
-      eyebrow: 'Writing',
-      title: 'Notes from the work.',
-      stat: { value: String(posts.length), label: 'long-form posts' },
-      footerLeft: 'Writing',
-      index: '00',
-    },
-  },
-  {
-    slug: 'about',
-    card: {
-      eyebrow: 'About',
-      title: 'I care about whether the system works.',
-      footerLeft: 'About',
-    },
-  },
-  {
-    slug: 'experience',
-    card: {
-      eyebrow: 'Experience',
-      title: 'Work, education, evidence.',
-      footerLeft: 'Experience',
-    },
-  },
-  {
-    slug: 'contact',
-    card: {
-      eyebrow: 'Contact',
-      title: 'Tell me what needs to work.',
-      footerLeft: 'Contact',
-    },
-  },
-];
+export async function getStaticPaths() {
+  const posts = await getPosts();
 
-export function getStaticPaths() {
+  const staticCards: { slug: string; card: OgCardProps }[] = [
+    {
+      slug: 'home',
+      card: {
+        eyebrow: 'Applied AI · Dhaka',
+        title: 'AI systems that survive contact with users.',
+        stat: { value: '6', label: 'documented systems' },
+        footerLeft: 'Portfolio',
+        index: '00',
+      },
+    },
+    {
+      slug: 'work',
+      card: {
+        eyebrow: 'Selected work',
+        title: 'Six systems, documented with their tradeoffs.',
+        stat: { value: '6', label: 'case studies' },
+        footerLeft: 'Work',
+        index: '00',
+      },
+    },
+    {
+      slug: 'writing',
+      card: {
+        eyebrow: 'Writing',
+        title: 'Notes from the work.',
+        stat: { value: String(posts.length), label: 'long-form posts' },
+        footerLeft: 'Writing',
+        index: '00',
+      },
+    },
+    {
+      slug: 'about',
+      card: {
+        eyebrow: 'About',
+        title: 'I care about whether the system works.',
+        footerLeft: 'About',
+      },
+    },
+    {
+      slug: 'experience',
+      card: {
+        eyebrow: 'Experience',
+        title: 'Work, education, evidence.',
+        footerLeft: 'Experience',
+      },
+    },
+    {
+      slug: 'contact',
+      card: {
+        eyebrow: 'Contact',
+        title: 'Tell me what needs to work.',
+        footerLeft: 'Contact',
+      },
+    },
+  ];
+
   const projectCards = projects.map((project, position) => ({
     params: { slug: `work/${project.slug}` },
     props: {

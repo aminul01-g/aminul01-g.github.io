@@ -22,12 +22,14 @@
     "format:check": "prettier --check \"src/**/*.{astro,ts,css}\" \"tests/**/*.ts\" \"scripts/*.mjs\" \"*.{mjs,ts,json,md}\""
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.6",
     "astro": "^7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
     "@resvg/resvg-js": "^2.6.2",
     "pagefind": "^1.6.0",

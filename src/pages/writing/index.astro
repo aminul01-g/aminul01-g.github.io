@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { posts } from '../../data/writing';
+import { getPosts } from '../../lib/writing';
 
 const title = 'Writing — Aminul Islam Bhuiyan';
 const description =
   'Engineering notes on retrieval routing, evaluation on small datasets and the tradeoffs behind applied AI systems.';
+
+const posts = await getPosts();
 
 const collection = {
   '@context': 'https://schema.org',
@@ -29,6 +31,11 @@ const collection = {
       <p>
         Long-form notes about decisions that were hard to make: how a retrieval agent chooses a
         branch, and how to evaluate a model when the dataset is too small to trust a perfect score.
+      </p>
+      <p>
+        <a class="text-link" href="/rss.xml">
+          Subscribe via RSS
+        </a>
       </p>
     </div>
   </header>
