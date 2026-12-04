@@ -11,6 +11,7 @@ const pages = [
   { path: '/writing/routing-between-retrieval/', heading: /Routing between retrieval/ },
   { path: '/writing/thirteen-pipelines/', heading: /Thirteen pipelines/ },
   { path: '/writing/social-cards-at-build-time/', heading: /Every page gets its own social card/ },
+  { path: '/writing/rag-no-benchmark/', heading: /Your RAG system has no benchmark/ },
   { path: '/contact/', heading: /Tell me what needs to work/ },
   { path: '/accessibility/', heading: /Built to be read/ },
 ];
@@ -170,10 +171,11 @@ test('RSS feed lists every post', async ({ request }) => {
   expect(response.headers()['content-type']).toContain('xml');
 
   const body = await response.text();
-  expect(body.match(/<item>/g)?.length).toBe(3);
+  expect(body.match(/<item>/g)?.length).toBe(4);
   expect(body).toContain('https://aminul01-g.github.io/writing/social-cards-at-build-time/');
   expect(body).toContain('https://aminul01-g.github.io/writing/routing-between-retrieval/');
   expect(body).toContain('https://aminul01-g.github.io/writing/thirteen-pipelines/');
+  expect(body).toContain('https://aminul01-g.github.io/writing/rag-no-benchmark/');
 });
 
 test('writing pages advertise the RSS feed', async ({ page }) => {
