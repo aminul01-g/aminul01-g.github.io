@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "pagefind --site dist",
     "preview": "astro preview",
     "serve": "node scripts/serve-dist.mjs",
     "check": "astro check",
@@ -28,8 +29,11 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "pagefind": "^1.6.0",
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^1.1.2",
+    "satori": "^0.64.3",
     "typescript": "^5.9.3"
   }
 }
