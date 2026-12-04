@@ -48,7 +48,13 @@ const website = {
 };
 ---
 
-<Base title={profile.siteTitle} description={profile.siteDescription} jsonLd={[person, website]}>
+<Base
+  title={profile.siteTitle}
+  description={profile.siteDescription}
+  image="/og/home.png"
+  imageAlt="Aminul Islam Bhuiyan — applied AI engineering with measured evidence"
+  jsonLd={[person, website]}
+>
   <section class="hero" aria-labelledby="hero-title">
     <div class="shell hero-grid">
       <div>

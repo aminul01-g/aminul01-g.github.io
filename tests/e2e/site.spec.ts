@@ -169,3 +169,49 @@ test('static pages contain no client framework bundle', async ({ page }) => {
     .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src') ?? ''));
   expect(scripts.filter((src) => src.includes('/_astro/'))).toEqual([]);
 });
+
+test.describe('generated social cards', () => {
+  const cards = [
+    '/og/home.png',
+    '/og/work.png',
+    '/og/work/intellireview.png',
+    '/og/work/careerlens.png',
+    '/og/writing.png',
+    '/og/writing/thirteen-pipelines.png',
+  ];
+
+  for (const card of cards) {
+    test(`${card} is served as a PNG`, async ({ request }) => {
+      const response = await request.get(card);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toContain('image/png');
+    });
+  }
+
+  test('case study pages advertise their generated card', async ({ page }) => {
+    await page.goto('/work/careerlens/');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      /\/og\/work\/careerlens\.png$/
+    );
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
+      'content',
+      '1200'
+    );
+  });
+});
+
+test('command palette searches the built Pagefind index', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Control+k');
+
+  const dialog = page.locator('#cmdk');
+  await expect(dialog).toBeVisible();
+
+  await dialog.locator('input').fill('careerlens');
+  const results = dialog.locator('[data-cmdk-results] a');
+  await expect(results.first()).toBeVisible();
+  await expect(results.first()).toHaveAttribute('href', /\/work\/careerlens\/$/);
+  await expect(dialog.locator('.cmdk__result-excerpt mark').first()).toBeVisible();
+  await expect(dialog.locator('[data-cmdk-status]')).toContainText(/result/);
+});

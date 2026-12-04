@@ -83,15 +83,19 @@ const { title, description, image, imageAlt, type, noindex, jsonLd, bodyClass } 
       Skip to content
     </a>
     <Header />
-    <main id="main">
+    <main id="main" data-pagefind-body>
       <slot />
     </main>
     <Footer />
 
-    <dialog class="cmdk" id="cmdk" aria-label="Quick navigation">
+    <dialog class="cmdk" id="cmdk" aria-label="Search the site">
       <div class="cmdk__head">
-        <span class="eyebrow">Jump to</span>
-        <input type="search" placeholder="Work, writing, contact…" aria-label="Filter pages" />
+        <span class="eyebrow">Search</span>
+        <input
+          type="search"
+          placeholder="Search case studies and writing…"
+          aria-label="Search case studies, writing and pages"
+        />
         <kbd>esc</kbd>
       </div>
       <ul class="cmdk__list">
@@ -126,6 +130,10 @@ const { title, description, image, imageAlt, type, noindex, jsonLd, bodyClass } 
           </a>
         </li>
       </ul>
+      <div class="cmdk__results" data-cmdk-results-wrap hidden>
+        <p class="cmdk__status" role="status" data-cmdk-status></p>
+        <ul class="cmdk__list cmdk__list--results" data-cmdk-results></ul>
+      </div>
     </dialog>
 
     <script is:inline>
@@ -281,19 +289,102 @@ const { title, description, image, imageAlt, type, noindex, jsonLd, bodyClass } 
           });
         });
 
-        /* Command palette */
+        /* Command palette: navigation + Pagefind search */
         const dialog = document.getElementById('cmdk');
         const trigger = document.querySelector('[data-cmdk-open]');
         if (dialog && trigger) {
           const input = dialog.querySelector('input');
-          const items = Array.from(dialog.querySelectorAll('[data-cmdk-item]'));
+          const navItems = Array.from(dialog.querySelectorAll('[data-cmdk-item]'));
+          const resultsWrap = dialog.querySelector('[data-cmdk-results-wrap]');
+          const resultsList = dialog.querySelector('[data-cmdk-results]');
+          const status = dialog.querySelector('[data-cmdk-status]');
+
+          let pagefindPromise = null;
+          const loadPagefind = () => {
+            if (!pagefindPromise) {
+              pagefindPromise = import('/pagefind/pagefind.js')
+                .then((module) => module.init().then(() => module))
+                .catch(() => null);
+            }
+            return pagefindPromise;
+          };
+
+          const clearResults = () => {
+            if (resultsWrap) resultsWrap.hidden = true;
+            if (resultsList) resultsList.replaceChildren();
+            if (status) status.textContent = '';
+          };
+
+          const shortTitle = (value) => value.split(' | ')[0].split(' — ')[0];
+
+          const sanitizeExcerpt = (html) => {
+            const template = document.createElement('template');
+            template.innerHTML = html;
+            template.content.querySelectorAll('*').forEach((element) => {
+              if (element.tagName === 'MARK') {
+                element.removeAttribute('class');
+                element.removeAttribute('style');
+              } else {
+                element.replaceWith(...element.childNodes);
+              }
+            });
+            return template.content;
+          };
+
+          const runSearch = async (value) => {
+            const needle = value.trim();
+            if (!resultsWrap || !resultsList || needle.length < 2) {
+              clearResults();
+              return;
+            }
+            const pagefind = await loadPagefind();
+            if (!pagefind || input.value.trim() !== needle) return;
+
+            const search = await pagefind.search(needle);
+            if (input.value.trim() !== needle) return;
+
+            const top = await Promise.all(search.results.slice(0, 6).map((hit) => hit.data()));
+            if (input.value.trim() !== needle) return;
+
+            resultsList.replaceChildren();
+            top.forEach((data) => {
+              const item = document.createElement('li');
+              const link = document.createElement('a');
+              link.href = data.url;
+              const title = document.createElement('span');
+              title.className = 'cmdk__result-title';
+              title.textContent = shortTitle(data.meta.title || data.url);
+              const excerpt = document.createElement('span');
+              excerpt.className = 'cmdk__result-excerpt';
+              excerpt.append(sanitizeExcerpt(data.excerpt || ''));
+              link.append(title, excerpt);
+              item.append(link);
+              resultsList.append(item);
+            });
+
+            if (status) {
+              status.textContent = top.length
+                ? `${top.length}${search.results.length > top.length ? '+' : ''} result${
+                    top.length === 1 ? '' : 's'
+                  } for “${needle}”`
+                : `No matches for “${needle}”`;
+            }
+            resultsWrap.hidden = false;
+          };
+
+          let searchTimer = 0;
+          const scheduleSearch = (value) => {
+            window.clearTimeout(searchTimer);
+            searchTimer = window.setTimeout(() => runSearch(value), 140);
+          };
 
           const filter = (value) => {
             const needle = value.trim().toLowerCase();
-            items.forEach((item) => {
-              const match = item.textContent.toLowerCase().includes(needle);
+            navItems.forEach((item) => {
+              const match = !needle || item.textContent.toLowerCase().includes(needle);
               item.parentElement.hidden = !match;
             });
+            if (!needle) clearResults();
           };
 
           const open = () => {
@@ -315,7 +406,30 @@ const { title, description, image, imageAlt, type, noindex, jsonLd, bodyClass } 
           dialog.addEventListener('click', (event) => {
             if (event.target === dialog) close();
           });
-          input?.addEventListener('input', () => filter(input.value));
+          input?.addEventListener('input', () => {
+            filter(input.value);
+            scheduleSearch(input.value);
+          });
+          input?.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+              const firstResult = resultsList?.querySelector('a');
+              const firstNav = navItems.find((item) => !item.parentElement.hidden);
+              const target = firstResult ?? firstNav;
+              if (target) {
+                event.preventDefault();
+                target.click();
+              }
+            } else if (event.key === 'ArrowDown') {
+              const firstResult = resultsList?.querySelector('a');
+              if (firstResult) {
+                event.preventDefault();
+                firstResult.focus();
+              }
+            }
+          });
+          dialog.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') close();
+          });
           document.addEventListener('keydown', (event) => {
             if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
               event.preventDefault();
