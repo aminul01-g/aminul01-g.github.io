@@ -2736,8 +2736,10 @@ body > * {
   opacity: 1;
 }
 
-/* Scroll reveal */
+/* Scroll reveal — transform only. Opacity stays 1 so text is never blank
+   while an observer is pending and axe never samples a mid-fade color. */
 .js .reveal {
+  opacity: 1;
   transform: translateY(16px);
   transition: transform 720ms var(--ease);
 }
@@ -2748,7 +2750,14 @@ body > * {
 
 /* Reading progress + case rail */
 .case-progress {
-  display: none;
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 140;
+  width: 100%;
+  height: 2px;
+  background: transparent;
 }
 
 .case-page .case-progress {
@@ -3022,5 +3031,547 @@ body > * {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
+  }
+}
+
+/* ---------- Motion & ambient pass ----------
+   One deliberate motion language across every page: transform-only
+   reveals, a slow skills marquee as the single infinite motif, drifting
+   ambient colour fields that follow the section being read, and hover
+   physics on cards, rows and buttons. Everything degrades to a static,
+   fully visible page under prefers-reduced-motion or without JS. */
+
+/* Ambient tint follows the section in view (set on <html> by JS). */
+:root {
+  --ambient: 184 59 35;
+}
+:root[data-section='work'] {
+  --ambient: 138 90 43;
+}
+:root[data-section='capabilities'] {
+  --ambient: 60 90 138;
+}
+:root[data-section='experience'] {
+  --ambient: 47 107 79;
+}
+:root[data-section='approach'] {
+  --ambient: 150 96 48;
+}
+:root[data-section='writing'] {
+  --ambient: 96 74 138;
+}
+:root[data-section='about'] {
+  --ambient: 60 110 100;
+}
+:root[data-section='contact'] {
+  --ambient: 184 59 35;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient__blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.ambient__blob--a {
+  top: -22vw;
+  right: -14vw;
+  width: 56vw;
+  height: 56vw;
+  background: radial-gradient(circle, rgb(var(--ambient) / 0.14) 0%, transparent 65%);
+  animation: ambient-drift-a 26s ease-in-out infinite alternate;
+}
+
+.ambient__blob--b {
+  bottom: -28vw;
+  left: -16vw;
+  width: 52vw;
+  height: 52vw;
+  background: radial-gradient(circle, rgb(var(--ambient) / 0.1) 0%, transparent 65%);
+  animation: ambient-drift-b 32s ease-in-out infinite alternate;
+}
+
+.ambient__blob--c {
+  top: 32%;
+  left: 38%;
+  width: 34vw;
+  height: 34vw;
+  background: radial-gradient(circle, rgb(var(--ambient) / 0.07) 0%, transparent 65%);
+  animation: ambient-drift-a 38s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes ambient-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-6vw, 5vh, 0) scale(1.12);
+  }
+}
+
+@keyframes ambient-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(5vw, -6vh, 0) scale(0.96);
+  }
+}
+
+/* Hero entrance choreography (transform only, staggered by --i). */
+.hero-anim {
+  animation: hero-rise 900ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 95ms);
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+.status-dot {
+  animation: dot-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.72);
+  }
+}
+
+.portrait-frame {
+  transition:
+    transform 360ms var(--ease),
+    box-shadow 360ms var(--ease),
+    border-color 360ms var(--ease);
+}
+
+.portrait-frame img {
+  animation: portrait-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes portrait-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.07) translateY(-1.5%);
+  }
+}
+
+.hero-portrait:hover .portrait-frame {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+/* Skills marquee — the one infinite motion motif. */
+.marquee {
+  overflow: hidden;
+  padding: 16px 0;
+  border-block: 1px solid var(--hairline);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__list {
+  display: flex;
+  list-style: none;
+}
+
+.marquee__list li {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-right: 28px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.marquee__list li::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Header: animated nav underlines + shadow once scrolled. */
+.site-header {
+  transition:
+    box-shadow 260ms var(--ease),
+    background 260ms var(--ease);
+}
+
+.site-header.is-scrolled {
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 5px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease);
+}
+
+.nav-links a:hover::after,
+.nav-links a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+/* Buttons: fill sweep on hover, arrow nudges. */
+.btn {
+  isolation: isolate;
+  overflow: hidden;
+  --btn-sweep: var(--paper-2);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-sweep);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease);
+}
+
+.btn:hover::before {
+  transform: scaleX(1);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  --btn-sweep: var(--accent);
+}
+
+.btn svg {
+  transition: transform 240ms var(--ease);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.text-link svg {
+  transition: transform 240ms var(--ease);
+}
+
+.text-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Section-head rule draws itself in when the section is revealed. */
+.js .section-head__label .line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 850ms var(--ease) 140ms;
+}
+
+.section.is-visible .section-head__label .line {
+  transform: scaleX(1);
+}
+
+/* Work cards: lift, sheen sweep, drawn title underline, diagram stagger. */
+.js .work-card.is-visible {
+  transition: transform 340ms var(--ease);
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+}
+
+.work-card__media img {
+  transition: transform 800ms var(--ease);
+}
+
+.work-card:hover .work-card__media img {
+  transform: scale(1.045);
+}
+
+.work-card__media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    color-mix(in srgb, var(--cover-accent, var(--accent)) 16%, transparent) 50%,
+    transparent 68%
+  );
+  transform: translateX(-125%);
+  transition: transform 750ms var(--ease);
+}
+
+.work-card:hover .work-card__media::before {
+  transform: translateX(125%);
+}
+
+.work-card h3 a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 98%;
+  background-size: 0% 1px;
+  transition:
+    background-size 420ms var(--ease),
+    color 180ms var(--ease);
+}
+
+.work-card h3 a:hover {
+  background-size: 100% 1px;
+}
+
+.work-card:hover .diagram__nodes li:nth-child(2) {
+  transition-delay: 45ms;
+}
+.work-card:hover .diagram__nodes li:nth-child(3) {
+  transition-delay: 90ms;
+}
+.work-card:hover .diagram__nodes li:nth-child(4) {
+  transition-delay: 135ms;
+}
+.work-card:hover .diagram__nodes li:nth-child(5) {
+  transition-delay: 180ms;
+}
+
+.tag {
+  transition:
+    border-color 200ms var(--ease),
+    color 200ms var(--ease),
+    transform 200ms var(--ease);
+}
+
+.tag:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* Editorial rows: accent bar + tint wash on hover. */
+.post-row,
+.lab-row,
+.capability {
+  position: relative;
+  transition: background 220ms var(--ease);
+}
+
+.post-row::before,
+.lab-row::before,
+.capability::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 280ms var(--ease);
+}
+
+.post-row:hover,
+.lab-row:hover,
+.capability:hover {
+  background: color-mix(in srgb, var(--paper-2) 55%, transparent);
+}
+
+.post-row:hover::before,
+.lab-row:hover::before,
+.capability:hover::before {
+  transform: scaleY(1);
+}
+
+.post-row h3 {
+  transition:
+    color 160ms var(--ease),
+    transform 240ms var(--ease);
+}
+
+.post-row:hover h3 {
+  transform: translateX(6px);
+}
+
+.snapshot__row {
+  transition: background 220ms var(--ease);
+}
+
+.snapshot__row:hover {
+  background: color-mix(in srgb, var(--paper-2) 55%, transparent);
+}
+
+/* Principles: lift + growing top rule. */
+.principle {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 340ms var(--ease),
+    box-shadow 340ms var(--ease);
+}
+
+.principle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease);
+}
+
+.principle:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.principle:hover::before {
+  transform: scaleX(1);
+}
+
+/* Inner page heads get the hero's atmosphere: grid + accent glow. */
+.page-head,
+.article-head {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.page-head::before,
+.article-head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+  background-size: 96px 96px;
+  opacity: 0.22;
+  mask-image: radial-gradient(ellipse 75% 80% at 15% 10%, black 5%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 15% 10%, black 5%, transparent 72%);
+}
+
+.page-head::after,
+.article-head::after {
+  content: '';
+  position: absolute;
+  top: -45%;
+  right: -6%;
+  z-index: -1;
+  width: min(46vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgb(var(--ambient) / 0.13) 0%,
+    rgb(var(--ambient) / 0.04) 45%,
+    transparent 70%
+  );
+  animation: ambient-drift-a 20s ease-in-out infinite alternate;
+}
+
+/* Footer email: accent underline draws in. */
+.footer-email {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition:
+    background-size 450ms var(--ease),
+    color 180ms var(--ease),
+    border-color 180ms var(--ease);
+}
+
+.footer-email:hover {
+  background-size: 100% 2px;
+}
+
+/* Filters lift gently. */
+.filter:hover {
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient__blob,
+  .portrait-frame img,
+  .status-dot,
+  .hero-anim {
+    animation: none !important;
+  }
+
+  .marquee__track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .marquee__list {
+    flex-wrap: wrap;
+  }
+
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .js .section-head__label .line {
+    transform: none;
+    transition: none;
   }
 }
