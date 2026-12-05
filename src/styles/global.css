@@ -2771,12 +2771,14 @@ body > * {
   background: transparent;
 }
 
-.case-page .case-progress span {
+.case-progress span {
   display: block;
   height: 100%;
-  width: 0;
   background: var(--accent);
-  transition: width 80ms linear;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+  transition: transform 100ms linear;
 }
 
 .case-rail {
@@ -3545,6 +3547,170 @@ body > * {
 /* Filters lift gently. */
 .filter:hover {
   transform: translateY(-1px);
+}
+
+/* ---------- Dynamic pass ----------
+   JS-driven layers on top of the motion pass: a pointer-reactive canvas
+   field replaces the CSS blobs when available, covers and the portrait
+   tilt in 3D toward the cursor, diagram/flow nodes pulse in sequence,
+   the hero grid parallaxes with scroll, and case-study hero images
+   drift via scroll-driven animation where supported. Every system is
+   gated on fine-pointer / no-reduced-motion in JS or CSS. */
+
+.ambient__canvas {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.ambient.canvas-on .ambient__canvas {
+  display: block;
+}
+
+.ambient.canvas-on .ambient__blob {
+  display: none;
+}
+
+/* 3D tilt (driven by --rx/--ry from JS) */
+.work-card__media {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 220ms ease-out,
+    border-color 260ms var(--ease),
+    box-shadow 260ms var(--ease);
+  will-change: transform;
+}
+
+.portrait-frame {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    translateY(var(--lift, 0px));
+}
+
+.hero-portrait:hover .portrait-frame {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+}
+
+/* Hero scroll parallax on the decorative layers only */
+.hero::before {
+  background-position: 0 var(--hero-shift, 0px);
+}
+
+.hero::after {
+  transform: translateY(calc(var(--hero-shift, 0px) * 0.55));
+}
+
+/* Sequential pulse travels through diagram and flow nodes */
+.diagram__nodes li {
+  animation: diagram-pulse 4.2s ease-in-out infinite;
+}
+
+.diagram__nodes li:nth-child(2) {
+  animation-delay: 0.45s;
+}
+.diagram__nodes li:nth-child(3) {
+  animation-delay: 0.9s;
+}
+.diagram__nodes li:nth-child(4) {
+  animation-delay: 1.35s;
+}
+.diagram__nodes li:nth-child(5) {
+  animation-delay: 1.8s;
+}
+.diagram__nodes li:nth-child(6) {
+  animation-delay: 2.25s;
+}
+
+@keyframes diagram-pulse {
+  0%,
+  100% {
+    background: var(--diagram-bg);
+  }
+  50% {
+    background: color-mix(in srgb, var(--cover-accent, var(--accent)) 15%, #141512);
+  }
+}
+
+.work-card:hover .diagram__nodes li {
+  animation: none;
+}
+
+.flow__node {
+  animation: flow-pulse 3.8s ease-in-out infinite;
+}
+
+.flow__node:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.flow__node:nth-child(5) {
+  animation-delay: 0.8s;
+}
+.flow__node:nth-child(7) {
+  animation-delay: 1.2s;
+}
+.flow__node:nth-child(9) {
+  animation-delay: 1.6s;
+}
+.flow__node:nth-child(11) {
+  animation-delay: 2s;
+}
+.flow__node:nth-child(13) {
+  animation-delay: 2.4s;
+}
+
+@keyframes flow-pulse {
+  0%,
+  100% {
+    background: var(--paper);
+  }
+  50% {
+    background: color-mix(in srgb, var(--accent) 17%, var(--paper));
+  }
+}
+
+/* Counters keep a steady width while digits change */
+.evidence-card strong,
+.hero-signal b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Theme toggle icon turns on hover */
+.icon-button svg {
+  transition: transform 350ms var(--ease);
+}
+
+[data-theme-toggle]:hover svg {
+  transform: rotate(24deg);
+}
+
+/* Scroll-driven drift on case-study hero images (progressive) */
+@supports (animation-timeline: view()) {
+  .case-hero img {
+    animation: case-hero-drift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  @keyframes case-hero-drift {
+    from {
+      transform: translateY(-2.5%) scale(1.07);
+    }
+    to {
+      transform: translateY(2.5%) scale(1.07);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram__nodes li,
+  .flow__node {
+    animation: none !important;
+  }
+
+  .ambient__canvas {
+    display: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
