@@ -34,11 +34,12 @@ export const evidenceVisuals: Record<string, import('./evidence-visuals').Eviden
     kind: 'routes',
     eyebrow: 'Visible routing',
     title: 'Three answer paths, one trace.',
-    caption: 'The graph exposes which source was selected; no retrieval-quality score is claimed.',
+    caption:
+      'The graph exposes which source was selected; the rebuilt retrieval core is benchmarked on BEIR SciFact (flagship branch, PR #6).',
     routes: ['Document retrieval', 'Web search', 'Direct answer'],
     index: [
-      { label: 'Chunk size', value: '1,000 chars' },
-      { label: 'Overlap', value: '200 chars' },
+      { label: 'Dense nDCG@10 (BEIR SciFact)', value: '0.7215' },
+      { label: 'Hybrid Recall@100', value: '0.9650' },
       { label: 'Embedding', value: '384 dimensions' },
     ],
   },
@@ -47,7 +48,7 @@ export const evidenceVisuals: Record<string, import('./evidence-visuals').Eviden
     eyebrow: 'Execution boundary',
     title: 'Every plan passes the gate before tools run.',
     caption:
-      'The public snapshot documents architecture and clients; it does not claim a task-success benchmark.',
+      'The development repository is private; this page records the architecture, gates and clients without claiming a task-success benchmark.',
     gates: ['Plan schema', 'Capability resolution', 'Policy evaluation'],
     clients: ['REST API', 'Textual TUI', 'React web UI'],
   },
@@ -84,7 +85,7 @@ export type Project = {
   role: string;
   context?: string;
   stack: string[];
-  repo: string;
+  repo?: string;
   demo?: string;
   demoLabel?: string;
   demoNote?: string;
@@ -109,6 +110,7 @@ export const projects: Project[] = [
     category: 'LLM systems',
     year: '2026',
     role: 'Design and implementation',
+    context: 'Independent build (2026), from deterministic AST analysis to a hosted demo.',
     stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Groq', 'Gemini', 'Docker'],
     repo: 'https://github.com/aminul01-g/IntelliReview',
     demo: 'https://huggingface.co/spaces/aminul01-hg/IntelliReview',
@@ -242,6 +244,7 @@ export const projects: Project[] = [
     category: 'LLM systems',
     year: '2025',
     role: 'Design and implementation',
+    context: 'Flagship rebuild (2026): local-first retrieval core, measured on BEIR SciFact.',
     stack: [
       'Python',
       'LangGraph',
@@ -259,6 +262,7 @@ export const projects: Project[] = [
     approach: [
       'Built a LangGraph router that chooses between Pinecone document retrieval, Tavily web search and a direct answer.',
       'Documented the indexing pipeline: PDF extraction, 1,000-character chunks with 200-character overlap, 384-dimensional embeddings and Pinecone storage.',
+      'Rebuilt the retrieval core local-first — in-house BM25, dense embeddings (bge-small via ONNX) and reciprocal-rank hybrid fusion over content-addressed chunks — and measured it on BEIR SciFact (5,183 documents, 300 queries) with bootstrap confidence intervals.',
       'Exposed the graph through a FastAPI service and a Streamlit client with an execution trace for each answer.',
       'Packaged the backend and UI with Docker Compose and added health checks.',
     ],
@@ -284,17 +288,19 @@ export const projects: Project[] = [
       },
     ],
     evidence: [
-      { value: '3', label: 'routing branches: retrieval, web search, direct' },
-      { value: 'Trace', label: 'per-query execution viewer in the Streamlit UI' },
       {
-        value: 'Docker',
-        label: 'Compose deployment and health checks',
-        href: 'https://github.com/aminul01-g/groq-langgraph-rag',
+        value: '0.7215',
+        label: 'dense nDCG@10 on BEIR SciFact (95% CI 0.679–0.765; flagship branch, PR #6)',
       },
+      {
+        value: '0.9650',
+        label: 'hybrid recall@100 on BEIR SciFact — 5,183 documents, 300 queries',
+      },
+      { value: 'Trace', label: 'per-query execution viewer in the Streamlit UI' },
     ],
     limitations: [
-      'No retrieval or answer-quality benchmark has been published yet. The repository says this explicitly.',
-      'Requires Groq, Pinecone and Tavily credentials, so the hosted demo is intentionally not public.',
+      'Retrieval quality is now measured on BEIR SciFact (flagship branch, PR #6); grounded-generation evaluation is newer and less mature than the retrieval numbers.',
+      'The original hosted router paths require Groq, Pinecone and Tavily credentials; the grounded retrieval core runs locally with no API keys.',
       'The chunking and embedding choices are documented, but they have not been ablated.',
     ],
     featured: true,
@@ -306,9 +312,8 @@ export const projects: Project[] = [
     category: 'Agents',
     year: '2026',
     role: 'Design and implementation',
-    context: 'Public sanitised snapshot; active development repository is private.',
+    context: 'Private development repository; this page is the public record of the design.',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis', 'React', 'Textual'],
-    repo: 'https://github.com/aminul01-g/spector-showcase',
     problem:
       'Agent systems need to compose tools from different providers without letting unchecked model output reach a shell, an HTTP client or a file write.',
     approach: [
@@ -316,7 +321,7 @@ export const projects: Project[] = [
       'Composed capabilities into recipes and validated every plan structurally before execution.',
       'Added a policy evaluation gate between plan resolution and tool execution, so model output cannot bypass the contract.',
       'Shipped a Python v0.2.0 implementation with a REST API, a Textual TUI and a React web interface.',
-      'Documented the architecture decisions and release gates in the public snapshot.',
+      'Documented the architecture decisions and release gates alongside the private codebase.',
     ],
     flow: ['Intent', 'Recipe / plan', 'Capability resolution', 'Policy gate', 'Tool execution'],
     decisions: [
@@ -330,20 +335,19 @@ export const projects: Project[] = [
       },
       {
         title: 'Publish the reasoning',
-        body: 'ADRs and the implementation plan are part of the public snapshot, not internal-only documentation.',
+        body: 'ADRs and the implementation plan are written alongside the code in the private repository. The public record of those decisions is this page: the gates, the clients, and what is not claimed.',
       },
     ],
     evidence: [
-      { value: 'v0.2.0', label: 'Python implementation in the public snapshot' },
+      { value: 'v0.2.0', label: 'Python implementation (private repository)' },
       {
         value: 'ADRs',
-        label: 'architecture decisions and acceptance gates',
-        href: 'https://github.com/aminul01-g/spector-showcase/tree/main/docs',
+        label: 'architecture decisions and acceptance gates documented with the code',
       },
       { value: '3', label: 'clients: REST API, TUI and web UI' },
     ],
     limitations: [
-      'The active development repository is private; the public repository is a sanitised snapshot.',
+      'The development repository is private and no public snapshot is published, so the code cannot be inspected from this page yet.',
       'No public benchmark for agent task success or policy coverage is published.',
       'The full stack requires PostgreSQL with pgvector and Redis, so it is not a one-click demo.',
     ],
@@ -416,6 +420,7 @@ export const projects: Project[] = [
     category: 'Computer vision',
     year: '2025',
     role: 'Implementation',
+    context: 'Notebook pipeline (2025) with committed video and heatmap artefacts.',
     stack: ['Python', 'YOLOv8', 'ByteTrack', 'OpenCV', 'Jupyter'],
     repo: 'https://github.com/aminul01-g/people-flow-tracker-yolov8',
     image: peopleFlowHeatmap,

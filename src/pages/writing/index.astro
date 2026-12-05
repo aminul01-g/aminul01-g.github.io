@@ -4,7 +4,7 @@ import { getPosts } from '../../lib/writing';
 
 const title = 'Writing — Aminul Islam Bhuiyan';
 const description =
-  'Engineering notes on retrieval routing, evaluation on small datasets and the tradeoffs behind applied AI systems.';
+  'Engineering notes on retrieval routing, RAG evaluation, honest small-data ML, and how this site is built — including social cards generated at build time.';
 
 const posts = await getPosts();
 
@@ -30,7 +30,9 @@ const collection = {
       <h1>Notes from the work.</h1>
       <p>
         Long-form notes about decisions that were hard to make: how a retrieval agent chooses a
-        branch, and how to evaluate a model when the dataset is too small to trust a perfect score.
+        branch, why a RAG system needs a benchmark of its own, how to evaluate a model when the
+        dataset is too small to trust a perfect score, and how this site generates a social card for
+        every page at build time.
       </p>
       <p>
         <a class="text-link" href="/rss.xml">

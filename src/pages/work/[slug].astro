@@ -36,7 +36,7 @@ const software = {
   name: project.title,
   description: project.tagline,
   url,
-  codeRepository: project.repo,
+  ...(project.repo ? { codeRepository: project.repo } : {}),
   keywords: project.stack.join(', '),
   ...(project.role.startsWith('Team project') ? { contributor: person } : { author: person }),
 };
@@ -107,19 +107,21 @@ const breadcrumb = {
         </dl>
 
         <div class="case-links">
-          <a class="btn btn--primary" href={project.repo} target="_blank" rel="noopener">
-            Source code
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-          </a>
+          {project.repo && (
+            <a class="btn btn--primary" href={project.repo} target="_blank" rel="noopener">
+              Source code
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          )}
           {project.demo && (
             <a class="btn btn--ghost" href={project.demo} target="_blank" rel="noopener">
               {project.demoLabel ?? 'Live demo'}
