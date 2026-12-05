@@ -77,7 +77,7 @@ test.describe('layout', () => {
 test('work filter updates the visible case studies', async ({ page }) => {
   await page.goto('/work/');
   const cards = page.locator('[data-project]');
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(6);
 
   await page.getByRole('button', { name: /^Applied ML/ }).click();
   await expect(page.locator('[data-project]:visible')).toHaveCount(1);
@@ -88,8 +88,8 @@ test('work filter updates the visible case studies', async ({ page }) => {
   );
 
   await page.getByRole('button', { name: /^All/ }).click();
-  await expect(page.locator('[data-project]:visible')).toHaveCount(5);
-  await expect(page.locator('#filter-count')).toHaveText('5 case studies');
+  await expect(page.locator('[data-project]:visible')).toHaveCount(6);
+  await expect(page.locator('#filter-count')).toHaveText('6 case studies');
 });
 
 test('capabilities stay readable at mobile width', async ({ page }) => {
