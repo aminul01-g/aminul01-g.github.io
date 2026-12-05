@@ -12,7 +12,7 @@ export async function getStaticPaths() {
     {
       slug: 'home',
       card: {
-        eyebrow: 'Applied AI · Dhaka',
+        eyebrow: 'Applied AI/ML · Dhaka',
         title: 'AI systems that survive contact with users.',
         stat: { value: String(projects.length), label: 'documented systems' },
         footerLeft: 'Portfolio',

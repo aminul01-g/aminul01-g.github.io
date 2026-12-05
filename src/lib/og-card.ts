@@ -97,7 +97,7 @@ export async function renderOgCard(props: OgCardProps): Promise<Uint8Array> {
           color: MUTED,
           flexShrink: 0,
         },
-        [span({}, 'Md Aminul Islam Bhuiyan'), span({ color: ACCENT }, eyebrow)]
+        [span({}, 'Md Aminul Islam Bhuiyan Amin'), span({ color: ACCENT }, eyebrow)]
       ),
       row(
         {
