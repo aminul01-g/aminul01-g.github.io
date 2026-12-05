@@ -77,16 +77,19 @@ test.describe('layout', () => {
 test('work filter updates the visible case studies', async ({ page }) => {
   await page.goto('/work/');
   const cards = page.locator('[data-project]');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(5);
 
-  await page.getByRole('button', { name: /^Agents/ }).click();
+  await page.getByRole('button', { name: /^Applied ML/ }).click();
   await expect(page.locator('[data-project]:visible')).toHaveCount(1);
   await expect(page.locator('#filter-count')).toHaveText('1 case study');
-  await expect(page.locator('[data-project]:visible')).toHaveAttribute('data-category', 'Agents');
+  await expect(page.locator('[data-project]:visible')).toHaveAttribute(
+    'data-category',
+    'Applied ML'
+  );
 
   await page.getByRole('button', { name: /^All/ }).click();
-  await expect(page.locator('[data-project]:visible')).toHaveCount(6);
-  await expect(page.locator('#filter-count')).toHaveText('6 case studies');
+  await expect(page.locator('[data-project]:visible')).toHaveCount(5);
+  await expect(page.locator('#filter-count')).toHaveText('5 case studies');
 });
 
 test('theme preference toggles and persists', async ({ page }) => {

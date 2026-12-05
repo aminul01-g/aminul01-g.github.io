@@ -5,6 +5,9 @@ export default defineConfig({
   site: 'https://aminul01-g.github.io',
   output: 'static',
   trailingSlash: 'always',
+  redirects: {
+    '/work/spector': '/work/',
+  },
   integrations: [sitemap()],
   markdown: {
     shikiConfig: {
