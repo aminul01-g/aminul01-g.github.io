@@ -11,6 +11,7 @@ export const profile = {
   github: 'https://github.com/aminul01-g',
   linkedin: 'https://linkedin.com/in/aminulai',
   huggingface: 'https://huggingface.co/aminul01-hg',
+  youtube: 'https://www.youtube.com/@AminulDataScience',
   leetcode: 'https://leetcode.com/u/aminul01-lc/',
   resume: '/resume.pdf',
   resumeName: 'Aminul-Islam-Bhuiyan-CV.pdf',
