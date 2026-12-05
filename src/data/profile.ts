@@ -3,7 +3,7 @@ export const profile = {
   legalName: 'Md Aminul Islam Bhuiyan Amin',
   displayName: 'Aminul Islam Bhuiyan',
   shortName: 'Aminul',
-  role: 'Applied AI Engineer',
+  role: 'Applied AI/ML Engineer',
   focus: 'LLM systems · computer vision · backend APIs',
   location: 'Dhaka, Bangladesh',
   timezone: 'Asia/Dhaka (UTC+6)',
@@ -15,9 +15,9 @@ export const profile = {
   resume: '/resume.pdf',
   resumeName: 'Aminul-Islam-Bhuiyan-CV.pdf',
   availability: 'Open to AI/ML engineering roles and applied research collaboration.',
-  siteTitle: 'Aminul Islam Bhuiyan — Applied AI Engineer',
+  siteTitle: 'Aminul Islam Bhuiyan — Applied AI/ML Engineer',
   siteDescription:
-    'Applied AI engineer in Dhaka building LLM agents, computer-vision pipelines, and the FastAPI and React systems that make them usable.',
+    'Applied AI/ML engineer in Dhaka building LLM agents, computer-vision pipelines, and the FastAPI and React systems that make them usable.',
   intro:
     'I build AI systems that survive contact with users: retrieval agents, computer-vision pipelines, and the APIs and interfaces around them.',
   proof: [
