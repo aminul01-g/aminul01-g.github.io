@@ -216,7 +216,8 @@ export const projects: Project[] = [
     evidence: [
       {
         value: '0.7215',
-        label: 'dense nDCG@10 on BEIR SciFact (95% CI 0.679–0.765; flagship branch, PR #6)',
+        label: 'dense nDCG@10 on BEIR SciFact (95% CI 0.679–0.765)',
+        href: 'https://github.com/aminul01-g/groq-langgraph-rag/blob/main/benchmarks/results/scifact-results.md',
       },
       {
         value: '0.9650',
@@ -225,7 +226,7 @@ export const projects: Project[] = [
       { value: 'Trace', label: 'per-query execution viewer in the Streamlit UI' },
     ],
     limitations: [
-      'Retrieval quality is now measured on BEIR SciFact (flagship branch, PR #6); grounded-generation evaluation is newer and less mature than the retrieval numbers.',
+      'Retrieval quality is now measured on BEIR SciFact (results committed in the repository); grounded-generation evaluation is newer and less mature than the retrieval numbers.',
       'The original hosted router paths require Groq, Pinecone and Tavily credentials; the grounded retrieval core runs locally with no API keys.',
       'The chunking and embedding choices are documented, but they have not been ablated.',
     ],
