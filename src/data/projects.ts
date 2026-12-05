@@ -233,6 +233,91 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: 'certis',
+    title: 'CERTIS',
+    tagline:
+      'Retrieval QA that abstains instead of guessing, with a finite-sample bound on the error rate of committed answers.',
+    category: 'LLM systems',
+    year: '2026',
+    role: 'Design and implementation',
+    context: 'Independent build (2026). Static replay demo over 900 held-out questions.',
+    stack: [
+      'Python',
+      'FastAPI',
+      'BM25 + dense retrieval (RRF)',
+      'roberta-base-squad2',
+      'Cross-encoder',
+      'Prometheus',
+    ],
+    repo: 'https://github.com/aminul01-g/certis',
+    demo: 'https://aminul01-g.github.io/certis/',
+    demoLabel: 'Open the replay demo',
+    demoNote:
+      'Static replay of 900 held-out questions — no model runs in the page, so answers cannot be cherry-picked live.',
+    problem:
+      'A question-answering system over a fixed corpus faces questions the corpus cannot answer. A confidence threshold tuned on calibration data does not guarantee anything about the error rate on new questions — and in my tests, the naive version of that threshold broke its own error budget most of the time.',
+    approach: [
+      'Built disjoint, stratified calibration, fit and test pools from SQuAD v2 (test pool: 900 questions, 449 answerable and 451 impossible), so no question used to set a threshold is used to judge it.',
+      'Retrieval: hybrid BM25 plus dense embeddings fused with reciprocal rank over a persisted index (test pool recall@k 0.8011, MRR 0.7083).',
+      'Reader: an extractive span model (roberta-base-squad2) with span/null scores plus a cross-encoder reranker feature. Answerable-question exact match 0.6860, F1 0.7450.',
+      'Confidence: 11 answer-free features (reader margin, retrieval scores, answer-string statistics) mapped to P(correct). Confidence AUROC 0.8947, ECE 0.0204 on the test pool.',
+      'Risk control: for each risk budget α chosen before seeing test data, a Learn-then-Test certificate (Clopper–Pearson) bounds the error rate among committed answers. Thresholds are tuned on calibration draws and certified before the test pool is touched.',
+      'Service: FastAPI with structured JSON logs, per-client rate limiting, Prometheus-style metrics and sanitised error envelopes — no stack traces or filesystem paths returned.',
+    ],
+    flow: [
+      'Question + corpus',
+      'Hybrid retrieval',
+      'Extractive reader',
+      'Confidence (answer-free features)',
+      'Commit or abstain (certified threshold)',
+    ],
+    decisions: [
+      {
+        title: 'Abstention is a first-class answer',
+        body: 'At tight budgets (α ≤ 0.20) the certified operating point abstains on everything. That is the honest output: the reader is not good enough for the budget asked for, and the certificate says so instead of quietly lowering the bar.',
+      },
+      {
+        title: 'Certify the operating point, then measure it once',
+        body: 'Across 40 fresh calibration draws, the certified method kept its budget every time at α 0.25 and 0.30 (guarantee coverage 1.00); the naive threshold kept it 42.5% and 50% of the time at the same budgets.',
+      },
+      {
+        title: 'Include the awkward baselines',
+        body: 'A coverage-matched threshold and the reader-probability-only variant are reported alongside the full confidence model, so the selective-accuracy comparison cannot be gamed by answering fewer questions.',
+      },
+    ],
+    evidence: [
+      {
+        value: '0.8393',
+        label:
+          'selective accuracy at certified α=0.25 (coverage 0.2489, bound honoured on held-out test)',
+        href: 'https://github.com/aminul01-g/certis/blob/main/results/RESULTS.md',
+      },
+      {
+        value: '1.00 vs 0.43',
+        label:
+          'guarantee coverage at α=0.25 across 40 draws — certified Learn-then-Test vs naive threshold',
+        href: 'https://github.com/aminul01-g/certis/blob/main/results/RESULTS.md',
+      },
+      {
+        value: '125',
+        label: 'offline tests in the repository (guarantee, metrics, API, splits)',
+        href: 'https://github.com/aminul01-g/certis/tree/main/tests',
+      },
+      {
+        value: 'Live',
+        label: 'static replay demo over the 900-question test pool',
+        href: 'https://aminul01-g.github.io/certis/',
+      },
+    ],
+    limitations: [
+      'At α ≤ 0.20 the certificate abstains on all questions (coverage 0). "Honoured" includes that vacuous case — read it with the coverage column, never alone.',
+      'The guarantee is finite-sample and distribution-bound: SQuAD v2 pools, one reader (roberta-base-squad2), one corpus. It is not a claim about arbitrary questions or deployments.',
+      'A 30% error budget is a statistical contract with the operator, not a claim that 30% error is acceptable. This is not a chatbot or a generative RAG system.',
+      'Correctness for the certificate is token-F1 ≥ 0.5 against the reference answer — a stated, checkable definition, not human judgement.',
+    ],
+    featured: true,
+  },
+  {
     slug: 'careerlens',
     title: 'CareerLens AI',
     tagline: 'Explainable career matching with a visible skill-gap report.',
