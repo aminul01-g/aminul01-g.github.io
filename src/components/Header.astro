@@ -1,4 +1,6 @@
 ---
+import { profile } from '../data/profile';
+
 const path = Astro.url.pathname;
 
 const links = [
@@ -39,7 +41,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <a
         class="btn btn--small btn--primary nav-cv"
         href="/resume.pdf"
-        download="Aminul-Islam-Bhuiyan-CV.pdf"
+        download={profile.resumeName}
         type="application/pdf"
       >
         CV
@@ -138,7 +140,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         </li>
       ))}
       <li>
-        <a href="/resume.pdf" download="Aminul-Islam-Bhuiyan-CV.pdf" type="application/pdf">
+        <a href="/resume.pdf" download={profile.resumeName} type="application/pdf">
           Download CV
           <span>PDF</span>
         </a>

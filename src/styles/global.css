@@ -1576,6 +1576,7 @@ h3 {
 
 .evidence-card a {
   display: inline-block;
+  white-space: nowrap;
   margin-top: 10px;
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -2340,6 +2341,9 @@ h3 {
   .capability__proof {
     grid-column: 2;
   }
+  .capability p {
+    grid-column: 2;
+  }
   .split,
   .about-grid,
   .contact-grid {
@@ -2351,7 +2355,7 @@ h3 {
     max-width: 320px;
   }
   .case-section {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
   .case-meta {
@@ -2540,6 +2544,26 @@ h3 {
     min-height: 62px;
     padding: 10px;
     font-size: 0.7rem;
+  }
+  .diagram__nodes li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .work-card__media.work-card__media--diagram {
+    aspect-ratio: auto;
+  }
+  .work-card .diagram {
+    height: auto;
+    min-height: 0;
+  }
+  .flow {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    min-width: 0;
+    -webkit-mask-image: linear-gradient(to right, black 92%, transparent 100%);
+    mask-image: linear-gradient(to right, black 92%, transparent 100%);
+  }
+  .flow__node {
+    white-space: nowrap;
   }
   .case-next a {
     align-items: flex-start;

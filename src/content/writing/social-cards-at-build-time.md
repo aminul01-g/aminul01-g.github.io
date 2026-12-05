@@ -115,6 +115,8 @@ Because the site is fully prerendered, each route becomes a real file under `dis
 
 The writing cards read from the content collection, so a new post produces a card the moment it produces a page. This one included.
 
+> **Update, December 2026:** the accessibility page has since received its own card (`/og/accessibility.png`) — sixteen cards in total — and the legacy shared `og-card.png` has been retired, so no page on the site falls back to a generic image any more.
+
 ## What the cards do not prove
 
 A generated card is not a designed card. The renderer can guarantee that the title, the category and the statistic are present and inside the frame. It cannot tell you whether the result is any good. I verified presence with pixel probes and OCR; I have not built visual regression tests, and "the footer has ink" is a long way from "the footer looks right".

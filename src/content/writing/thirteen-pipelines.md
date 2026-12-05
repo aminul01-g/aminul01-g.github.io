@@ -32,7 +32,9 @@ Each model was evaluated with a consistent protocol:
 - Accuracy, balanced accuracy, macro and weighted precision/recall/F1, ROC-AUC (one-vs-rest), MCC and Cohen's kappa.
 - Confusion matrices, ROC curves, per-class reports and permutation importance.
 
-In the project's Scenario A table, Extra Trees reports 0.998 cross-validated accuracy and 1.00 test accuracy. LDA reports 0.715 cross-validated accuracy — and also 1.00 test accuracy. That second row is the most instructive result in the table. The weakest model by cross-validation gets a perfect score on twenty patients. The test set is too small to separate the models; the cross-validated comparison is doing the real work.
+In the project's Scenario A table, Extra Trees reports 0.998 cross-validated accuracy and 1.00 test accuracy. LDA reports 0.7425 cross-validated accuracy — and also 1.00 test accuracy. That second row is the most instructive result in the table. The weakest model by cross-validation gets a perfect score on twenty patients. The test set is too small to separate the models; the cross-validated comparison is doing the real work.
+
+> **Update, December 2026:** the figures above are the notebook's Scenario A table (five repeats). The repository now also carries a reproducible script, `eval/eval_liver.py` (seed 42, three repeats so it runs in seconds; see `EVALUATION.md` in the repo): Extra Trees 0.996 ± 0.016 CV accuracy, LDA 0.688 ± 0.072 — and LDA still scores 1.00 on the same 20-patient holdout. The first version of this paragraph quoted LDA at 0.715; the notebook's committed table shows 0.7425, corrected here. The conclusion is unchanged under both protocols: the weakest model by cross-validation still gets a perfect score on twenty patients.
 
 ## Why a near-perfect result is plausible here
 

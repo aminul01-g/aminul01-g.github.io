@@ -9,8 +9,9 @@ const socials = [
   { href: profile.huggingface, label: 'Hugging Face' },
   // LeetCode intentionally omitted from the footer: the linked profile
   // (rank ~1.5M, no solved problems shown) weakens, rather than supports,
-  // the professional presentation. It remains in profile data / JSON-LD
-  // only if re-added deliberately.
+  // the professional presentation. It is likewise excluded from the Person
+  // JSON-LD sameAs list on the home page. It remains in profile data only
+  // if re-added deliberately.
 ];
 ---
 
@@ -36,11 +37,7 @@ const socials = [
           </li>
         ))}
         <li>
-          <a
-            href="/resume.pdf"
-            download="Md-Aminul-Islam-Bhuiyan-Amin-CV.pdf"
-            type="application/pdf"
-          >
+          <a href="/resume.pdf" download={profile.resumeName} type="application/pdf">
             CV (PDF)
           </a>
         </li>

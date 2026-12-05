@@ -21,7 +21,7 @@ export const profile = {
   intro:
     'I build AI systems that survive contact with users: retrieval agents, computer-vision pipelines, and the APIs and interfaces around them.',
   proof: [
-    '46-test code-review platform',
+    'Code-review platform with 46 test functions',
     'Live Bengali farmer assistant',
     'Evaluation-first: limits stated on every case study',
   ],

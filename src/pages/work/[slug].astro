@@ -172,7 +172,12 @@ const breadcrumb = {
         <span class="case-section__label">03 — Flow</span>
         <div>
           <h2 id="flow-title">How it moves</h2>
-          <div class="flow" role="img" aria-label={`Flow: ${project.flow.join(', then ')}`}>
+          <div
+            class="flow"
+            tabindex="0"
+            role="img"
+            aria-label={`Flow: ${project.flow.join(', then ')}`}
+          >
             {project.flow.map((node, step) => (
               <>
                 {step > 0 && (

@@ -6,7 +6,13 @@ const description =
   'The page you requested does not exist. Return to the portfolio home, the work index or the contact page.';
 ---
 
-<Base title={title} description={description} noindex>
+<Base
+  title={title}
+  description={description}
+  noindex
+  image="/og/home.png"
+  imageAlt="Aminul Islam Bhuiyan — page not found"
+>
   <section class="not-found">
     <div class="shell">
       <p class="eyebrow eyebrow--accent">Error 404</p>

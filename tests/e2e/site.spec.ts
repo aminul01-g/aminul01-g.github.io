@@ -92,6 +92,35 @@ test('work filter updates the visible case studies', async ({ page }) => {
   await expect(page.locator('#filter-count')).toHaveText('5 case studies');
 });
 
+test('capabilities stay readable at mobile width', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const rows = await page.locator('.capability').evaluateAll((rows) =>
+    rows.map((row) => {
+      const paragraph = row.querySelector('p')?.getBoundingClientRect();
+      const proof = row.querySelector('.capability__proof')?.getBoundingClientRect();
+      return {
+        paragraphWidth: paragraph?.width ?? 0,
+        stacked: paragraph && proof ? paragraph.bottom <= proof.top + 1 : false,
+      };
+    })
+  );
+  expect(rows).toHaveLength(4);
+  for (const row of rows) {
+    expect(row.paragraphWidth).toBeGreaterThan(200);
+    expect(row.stacked).toBe(true);
+  }
+});
+
+test('scroll-reveal content is never transparent', async ({ page }) => {
+  await page.goto('/');
+  const opacities = await page
+    .locator('.reveal')
+    .evaluateAll((elements) => elements.map((el) => getComputedStyle(el).opacity));
+  expect(opacities.length).toBeGreaterThan(0);
+  expect(opacities.every((opacity) => opacity === '1')).toBe(true);
+});
+
 test('theme preference toggles and persists', async ({ page }) => {
   await page.goto('/');
   const html = page.locator('html');
@@ -206,6 +235,7 @@ test.describe('generated social cards', () => {
     '/og/work/careerlens.png',
     '/og/writing.png',
     '/og/writing/thirteen-pipelines.png',
+    '/og/accessibility.png',
   ];
 
   for (const card of cards) {
@@ -225,6 +255,14 @@ test.describe('generated social cards', () => {
     await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
       'content',
       '1200'
+    );
+  });
+
+  test('accessibility page advertises its generated card', async ({ page }) => {
+    await page.goto('/accessibility/');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      /\/og\/accessibility\.png$/
     );
   });
 });

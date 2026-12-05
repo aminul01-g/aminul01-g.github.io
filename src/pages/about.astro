@@ -110,7 +110,7 @@ const page = {
           <h2>Make failure visible</h2>
           <p>
             A system that hides its uncertainty is harder to trust and harder to improve. I prefer a
-            visible routing decision, a low-confidence fallback, a policy gate or a plain
+            visible routing decision, a low-confidence fallback, a checked tool call or a plain
             limitations section over a polished claim that cannot be checked. That is also why every
             case study on this site ends with what the project does <em>not</em> prove.
           </p>
@@ -142,8 +142,8 @@ const page = {
               faithfulness for RAG, on labelled question sets rather than demonstrations.
             </li>
             <li>
-              <strong>Constraining agents:</strong> policy gates, capability registries and
-              structural validation so model output cannot reach a tool unchecked.
+              <strong>Constraining agents:</strong> tool allowlists, argument schemas and structural
+              validation so model output cannot reach a tool unchecked.
             </li>
             <li>
               <strong>Honest evaluation on small data:</strong> repeated cross-validation, leakage
@@ -166,11 +166,7 @@ const page = {
             The best way to judge the fit is the work itself: start with
             <a href="/work/">the case studies</a>, then check
             <a href="/experience/">the experience record</a>. If you want the short version,
-            <a
-              href="/resume.pdf"
-              download="Md-Aminul-Islam-Bhuiyan-Amin-CV.pdf"
-              type="application/pdf"
-            >
+            <a href="/resume.pdf" download={profile.resumeName} type="application/pdf">
               the CV is here
             </a>
             .

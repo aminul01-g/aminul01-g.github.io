@@ -63,6 +63,14 @@ export async function getStaticPaths() {
         footerLeft: 'Contact',
       },
     },
+    {
+      slug: 'accessibility',
+      card: {
+        eyebrow: 'Accessibility',
+        title: 'Built to be read by people, not just browsers.',
+        footerLeft: 'Accessibility',
+      },
+    },
   ];
 
   const projectCards = projects.map((project, position) => ({
