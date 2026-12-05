@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 const pages = [
   { path: '/', heading: /Aminul Islam/ },
-  { path: '/work/', heading: /Six systems/ },
+  { path: '/work/', heading: /\d+ systems/ },
   { path: '/work/intellireview/', heading: /IntelliReview/ },
   { path: '/experience/', heading: /Work, education, evidence/ },
   { path: '/about/', heading: /whether the system works/ },

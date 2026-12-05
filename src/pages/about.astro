@@ -120,8 +120,10 @@ const page = {
             On a small dataset, a perfect score is usually a property of the dataset. The
             liver-cirrhosis study reports repeated cross-validation, a held-out test set and a
             leakage sensitivity analysis, and still says plainly that the near-perfect results are
-            not a clinical claim. The RAG project has no published retrieval benchmark yet, so the
-            case study says that too.
+            not a clinical claim. The rebuilt RAG retrieval core is measured on BEIR SciFact — dense
+            nDCG@10 0.7215 with bootstrap confidence intervals — and the case study reports the
+            intervals, including where they overlap, instead of claiming a win the data does not
+            support.
           </p>
 
           <blockquote>

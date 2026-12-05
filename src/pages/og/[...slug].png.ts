@@ -14,7 +14,7 @@ export async function getStaticPaths() {
       card: {
         eyebrow: 'Applied AI · Dhaka',
         title: 'AI systems that survive contact with users.',
-        stat: { value: '6', label: 'documented systems' },
+        stat: { value: String(projects.length), label: 'documented systems' },
         footerLeft: 'Portfolio',
         index: '00',
       },
@@ -23,8 +23,8 @@ export async function getStaticPaths() {
       slug: 'work',
       card: {
         eyebrow: 'Selected work',
-        title: 'Six systems, documented with their tradeoffs.',
-        stat: { value: '6', label: 'case studies' },
+        title: `${projects.length} systems, documented with their tradeoffs.`,
+        stat: { value: String(projects.length), label: 'case studies' },
         footerLeft: 'Work',
         index: '00',
       },

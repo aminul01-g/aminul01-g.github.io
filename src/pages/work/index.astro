@@ -10,8 +10,7 @@ const countFor = (category: string) =>
     : projects.filter((project) => project.category === category).length;
 
 const pageTitle = 'Work — Aminul Islam Bhuiyan';
-const pageDescription =
-  'Six applied AI case studies: retrieval agents, code review, career matching, computer vision and policy-governed tool execution. Architecture, evidence and limits.';
+const pageDescription = `${projects.length} applied AI case studies: retrieval agents, code review, career matching, computer vision and policy-governed tool execution. Architecture, evidence and limits.`;
 
 const collection = {
   '@context': 'https://schema.org',
@@ -31,13 +30,13 @@ const collection = {
   title={pageTitle}
   description={pageDescription}
   image="/og/work.png"
-  imageAlt="Selected work — six AI systems documented with their tradeoffs"
+  imageAlt={`Selected work — ${projects.length} AI systems documented with their tradeoffs`}
   jsonLd={collection}
 >
   <header class="page-head">
     <div class="shell">
       <p class="eyebrow eyebrow--accent">Work · 2024—2026</p>
-      <h1>Six systems, documented with their tradeoffs.</h1>
+      <h1>{projects.length} systems, documented with their tradeoffs.</h1>
       <p>
         Each case study covers the problem, the architecture, the decisions that shaped it and what
         the project does not prove. The lab archive at the bottom keeps the smaller experiments

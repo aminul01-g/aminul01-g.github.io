@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import portrait from '../assets/images/portrait.webp';
 import { profile } from '../data/profile';
-import { featuredProjects } from '../data/projects';
+import { featuredProjects, projects } from '../data/projects';
 import { roles, education, skillGroups } from '../data/experience';
 import { getPosts } from '../lib/writing';
 
@@ -141,7 +141,7 @@ const website = {
             CareerLens top-3 <b>1.000</b>
           </span>
           <span>
-            <b>46</b>-test code-review platform
+            BEIR SciFact nDCG@10 <b>0.7215</b>
           </span>
         </div>
       </div>
@@ -198,8 +198,9 @@ const website = {
         <div>
           <h2 id="work-title">Systems you can inspect.</h2>
           <p>
-            Four case studies, each with the architecture, the decisions and the limitations. The
-            full index includes six systems plus a shorter lab archive.
+            {homeProjects.length} case studies, each with the architecture, the decisions and the
+            limitations. The full index includes {projects.length} systems plus a shorter lab
+            archive.
           </p>
         </div>
       </div>
@@ -387,8 +388,9 @@ const website = {
         <div>
           <h2 id="writing-title">Notes from the work.</h2>
           <p>
-            Two engineering deep-dives: one on retrieval routing, one on evaluation on a small
-            dataset.
+            {posts.length} engineering notes — retrieval routing and why a RAG system needs a
+            benchmark of its own, honest evaluation on a small dataset, and how this site generates
+            a social card for every page at build time.
           </p>
         </div>
       </div>

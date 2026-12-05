@@ -74,6 +74,8 @@ It also changes how the system is demoed. Instead of asking a viewer to trust an
 
 There is no published retrieval or answer-quality benchmark for this project. The README says so, and the case study says so. That is the most important limitation, because everything above is architectural reasoning until it is measured.
 
+> **Update, December 2026:** the retrieval core has since been rebuilt local-first — in-house BM25, dense embeddings (bge-small via ONNX) and reciprocal-rank hybrid fusion over content-addressed chunks — and measured on the BEIR SciFact benchmark (5,183 documents, 300 queries): dense nDCG@10 0.7215 (95% CI 0.679–0.765), hybrid recall@100 0.9650, BM25 nDCG@10 0.6481. The results are committed on the flagship branch (PR #6 in the repository), including where the confidence intervals overlap and no winner is claimed. Answer-quality and grounded-generation evaluation remain newer and less mature than the retrieval numbers.
+
 The next version should add a small evaluation harness before it adds another feature:
 
 - **Route accuracy:** a labelled set of questions where the correct branch is known.

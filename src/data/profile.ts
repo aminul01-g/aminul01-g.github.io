@@ -23,7 +23,7 @@ export const profile = {
   proof: [
     '46-test code-review platform',
     'Live Bengali farmer assistant',
-    'Policy-governed agent tooling',
+    'Evaluation-first: limits stated on every case study',
   ],
   principles: [
     {
