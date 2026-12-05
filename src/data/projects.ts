@@ -2,71 +2,6 @@ import type { ImageMetadata } from 'astro';
 import intellireviewDashboard from '../assets/images/intellireview-dashboard.png';
 import peopleFlowHeatmap from '../assets/images/people-flow-heatmap.webp';
 
-export const evidenceVisuals: Record<string, import('./evidence-visuals').EvidenceVisual> = {
-  intellireview: {
-    kind: 'metrics',
-    eyebrow: 'Repository evidence',
-    title: 'Inspectable, not just asserted.',
-    caption: 'Test and language claims link to the repository paths reviewers can inspect.',
-    metrics: [
-      {
-        value: '46',
-        label: 'test functions',
-        href: 'https://github.com/aminul01-g/IntelliReview/tree/main/backend/tests',
-      },
-      {
-        value: '4',
-        label: 'AST-supported languages',
-        href: 'https://github.com/aminul01-g/IntelliReview/blob/main/docs/architecture.md',
-      },
-      { value: '3', label: 'specialist review agents' },
-    ],
-  },
-  'krishi-bondhu': {
-    kind: 'services',
-    eyebrow: 'Domain architecture',
-    title: 'Deterministic services around a Bengali assistant.',
-    caption: 'The project separates conversational routing from repeatable domain calculations.',
-    services: ['Vision fallback', 'Irrigation estimate', 'Price trend', 'Yield forecast'],
-    resilience: { value: '3 tiers', label: 'vision fallback before a diagnosis is shown' },
-  },
-  'groq-langgraph-rag': {
-    kind: 'routes',
-    eyebrow: 'Visible routing',
-    title: 'Three answer paths, one trace.',
-    caption:
-      'The graph exposes which source was selected; the rebuilt retrieval core is benchmarked on BEIR SciFact (flagship branch, PR #6).',
-    routes: ['Document retrieval', 'Web search', 'Direct answer'],
-    index: [
-      { label: 'Dense nDCG@10 (BEIR SciFact)', value: '0.7215' },
-      { label: 'Hybrid Recall@100', value: '0.9650' },
-      { label: 'Embedding', value: '384 dimensions' },
-    ],
-  },
-  careerlens: {
-    kind: 'weights',
-    eyebrow: 'Documented evaluation',
-    title: 'A score that can be checked by hand.',
-    caption:
-      'Top-3 hit rate is reported on a small labelled set; it is not a labour-market generalization claim.',
-    weights: [
-      { label: 'Weighted skill coverage', value: 60 },
-      { label: 'TF-IDF cosine similarity', value: 40 },
-    ],
-    result: { value: '1.000', label: 'top-3 hit rate' },
-    sample: { value: '26', label: 'labelled profiles' },
-    tests: { value: '754', label: 'test functions in repository' },
-  },
-  'people-flow': {
-    kind: 'signals',
-    eyebrow: 'Computer-vision pipeline',
-    title: 'Track identity, then derive movement.',
-    caption: 'The committed heatmap is a visual summary, not a calibrated density estimate.',
-    method: ['YOLOv8 detection', 'ByteTrack IDs', 'Line-crossing events'],
-    outputs: ['IN / OUT counts', 'Decaying heatmap'],
-  },
-};
-
 export type Project = {
   slug: string;
   title: string;
@@ -319,7 +254,7 @@ export const projects: Project[] = [
     flow: [
       'Profile / CV',
       'Skill extraction',
-      'Weighted coverage + TF-IDF',
+      'Weighted coverage + TF‑IDF',
       'Ranked roles',
       'Skill-gap report',
     ],
@@ -342,7 +277,7 @@ export const projects: Project[] = [
         value: '1.000',
         label: 'documented top-3 hit rate on 26 labelled profiles (threshold 0.75)',
       },
-      { value: '754', label: 'test functions counted in the repository' },
+      { value: '781', label: 'test functions counted in the repository (backend/tests)' },
       {
         value: 'Docs',
         label: 'evaluation report and limitations',

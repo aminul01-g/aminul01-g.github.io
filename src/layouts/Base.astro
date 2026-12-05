@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { profile } from '../data/profile';
 
 interface Props {
   title: string;
@@ -137,7 +138,7 @@ const { title, description, image, imageAlt, type, noindex, jsonLd, bodyClass } 
           </a>
         </li>
         <li>
-          <a href="/resume.pdf" download="Aminul-Islam-Bhuiyan-CV.pdf" data-cmdk-item>
+          <a href="/resume.pdf" download={profile.resumeName} data-cmdk-item>
             Download CV <span>PDF</span>
           </a>
         </li>

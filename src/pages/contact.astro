@@ -78,7 +78,7 @@ const page = {
             <a
               class="contact-row"
               href="/resume.pdf"
-              download="Aminul-Islam-Bhuiyan-CV.pdf"
+              download={profile.resumeName}
               type="application/pdf"
             >
               <span>CV</span>
@@ -98,7 +98,13 @@ const page = {
           </p>
         </div>
 
-        <form class="form" action="https://formspree.io/f/mgvzwoao" method="POST" data-contact-form>
+        <form
+          class="form"
+          action="https://formspree.io/f/mgvzwoao"
+          method="POST"
+          data-contact-form
+          data-email={profile.email}
+        >
           <input type="hidden" name="_subject" value="Portfolio contact — aminul01-g.github.io" />
           <div class="honeypot" aria-hidden="true">
             <label for="company-website">Leave this field empty</label>
@@ -180,8 +186,7 @@ const page = {
           status.textContent = 'Message sent. Thank you — I will reply by email.';
         } catch {
           status.dataset.state = 'error';
-          status.textContent =
-            'The form could not be sent. Please email aminulamin0001@gmail.com directly — the message field can stay as it is.';
+          status.textContent = `The form could not be sent. Please email ${form.dataset.email} directly — the message field can stay as it is.`;
         } finally {
           button.disabled = false;
         }
