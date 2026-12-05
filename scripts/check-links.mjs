@@ -51,13 +51,19 @@ for (const page of pages) {
   const html = await readFile(page, 'utf8');
   const rel = path.relative(dist, page);
 
+  /* Astro redirect stubs (meta refresh) are intentionally minimal:
+     skip the content-page metadata rules, still validate their links. */
+  const isRedirectStub = /http-equiv="refresh"/i.test(html);
+
   const title = html.match(/<title>([^<]+)<\/title>/i);
   const description = html.match(/<meta name="description" content="([^"]*)"/i);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i);
-  if (!title || title[1].trim().length < 8) errors.push(`${rel}: missing or short <title>`);
-  if (!description || description[1].trim().length < 40)
-    errors.push(`${rel}: missing or short description`);
-  if (!canonical) errors.push(`${rel}: missing canonical link`);
+  if (!isRedirectStub) {
+    if (!title || title[1].trim().length < 8) errors.push(`${rel}: missing or short <title>`);
+    if (!description || description[1].trim().length < 40)
+      errors.push(`${rel}: missing or short description`);
+    if (!canonical) errors.push(`${rel}: missing canonical link`);
+  }
 
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
