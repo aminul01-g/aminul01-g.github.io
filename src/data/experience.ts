@@ -32,7 +32,7 @@ export const roles: Role[] = [
     summary:
       'Designing and shipping applied AI systems end to end, with public code and documentation.',
     bullets: [
-      'Built retrieval, agent, computer-vision and applied-ML systems, including IntelliReview, SPECTOR, KrishiBondhu and a LangGraph RAG router.',
+      'Built retrieval, agent, computer-vision and applied-ML systems, including IntelliReview, KrishiBondhu and a LangGraph RAG router.',
       'Implemented the surrounding software: FastAPI services, React interfaces, Docker setups, tests and CI.',
       'Wrote architecture notes, evaluation reports and limitations alongside the code so the work can be reviewed and rerun.',
     ],
@@ -133,7 +133,7 @@ export const skillGroups = [
       'Agent orchestration',
       'Prompt design',
     ],
-    proof: 'IntelliReview · LangGraph RAG · SPECTOR',
+    proof: 'IntelliReview · LangGraph RAG',
     href: '/work/intellireview/',
   },
   {

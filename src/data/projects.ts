@@ -43,15 +43,6 @@ export const evidenceVisuals: Record<string, import('./evidence-visuals').Eviden
       { label: 'Embedding', value: '384 dimensions' },
     ],
   },
-  spector: {
-    kind: 'gates',
-    eyebrow: 'Execution boundary',
-    title: 'Every plan passes the gate before tools run.',
-    caption:
-      'The development repository is private; this page records the architecture, gates and clients without claiming a task-success benchmark.',
-    gates: ['Plan schema', 'Capability resolution', 'Policy evaluation'],
-    clients: ['REST API', 'Textual TUI', 'React web UI'],
-  },
   careerlens: {
     kind: 'weights',
     eyebrow: 'Documented evaluation',
@@ -302,54 +293,6 @@ export const projects: Project[] = [
       'Retrieval quality is now measured on BEIR SciFact (flagship branch, PR #6); grounded-generation evaluation is newer and less mature than the retrieval numbers.',
       'The original hosted router paths require Groq, Pinecone and Tavily credentials; the grounded retrieval core runs locally with no API keys.',
       'The chunking and embedding choices are documented, but they have not been ablated.',
-    ],
-    featured: true,
-  },
-  {
-    slug: 'spector',
-    title: 'SPECTOR',
-    tagline: 'Policy-governed capability composition for agentic systems.',
-    category: 'Agents',
-    year: '2026',
-    role: 'Design and implementation',
-    context: 'Private development repository; this page is the public record of the design.',
-    stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis', 'React', 'Textual'],
-    problem:
-      'Agent systems need to compose tools from different providers without letting unchecked model output reach a shell, an HTTP client or a file write.',
-    approach: [
-      'Built a capability registry that resolves tools from independently managed provider boundaries.',
-      'Composed capabilities into recipes and validated every plan structurally before execution.',
-      'Added a policy evaluation gate between plan resolution and tool execution, so model output cannot bypass the contract.',
-      'Shipped a Python v0.2.0 implementation with a REST API, a Textual TUI and a React web interface.',
-      'Documented the architecture decisions and release gates alongside the private codebase.',
-    ],
-    flow: ['Intent', 'Recipe / plan', 'Capability resolution', 'Policy gate', 'Tool execution'],
-    decisions: [
-      {
-        title: 'Separate what from how',
-        body: 'SPECTOR decides what should happen and whether it is allowed; provider agents decide how; tools execute and report. The boundary is explicit.',
-      },
-      {
-        title: 'No unchecked execution',
-        body: 'A plan must pass structural validation, capability resolution and policy evaluation before any tool is called.',
-      },
-      {
-        title: 'Publish the reasoning',
-        body: 'ADRs and the implementation plan are written alongside the code in the private repository. The public record of those decisions is this page: the gates, the clients, and what is not claimed.',
-      },
-    ],
-    evidence: [
-      { value: 'v0.2.0', label: 'Python implementation (private repository)' },
-      {
-        value: 'ADRs',
-        label: 'architecture decisions and acceptance gates documented with the code',
-      },
-      { value: '3', label: 'clients: REST API, TUI and web UI' },
-    ],
-    limitations: [
-      'The development repository is private and no public snapshot is published, so the code cannot be inspected from this page yet.',
-      'No public benchmark for agent task success or policy coverage is published.',
-      'The full stack requires PostgreSQL with pgvector and Redis, so it is not a one-click demo.',
     ],
     featured: true,
   },
