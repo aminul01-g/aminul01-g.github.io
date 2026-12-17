@@ -1,12 +1,13 @@
 import type { ImageMetadata } from 'astro';
 import intellireviewDashboard from '../assets/images/intellireview-dashboard.png';
 import peopleFlowHeatmap from '../assets/images/people-flow-heatmap.webp';
+import conceptCbmDashboard from '../assets/images/concept-cbm-dashboard.png';
 
 export type Project = {
   slug: string;
   title: string;
   tagline: string;
-  category: 'LLM systems' | 'Agents' | 'Computer vision' | 'Applied ML';
+  category: 'LLM systems' | 'Agents' | 'Computer vision' | 'Applied ML' | 'Research';
   year: string;
   role: string;
   context?: string;
@@ -29,6 +30,80 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'concept-cbm-guidelines',
+    title: 'Concept-CBM Guidelines',
+    tagline:
+      'When is a concept bottleneck equivalent to a black box? A preregistered measurement study on Derm7pt.',
+    category: 'Research',
+    year: '2026',
+    role: 'First author — study design, experiments, analysis, writing',
+    context:
+      'Team research project, BUBT CSE. Supervisor: Ashifur Rahman (ASR). With AL Imran Khan and Parvez Hasan Sharif.',
+    stack: ['Python', 'scikit-learn', 'PyTorch', 'OpenCLIP', 'NumPy', 'SciPy', 'LaTeX', 'pytest'],
+    repo: 'https://github.com/aminul01-g/concept-cbm-guidelines-main',
+    image: conceptCbmDashboard,
+    imageAlt: 'AUROC comparison chart from the Concept-CBM study showing black-box and bottleneck conditions across encoders.',
+    imageCaption:
+      'Grouped-fold AUROC across black-box, soft-CBM and hard-CBM conditions — ResNet-50, DermLIP and CLIP.',
+    problem:
+      'Concept bottleneck models (CBMs) route a skin-lesion prediction through clinically named dermoscopic concepts, and are often reported to match black-box accuracy. But equivalence claims on Derm7pt rest on three unexamined choices: training the label head on in-sample concept predictions, random folds when filename prefixes encode diagnosis, and a label-dependently filtered case pool. “No significant difference” is not an equivalence test.',
+    approach: [
+      'Preregistered a six-part measurement study (E1–E6) over frozen ResNet-50, CLIP ViT-B/16 and DermLIP features with 10×5 repeated cross-validation and two estimands (per-repeat single model; pooled repeat-averaged OOF).',
+      'Replaced in-sample label-head training with cross-fitted label heads (inner out-of-fold concept predictions) and kept the legacy protocol as a paired comparator on identical folds.',
+      'Tested soft-CBM equivalence against preregistered margins (0.05/0.03/0.02) using 90% DeLong/TOST intervals instead of reading a non-significant difference as parity.',
+      'Reconstructed the unfiltered 609-case pool to quantify the asymmetric filter, dissected folding with leave-one-prefix-out and a prefix-permutation null, decomposed per-concept value, and re-audited calibration.',
+      'Packaged the record: a 54-page thesis report, a 17-page Elsevier-format manuscript, a generated 3-page supplement, a frozen-artifact SHA-256 manifest and 13 passing tests.',
+    ],
+    flow: [
+      'Frozen features',
+      'PCA-128 + heads',
+      '10×5 repeated CV',
+      'Equivalence + audit',
+      'Report + manuscript',
+    ],
+    decisions: [
+      {
+        title: 'Equivalence testing, not “no significant difference”',
+        body: 'Margins were preregistered and judged with 90% DeLong/TOST intervals. The smallest established margin is reported; the soft CBM is equivalent at ±0.03 pooled, not at ±0.02, and not as a single model.',
+      },
+      {
+        title: 'Cross-fitted label heads as the confirmatory protocol',
+        body: 'The legacy protocol fits the label head on in-sample concept predictions. Cross-fitting on inner out-of-fold predictions is the cleaner estimator — and it slightly lowered AUROC, showing the legacy numbers were mildly optimistic.',
+      },
+      {
+        title: 'Audit the pool filter and the grouping variable',
+        body: 'The 534-case pool excludes 75 non-melanoma cases that contradict their concept profiles. Reconstructing the unfiltered 609-case pool shows every condition improves while the soft gap widens; a prefix-permutation null shows prefix identity carries the grouping effect.',
+      },
+    ],
+    evidence: [
+      {
+        value: '±0.03',
+        label: 'soft-CBM equivalence margin established (pooled; not ±0.02)',
+        href: 'https://github.com/aminul01-g/concept-cbm-guidelines-main/blob/main/experiments/cycle2_crossfitted_label_head/results_e2.json',
+      },
+      {
+        value: '13/13',
+        label: 'Cycle-2 tests passing with a frozen-artifact manifest',
+        href: 'https://github.com/aminul01-g/concept-cbm-guidelines-main/tree/main/tests',
+      },
+      {
+        value: '54 pp.',
+        label: 'thesis report + 17 pp. journal manuscript and submission package',
+        href: 'https://github.com/aminul01-g/concept-cbm-guidelines-main/blob/main/Concept-CBM-Report-Overleaf/Concept-CBM-Final-Report.pdf',
+      },
+    ],
+    limitations: [
+      'The inherited 534-case Derm7pt pool is label-dependently filtered; the study quantifies the effect on the unfiltered pool but does not repair the original filter.',
+      'Derm7pt has no patient identifiers; diagnosis-coded prefix grouping is not patient-level validation.',
+      'Frozen linear heads only; no clinician validation and no clinical claim.',
+    ],
+    featured: true,
+    coverStat: {
+      value: '±0.03',
+      label: 'soft-CBM equivalence margin established (pooled)',
+    },
+  },
   {
     slug: 'intellireview',
     title: 'IntelliReview',

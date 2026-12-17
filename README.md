@@ -5,7 +5,7 @@ Personal portfolio of **Md Aminul Islam Bhuiyan Amin**, applied AI/ML engineer. 
 
 The site is a static Astro build with no client framework, no analytics and no
 runtime third-party scripts. It exists to make a small body of work easy to inspect:
-five case studies, an experience record, four engineering notes and a CV.
+seven case studies, an experience record, four engineering notes and a CV.
 
 ---
 

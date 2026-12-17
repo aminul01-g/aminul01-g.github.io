@@ -4,7 +4,7 @@ export const profile = {
   displayName: 'Aminul Islam Bhuiyan',
   shortName: 'Aminul',
   role: 'Applied AI/ML Engineer',
-  focus: 'LLM systems · computer vision · backend APIs',
+  focus: 'LLM systems · computer vision · ML evaluation research',
   location: 'Dhaka, Bangladesh',
   timezone: 'Asia/Dhaka (UTC+6)',
   email: 'aminulamin0001@gmail.com',
@@ -18,13 +18,14 @@ export const profile = {
   availability: 'Open to AI/ML engineering roles and applied research collaboration.',
   siteTitle: 'Aminul Islam Bhuiyan — Applied AI/ML Engineer',
   siteDescription:
-    'Applied AI/ML engineer in Dhaka building LLM agents, computer-vision pipelines, and the FastAPI and React systems that make them usable.',
+    'Applied AI/ML engineer in Dhaka building LLM agents, computer-vision pipelines, and evaluation-first ML research, with the FastAPI and React systems that make them usable.',
   intro:
     'I build AI systems that survive contact with users: retrieval agents, computer-vision pipelines, and the APIs and interfaces around them.',
   proof: [
     'Code-review platform with 46 test functions',
     'Live Bengali farmer assistant',
     'Evaluation-first: limits stated on every case study',
+    'Preregistered concept-bottleneck study with equivalence testing',
   ],
   principles: [
     {
