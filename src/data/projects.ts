@@ -43,7 +43,8 @@ export const projects: Project[] = [
     stack: ['Python', 'scikit-learn', 'PyTorch', 'OpenCLIP', 'NumPy', 'SciPy', 'LaTeX', 'pytest'],
     repo: 'https://github.com/aminul01-g/concept-cbm-guidelines-main',
     image: conceptCbmDashboard,
-    imageAlt: 'AUROC comparison chart from the Concept-CBM study showing black-box and bottleneck conditions across encoders.',
+    imageAlt:
+      'AUROC comparison chart from the Concept-CBM study showing black-box and bottleneck conditions across encoders.',
     imageCaption:
       'Grouped-fold AUROC across black-box, soft-CBM and hard-CBM conditions — ResNet-50, DermLIP and CLIP.',
     problem:

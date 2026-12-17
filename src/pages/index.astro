@@ -9,9 +9,14 @@ import { roles, education, skillGroups } from '../data/experience';
 import { getPosts } from '../lib/writing';
 
 const homeProjects = featuredProjects.filter((project) =>
-  ['concept-cbm-guidelines', 'intellireview', 'krishi-bondhu', 'careerlens', 'groq-langgraph-rag', 'certis'].includes(
-    project.slug
-  )
+  [
+    'concept-cbm-guidelines',
+    'intellireview',
+    'krishi-bondhu',
+    'careerlens',
+    'groq-langgraph-rag',
+    'certis',
+  ].includes(project.slug)
 );
 
 const posts = await getPosts();
